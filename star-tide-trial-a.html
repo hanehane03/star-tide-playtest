@@ -1,0 +1,3277 @@
+<!doctype html>
+<html lang="ja" data-mode="A">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MtsV68KuTfq9GBmrvpDLYQ/mwB509YVOH/rlKARxaOk='; style-src 'sha256-iDOxvsHEQhfn2JxXckgG9Xp/wJevNfy1l5sNLF275iU='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1322">
+  <title>星潮航路の比較試作</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background: #080e19;
+  color: #ecf4ff;
+  --ink: #b7c6de;
+  --line: #34465f;
+  --panel: #121e31;
+  --accent: #9de6df;
+}
+[data-mode="A"] { --accent: #ffd796; }
+[data-mode="B"] { --accent: #b7cdfd; }
+[data-mode="C"] { --accent: #a5ebcc; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+button, select { color: inherit; font: inherit; }
+a { color: var(--accent); }
+button, select { min-height: 44px; padding: 6px 10px; border: 1px solid #465d7d; border-radius: 7px; background: #1c2b44; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { color: #a2b2c9; opacity: .62; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"], button.primary { border-color: var(--accent); }
+button[aria-pressed="true"] { background: #2b4159; color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+button.primary:enabled { background: var(--accent); color: #111b2b; font-weight: 700; }
+.mast { border-bottom: 1px solid var(--line); background: #0b1524; }
+.mast-inner, .shell { max-width: 1100px; margin: auto; padding-inline: clamp(10px, 3.3vw, 28px); }
+.mast-inner { min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; letter-spacing: .08em; }
+.mast-inner strong { margin-left: 6px; color: var(--ink); }
+.compare { display: flex; align-items: center; gap: 3px; }
+.compare a { display: grid; place-items: center; min-width: 36px; min-height: 44px; padding-inline: 4px; text-decoration: none; border-radius: 6px; }
+.compare a[aria-current="page"] { background: #253952; font-weight: 700; text-decoration: underline; }
+.shell { padding-block: 18px 24px; }
+.hero { min-height: 190px; display: flex; align-items: end; justify-content: space-between; gap: 16px;
+  border: 1px solid #566579; border-radius: 14px; padding: clamp(12px, 3.5vw, 28px);
+  background: linear-gradient(100deg, #122239f7, #172940d9 57%, #18274258), url("data:image/webp;base64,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") center 40% / cover; }
+.eyebrow { color: var(--accent); font-size: .81rem; font-weight: 700; letter-spacing: .1em; }
+h1 { font-size: clamp(1.85rem, 6vw, 3.2rem); line-height: 1.16; margin: 3px 0 9px; }
+.hero-copy { max-width: 59ch; }
+.hero-copy > p:last-child { color: #e0e9f9; line-height: 1.65; }
+.cycle { flex: 0 0 auto; min-width: 142px; padding: 9px 13px; border-left: 2px solid var(--accent); background: #101c30e7;
+  display: grid; gap: 3px; color: var(--ink); font-size: 12px; }
+.cycle strong { font-size: 1.4rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tabs, .sail-tools, .extras { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tabs { margin: 10px 0; }
+.tabs button { flex: 0 1 150px; }
+.wallet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0 0 12px; list-style: none; }
+.wallet li { padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: 8px; background: #142239; }
+.wallet small { color: var(--ink); }
+.wallet strong { color: var(--accent); font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.notice { padding: 8px 10px; margin-bottom: 10px; border-left: 2px solid var(--accent); background: #24334d; }
+.workspace { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; align-items: start; }
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(10px, 2.5vw, 17px); background: var(--panel); }
+h2 { font-size: 1.2rem; }
+.panel h3 { font-size: .95rem; }
+.spread { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.chip { border: 1px solid #5a7186; padding: 4px 9px; border-radius: 7px; font-size: .8rem; color: var(--accent); }
+.flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 0; margin: 13px 0; }
+.flow li { border: 1px solid #506984; padding: 8px 3px; text-align: center; border-radius: 7px; background: linear-gradient(180deg, #2c435c, #1b2a43); }
+.flow li:first-child { border-top: 2px solid var(--accent); }
+.flow li:last-child { border-bottom: 2px solid var(--accent); }
+.condition, .hint, .tip { font-size: .9rem; line-height: 1.5; }
+.condition { color: var(--accent); margin-block: 8px; }
+.hint, .tip { color: var(--ink); }
+.tip { border-left: 2px solid var(--accent); padding: 6px 8px; background: #1b2a41; }
+.tip strong { color: var(--accent); }
+.reading { font-size: .85rem; }
+progress { display: block; width: 100%; height: 10px; margin: 4px 0 13px; accent-color: var(--accent); }
+.timeline, .log { list-style: none; padding: 0; margin: 5px 0 12px; display: grid; gap: 5px; }
+.timeline li, .log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center;
+  font-size: .83rem; line-height: 1.4; padding: 6px 7px; background: #1a2940; border-radius: 5px; border-left: 2px solid #697f9f; }
+.timeline li small, .log li small { grid-column: 1; grid-row: 2; color: var(--ink); }
+.timeline li span, .log li span { grid-column: 2; grid-row: 1 / 3; font-size: .75rem; white-space: nowrap; }
+li.success { border-left-color: #8ce4c3; }
+li.failure span { color: #f2b3b5; }
+.settings { display: grid; gap: 11px; }
+#quick-outcome { display: none; }
+fieldset { min-width: 0; padding: 6px 8px 8px; margin: 0; border: 1px solid #3b506c; border-radius: 8px; }
+legend { padding-inline: 3px; color: var(--ink); font-size: .85rem; }
+.choice-list { display: flex; gap: 5px; flex-wrap: wrap; }
+.choice-list button { flex: 1 1 auto; font-size: .86rem; }
+.milestone { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.growth { grid-column: 1 / -1; }
+.growth-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 8px 0; }
+.growth-list article { display: grid; gap: 5px; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: #18283e; }
+.growth-list article small, .growth-list article p { color: var(--ink); font-size: .85rem; }
+.growth-list article button { align-self: end; }
+.extras { margin-bottom: 5px; }
+.has-display .hero { border-color: #f4c882; }
+.sailing > p, .sail-tools { margin-block: 7px; }
+.sail-tools label { display: flex; align-items: center; gap: 6px; }
+.board { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 2px; max-width: 575px;
+  padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: #0c1729; }
+.board button { aspect-ratio: 1.1; min-width: 0; min-height: 30px; padding: 0; font-size: clamp(13px, 4vw, 24px); }
+.board button:enabled { border-color: #8bcabb; background: #2b495d; }
+.board button:disabled { opacity: .75; }
+.board button[data-kind="ship"], .board button[data-kind="home"] { color: #a7f6db; }
+.board button[data-kind="relic"] { color: #e5b8fd; }
+.board button.hazard { color: #ffb3b3; }
+.board button.route { box-shadow: inset 0 -3px #a7f6db; }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 13px; margin-top: 12px; color: var(--ink); font-size: .78rem; }
+.transfer { margin-top: 12px; }
+.transfer summary { cursor: pointer; min-height: 26px; font-weight: 700; }
+.transfer p, .transfer label { display: block; margin: 6px 0; }
+.transfer input { display: block; max-width: 100%; margin-bottom: 8px; }
+@media (max-width: 700px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .settings { grid-row: 1; }
+  #quick-outcome { display: block; color: var(--accent); font-size: .86rem; }
+  .hero { min-height: 0; align-items: start; flex-direction: column; gap: 9px; }
+  .cycle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
+  .cycle strong { font-size: 1.04rem; }
+  .growth-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .mast-inner strong { display: block; margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <span>STAR TIDE <strong>比較試作</strong></span>
+      <nav class="compare" aria-label="試作の切替">
+        <a data-trial="A" href="star-tide-trial-a.html" aria-label="A 灯の番">A</a>
+        <a data-trial="B" href="star-tide-trial-b.html" aria-label="B 潮目の船団">B</a>
+        <a data-trial="C" href="star-tide-trial-c.html" aria-label="C 星渡りの港">C</a>
+        <a href="index.html">試遊港</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy"><p id="kind" class="eyebrow"></p><h1 id="title">星潮航路</h1><p id="intro"></p></div>
+      <div class="cycle" aria-label="次の更新"><small>次の周期</small><strong id="countdown">—</strong><span>20秒ごとに自動進行</span></div>
+    </section>
+    <nav class="tabs" aria-label="試作内の画面">
+      <button type="button" id="main-tab" aria-controls="main-panel" aria-pressed="true">運用</button>
+      <button type="button" id="voyage-tab" aria-controls="voyage-panel" aria-pressed="false">任意の航海</button>
+    </nav>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <ul class="wallet" aria-label="試作の資源">
+      <li><small>星片</small><strong id="stars">—</strong></li>
+      <li><small>灯印</small><strong id="lamps">—</strong></li>
+      <li><small>残響片</small><strong id="echoes">—</strong></li>
+    </ul>
+    <div id="main-panel" class="workspace">
+      <section class="panel operations" aria-labelledby="operation-title">
+        <div class="spread"><div><p class="eyebrow" id="cycle-number"></p><h2 id="operation-title"></h2></div><span class="chip" id="district"></span></div>
+        <ol class="flow" id="flow" aria-label="自動進行の順序"></ol>
+        <p id="condition" class="condition"></p>
+        <label class="spread reading" for="reserve"><span id="reserve-name"></span><strong id="reserve-value"></strong></label>
+        <progress id="reserve" aria-labelledby="reserve-name" max="6" value="0"></progress>
+        <h3>次の3周期</h3>
+        <ul class="timeline" id="forecast"></ul>
+        <h3 id="log-title">直近の結果</h3>
+        <ol class="log" id="log" aria-labelledby="log-title"></ol>
+      </section>
+      <section class="panel settings" aria-labelledby="configure-title">
+        <h2 id="configure-title">運用方針</h2>
+        <fieldset><legend id="lead-label"></legend><div id="leads" class="choice-list"></div></fieldset>
+        <fieldset><legend id="policy-label"></legend><div id="policies" class="choice-list"></div></fieldset>
+        <p id="formation" class="hint" hidden></p>
+        <p id="quick-outcome"></p>
+        <p class="tip"><strong>ミオ</strong> <span id="tip"></span></p>
+        <div class="milestone"><p id="goal"></p><button class="primary" id="record" type="button" disabled>戦果を確定</button></div>
+      </section>
+      <section class="panel growth" aria-labelledby="growth-title">
+        <h2 id="growth-title">育成と研究</h2><div id="build" class="growth-list"></div>
+        <div class="extras"><button id="research" type="button"></button><button id="souvenir" type="button"></button></div>
+        <p id="research-help" class="hint"></p>
+      </section>
+    </div>
+    <section id="voyage-panel" class="panel sailing" aria-labelledby="voyage-title" hidden>
+      <h2 id="voyage-title">任意の航海</h2>
+      <p>現行の星図を使って星片や遺物を持ち帰れます。航行中も、運用は20秒ごとに進みます。</p>
+      <p class="hint">初めて設備を強化すると、次の航海の燃料が2増えます。遺物の発見は研究の入口にもなります。</p>
+      <div class="sail-tools"><label>出航先 <select id="sectors"></select></label><button class="primary" id="sail" type="button">出航</button></div>
+      <p id="voyage-status" class="condition" aria-live="polite"></p>
+      <div id="board" class="board" aria-label="航路図"></div>
+      <div class="sail-tools">
+        <button id="wait" type="button">位相待機</button><button id="charge" type="button">受電</button>
+        <button id="retreat" type="button" aria-pressed="false">帰港案内</button><button id="rescue" type="button" hidden>救難艇を呼ぶ</button>
+      </div>
+      <p id="voyage-help" class="hint"></p>
+      <p class="hint">PCでは矢印キーでも移動できます。</p>
+    </section>
+    <details class="panel transfer">
+      <summary>セーブ・引き継ぎ</summary>
+      <p>同じ試作へ移るときは、元のブラウザでJSONを保存し、移行先で開いてください。</p>
+      <div class="sail-tools">
+        <button id="save-export" type="button">セーブを書き出す</button>
+        <button id="save-backup" type="button">前回の置き換え前を保存</button>
+      </div>
+      <label for="save-file">読み込むJSON</label>
+      <input type="file" id="save-file" accept="application/json,.json">
+      <button id="save-import" type="button" disabled>この試作のセーブを置き換える</button>
+      <p id="transfer-status" class="hint" role="status"></p>
+    </details>
+    <footer><span id="save-state">保存を準備中</span><span>試作3案はそれぞれ別に保存 · 離席分は最大7日を反映</span></footer>
+  </main>
+  <script>
+(function (root) {
+  "use strict";
+
+  const SITES = { relay: { charge: 10, tide: 0 }, observatory: { charge: 9, tide: 2 } };
+  const ROOMS = ["dock", "conduit", "hall", "archive", "lab"];
+  const MAIN = { prism: 0, needle: 1, lens: 3, specimen: 4, reversal: null };
+  const SUPPORT = { pendulum: 2, bell: 5, song: 6, compass: 7, seed: 8, thunder: 9, glass: 10, dawn: 11 };
+  const RESEARCH = { survey: 6, service: 8, signal: 6 };
+  const DISPLAY_COST = 4;
+  const REWARDS = Object.freeze({ report: 6, sample: 3, signal: 2, firstReport: 2, firstSample: 1 });
+  const ENVIRONMENT = ["pending", "sealed", "recorded", "skipped", "routed"];
+  const REVISIT_FINDINGS = ["drift-route", "drift-tide"];
+  const REVISIT_STARS = Object.freeze({"drift-route": 5, "drift-tide": 3});
+  const TOWER_RECORDS = ["coordinates", "resonance"];
+  const TOWER_MODES = ["chart", "circuit"];
+  const TOWER_STARS = Object.freeze({coordinates: 7, resonance: 9});
+  const HULL_WORKS = Object.freeze({
+    gull: {cost: 54, key: "optics", needs: null},
+    whale: {cost: 72, key: "feed", needs: "coordinates"},
+    reef: {cost: 86, key: "isolator", needs: "resonance"},
+  });
+  const CERTIFICATES = ["baseline", ...Object.keys(HULL_WORKS)];
+  const EDGES = {
+    relay: { dock: ["hall"], conduit: ["hall", "archive"], hall: ["dock", "conduit", "lab"], archive: ["conduit"], lab: ["hall"] },
+    observatory: { dock: ["hall"], conduit: ["lab", "archive"], hall: ["dock", "lab"], archive: ["conduit"], lab: ["hall", "conduit"] },
+  };
+
+  function gateState(run) {
+    if (run.anomaly === "pending") return "pending";
+    if (run.anomaly === "skipped") return "skipped";
+    if (run.rig === "signal" && ["recorded", "routed"].includes(run.anomaly)) return "routed";
+    return run.tide === SITES[run.site].tide ? "open" : "closed";
+  }
+
+  function nextTide(tide, step = 1) {
+    return (tide + step + 3) % 3;
+  }
+
+  function connections(run) {
+    const ordinary = Object.entries(EDGES[run.site]).flatMap(([from, rooms]) =>
+      rooms.filter(to => from < to).map(to => ({ from, to, kind: "ordinary" })));
+    const links = [...ordinary, { from: "hall", to: "archive", kind: "gate" }];
+    if (run.chart || run.support === "glass") links.push({ from: "archive", to: "lab", kind: "side" });
+    return links;
+  }
+
+  function visitedRooms(run) {
+    // Old saves only recorded the current room and evidence from the hall/archive.
+    return run.visited ?? [...new Set(["dock", ...(run.anomaly ? ["hall"] : []),
+      ...(run.report ? ["archive"] : []), run.room])];
+  }
+
+  function fresh() {
+    return { research: [], rig: null, support: null, archive: {}, samples: 0, display: false, revisit: [],
+      tower: towerFresh(), active: null, last: null };
+  }
+
+  const towerFresh = () => ({ records: [], modules: [], circuits: [] });
+  const docked = state => !state.run && !state.frontier.active && !state.soundings?.active && !state.undertow?.active;
+
+  function ownsSupport(state, id) {
+    return Object.hasOwn(SUPPORT, id) && state.relics.includes(SUPPORT[id]);
+  }
+
+  function unlocked(state) {
+    return state.returns > 0 || state.relics.length > 0 || state.expedition.records.length > 0;
+  }
+
+  function canVisit(state, site) {
+    return unlocked(state) && (site === "relay" || (site === "observatory" && state.frontier.archive.relay?.report === true));
+  }
+
+  function canRevisit(state) {
+    return !!state.soundings?.findings.includes("rescue") && state.frontier.archive.relay?.report === true &&
+      state.frontier.revisit.length < REVISIT_FINDINGS.length;
+  }
+
+  function towerOpen(state) {
+    return !!state.undertow?.observation?.records?.swell && canVisit(state, "observatory");
+  }
+
+  function canSurvey(state, mode) {
+    const complete = state.frontier.tower.records.length === TOWER_RECORDS.length;
+    return towerOpen(state) && docked(state) && (mode === "circuit" ? complete : mode === "chart" && !complete);
+  }
+
+  function workReady(state, hull) {
+    if (!Object.hasOwn(HULL_WORKS, hull) || !towerOpen(state)) return false;
+    const need = HULL_WORKS[hull].needs;
+    return need === null || state.frontier.tower.records.includes(need);
+  }
+
+  function canInstall(state, hull, owned) {
+    return owned && docked(state) && workReady(state, hull) && !state.frontier.tower.modules.includes(hull) &&
+      state.credits >= HULL_WORKS[hull].cost;
+  }
+
+  function install(state, hull, owned) {
+    if (!canInstall(state, hull, owned)) return false;
+    state.credits -= HULL_WORKS[hull].cost;
+    state.frontier.tower.modules.push(hull);
+    return true;
+  }
+
+  function configure(state, slot, id) {
+    if (state.run || state.frontier.active || state.soundings?.active || state.undertow?.active) return false;
+    if (slot === "rig" && (id === null || state.frontier.research.includes(id))) state.frontier.rig = id;
+    else if (slot === "support" && (id === null || ownsSupport(state, id))) state.frontier.support = id;
+    else return false;
+    return true;
+  }
+
+  function fund(state, id) {
+    const port = state.frontier;
+    const price = id === "display" ? DISPLAY_COST : RESEARCH[id];
+    if (!unlocked(state) || state.run || port.active || state.soundings?.active || state.undertow?.active || (!Object.hasOwn(RESEARCH, id) && id !== "display") ||
+        !port.samples || state.credits < price || (id === "display" ? port.display : port.research.includes(id))) return false;
+    port.samples--;
+    state.credits -= price;
+    if (id === "display") port.display = true;
+    else {
+      port.research.push(id);
+      port.rig = id;
+    }
+    return true;
+  }
+
+  function begin(state, site, revisit = false) {
+    const port = state.frontier;
+    const mode = TOWER_MODES.includes(revisit) ? revisit : null;
+    if (!docked(state) || !canVisit(state, site) ||
+        (mode ? site !== "observatory" || !canSurvey(state, mode) : revisit && (revisit !== true || site !== "relay" || !canRevisit(state)))) return false;
+    const { charge, tide } = SITES[site];
+    port.active = { site, room: "dock", charge, tide, turns: 0, visited: ["dock"], main: state.relicCore ?? (state.technique ? "reversal" : null),
+      support: port.support, rig: port.rig, anomaly: null, cache: false, report: false, sample: false, chart: false, mainUsed: false };
+    if (revisit === true) port.active.revisit = {known: [...port.revisit], found: null};
+    if (mode) {
+      const { tower } = port;
+      const reports = state.undertow.reports;
+      port.active.tower = {mode, hull: state.hull, fitted: tower.modules.includes(state.hull),
+        known: mode === "chart" ? [...tower.records] : [], picked: [], used: false,
+        signal: reports.includes("signal"), stock: reports.includes("stock")};
+    }
+    port.last = null;
+    return true;
+  }
+
+  function towerCommands(run, add, result) {
+    const { tower, room, tide, support } = run;
+    const canPick = id => !tower.known.includes(id) && !tower.picked.includes(id) &&
+      (tower.mode === "circuit" || !tower.picked.length);
+    const pick = (id, cost, finding) => {
+      add(id, cost);
+      result.at(-1).finding = finding;
+    };
+    if (canPick("coordinates")) {
+      if (room === "archive") pick("tower-axis", 1, "coordinates");
+      if (room === "hall" && tower.fitted && tower.hull === "gull" && run.anomaly === "recorded") {
+        pick("tower-optics", 1, "coordinates");
+        result.at(-1).usesFitting = true;
+      }
+      if (room === "conduit" && tower.signal) pick("tower-radio", 1, "coordinates");
+    }
+    if (room === "lab" && canPick("resonance")) {
+      pick("tower-tone", support === "song" ? 1 : 2, "resonance");
+      if (tide !== 1 && support !== "song") Object.assign(result.at(-1), {enabled: false, blocked: "towerTide"});
+    }
+    if (room === "conduit" && tower.stock) add("tower-shuttle", 1, 0, "dock");
+    if (tower.fitted && tower.hull === "reef" && !tower.used && room === "hall" && gateState(run) !== "open" && gateState(run) !== "routed") {
+      add("tower-isolator", 1, 0, "archive");
+      Object.assign(result.at(-1), {usesFitting: true, holds: true});
+    }
+  }
+
+  function commands(run) {
+    if (!run) return [];
+    const result = [];
+    const { room, charge, tide, main, mainUsed, support, rig, anomaly } = run;
+    const add = (id, cost, gain = 0, room = null, turns = 1) => result.push({ id, cost,
+      gain: Math.min(gain, SITES[run.site].charge - charge + cost), room, turns, enabled: charge >= cost });
+    if (anomaly === "pending") {
+      add("seal", support === "bell" ? 0 : 1);
+      add("record", support === "thunder" ? 1 : 2);
+      add("skip", 0);
+      if (rig === "signal") add("radio", 0);
+      add("abort", 0);
+      return result;
+    }
+
+    if (charge > 0) {
+      for (const target of EDGES[run.site][room]) add(`move.${target}`, 1, 0, target);
+      const gate = room === "hall" || room === "archive";
+      const gateOpen = ["open", "routed"].includes(gateState(run));
+      if (gate && gateOpen) {
+        const target = room === "hall" ? "archive" : "hall";
+        add(`gate.${target}`, 1, 0, target);
+      }
+      if (gate && !gateOpen && anomaly !== "skipped" && !mainUsed && main === "needle") {
+        const target = room === "hall" ? "archive" : "hall";
+        add(`needle.${target}`, 1, 0, target);
+      }
+      if (room === "archive" && (run.report || run.tower?.picked.length) && support === "compass") add("compass.dock", 2, 0, "dock", 2);
+      if (room === "conduit" && rig === "service") add("service.dock", 2, 0, "dock");
+      const side = room === "archive" || room === "lab";
+      if (side && (run.chart || support === "glass")) {
+        const target = room === "archive" ? "lab" : "archive";
+        add(`side.${target}`, 1, 0, target);
+      }
+      add("wait", 1);
+      if (!mainUsed && (main === "prism" || main === "reversal")) add(main, 0);
+      if (room === "hall" && rig === "survey" && !run.chart) add("scan", 1);
+      if (run.revisit && run.revisit.found === null) {
+        if (room === "archive" && !run.revisit.known.includes("drift-route")) add("drift-route", 1);
+        if (room === "lab" && !run.revisit.known.includes("drift-tide")) {
+          const cost = support === "song" ? 1 : 2;
+          add("drift-tide", cost);
+          if (tide !== 2 && support !== "song" && anomaly !== "recorded") {
+            result.at(-1).enabled = false;
+            result.at(-1).blocked = "tide";
+          }
+        }
+      }
+      if (run.tower) towerCommands(run, add, result);
+      if (!run.revisit && !run.tower && room === "archive" && !run.report) add("report", 1);
+      if (!run.revisit && !run.tower && !run.sample) {
+        if (room === "lab") add("sample", support === "seed" ? 0 : 1, support === "seed" ? 1 : 0);
+        if ((room === "hall" || room === "archive") && main === "lens" && !mainUsed) add("lens", 1);
+        if (room === "conduit" && support === "song" && tide === 2) add("echo", 1);
+      }
+    }
+    if (run.tower?.fitted && run.tower.hull === "whale" && !run.tower.used && ["lab", "conduit"].includes(room) && charge <= 6) {
+      add("tower-feed", 0, 3);
+      result.at(-1).usesFitting = true;
+    }
+    if (room === "conduit" && charge < SITES[run.site].charge && run.tower?.mode !== "circuit") {
+      if (!run.cache) add("charge", 0, 3);
+      else if (main === "specimen" && !mainUsed && tide === 0) add("specimen", 0, 2);
+    }
+    add(room === "dock" ? "finish" : "abort", 0);
+    return result;
+  }
+
+  function findings(run) {
+    return { report: run.report, sample: run.sample, signal: run.anomaly === "recorded",
+      memory: run.support === "dawn" && run.report && run.sample };
+  }
+
+  function rewardFor(port, run) {
+    if (run.tower) return {earned: 0, credits: run.tower.mode === "chart" ? TOWER_STARS[run.tower.picked[0]] ?? 0 : 0};
+    if (run.revisit) return {earned: 0, credits: REVISIT_STARS[run.revisit.found] ?? 0};
+    const found = findings(run);
+    const record = port.archive[run.site];
+    const earned = (found.report && !record?.report ? REWARDS.firstReport : 0) +
+      (found.sample && !record?.sample ? REWARDS.firstSample : 0);
+    const credits = (found.report ? REWARDS.report : 0) + (found.sample ? REWARDS.sample : 0) + (found.signal ? REWARDS.signal : 0);
+    return { earned, credits };
+  }
+
+  function finish(state, safe) {
+    const port = state.frontier;
+    const run = port.active;
+    const { earned, credits } = safe ? rewardFor(port, run) : { earned: 0, credits: 0 };
+    if (run.tower) {
+      const { mode, picked, hull, used } = run.tower;
+      const complete = safe && (mode === "chart" ? picked.length === 1 : circuitComplete(run));
+      const certificate = used ? hull : "baseline";
+      if (complete && mode === "chart") port.tower.records.push(picked[0]);
+      if (complete && mode === "circuit" && !port.tower.circuits.includes(certificate)) port.tower.circuits.push(certificate);
+      port.last = {site: run.site, safe, earned, credits, report: false,
+        tower: {mode, picked: safe ? [...picked] : [], complete, hull, used}};
+      state.credits = Math.min(1e9, state.credits + credits);
+      port.active = null;
+      return;
+    }
+    if (safe && run.revisit) {
+      if (run.revisit.found) port.revisit.push(run.revisit.found);
+      state.credits = Math.min(1e9, state.credits + credits);
+    } else if (safe) {
+      const record = port.archive[run.site] ??= { report: false, sample: false, signal: false, memory: false };
+      const found = findings(run);
+      for (const key of Object.keys(found)) record[key] ||= found[key];
+      port.samples += earned;
+      state.credits = Math.min(1e9, state.credits + credits);
+    }
+    port.last = { site: run.site, safe, earned, credits, report: safe && run.report };
+    if (run.revisit) port.last.revisit = safe ? run.revisit.found : null;
+    port.active = null;
+  }
+
+  const circuitComplete = run => run.tower.picked.length === TOWER_RECORDS.length && run.charge >= 1;
+
+  function act(state, id) {
+    const run = state.frontier.active;
+    const command = commands(run).find(choice => choice.id === id && choice.enabled);
+    if (!command) return false;
+    if (id === "finish" || id === "abort") {
+      finish(state, id === "finish");
+      return true;
+    }
+    applyCommand(run, command);
+    return true;
+  }
+
+  function preview(run, id) {
+    const choice = commands(run).find(command => command.id === id);
+    if (!choice?.enabled || id === "finish" || id === "abort") return null;
+    const next = { ...run };
+    applyCommand(next, choice);
+    return next;
+  }
+
+  function applyCommand(run, command) {
+    const { id } = command;
+    if (id === "skip") {
+      run.anomaly = "skipped";
+      return;
+    }
+
+    run.turns += command.turns;
+    run.charge = Math.min(SITES[run.site].charge, run.charge - command.cost + command.gain);
+    const held = (id === "seal" && run.support === "pendulum") || id.startsWith("needle.") || command.holds;
+    const step = held ? 0 : id === "reversal" ? -1 : command.turns;
+    run.tide = nextTide(run.tide, step);
+    if (command.room) {
+      run.visited = [...new Set([...visitedRooms(run), command.room])];
+      run.room = command.room;
+      if (run.room === "hall" && run.anomaly === null) run.anomaly = "pending";
+    }
+    if (id === "seal") run.anomaly = "sealed";
+    if (id === "record") run.anomaly = "recorded";
+    if (id === "radio") run.anomaly = "routed";
+    if (id === "scan") run.chart = true;
+    if (id === "charge") run.cache = true;
+    if (id === "report") run.report = true;
+    if (REVISIT_FINDINGS.includes(id)) run.revisit = {...run.revisit, found: id};
+    if (command.finding || command.usesFitting) run.tower = {...run.tower,
+      picked: command.finding ? [...run.tower.picked, command.finding] : run.tower.picked,
+      used: run.tower.used || !!command.usesFitting};
+    if (["sample", "lens", "echo"].includes(id)) run.sample = true;
+    if (Object.hasOwn(MAIN, id) || id.startsWith("needle.")) run.mainUsed = true;
+  }
+
+  function bounded(value, maximum) {
+    return Number.isInteger(value) && value >= 0 && value <= maximum;
+  }
+
+  function validRecord(record) {
+    return record && ["report", "sample", "signal", "memory"].every(key => typeof record[key] === "boolean") &&
+      (!record.memory || record.report && record.sample);
+  }
+
+  const subset = (values, allowed) => Array.isArray(values) && values.length <= allowed.length &&
+    new Set(values).size === values.length && values.every(id => allowed.includes(id));
+
+  function validTowerRun(run, state) {
+    const { tower } = run;
+    if (tower === undefined) return true;
+    const { records, modules } = state.frontier.tower;
+    const reports = state.undertow?.reports;
+    return !!tower && run.site === "observatory" && !run.revisit && !run.report && !run.sample && towerOpen(state) &&
+      TOWER_MODES.includes(tower.mode) && tower.hull === state.hull && tower.fitted === modules.includes(tower.hull) &&
+      Array.isArray(reports) && tower.signal === reports.includes("signal") && tower.stock === reports.includes("stock") &&
+      typeof tower.used === "boolean" && (!tower.used || tower.fitted) &&
+      subset(tower.known, TOWER_RECORDS) && subset(tower.picked, TOWER_RECORDS) &&
+      (tower.mode === "chart" ? records.length < TOWER_RECORDS.length && tower.picked.length <= 1 &&
+        tower.known.length === records.length && tower.known.every(id => records.includes(id)) &&
+        !tower.picked.some(id => tower.known.includes(id)) :
+        records.length === TOWER_RECORDS.length && !tower.known.length && !run.cache);
+  }
+
+  function validRun(run, state) {
+    if (!run || state.run || state.soundings?.active || state.undertow?.active || !canVisit(state, run.site) || !ROOMS.includes(run.room)) return false;
+    const main = state.relicCore ?? (state.technique ? "reversal" : null);
+    return bounded(run.charge, SITES[run.site].charge) && bounded(run.turns, 120) && bounded(run.tide, 2) &&
+      run.main === main && run.support === state.frontier.support && run.rig === state.frontier.rig &&
+      ["cache", "report", "sample", "chart", "mainUsed"].every(key => typeof run[key] === "boolean") &&
+      (run.anomaly === null || ENVIRONMENT.includes(run.anomaly)) && (run.anomaly !== "pending" || run.room === "hall") &&
+      (run.visited === undefined || (Array.isArray(run.visited) && run.visited.includes("dock") && run.visited.includes(run.room) &&
+        new Set(run.visited).size === run.visited.length && run.visited.every(room => ROOMS.includes(room)))) &&
+      (!run.chart || run.rig === "survey") && (!run.mainUsed || run.main !== null) && validTowerRun(run, state) &&
+      (run.revisit === undefined || (canRevisit(state) && run.site === "relay" && !run.report && !run.sample && run.revisit &&
+        Array.isArray(run.revisit.known) && run.revisit.known.length === state.frontier.revisit.length &&
+        run.revisit.known.every((id, index) => id === state.frontier.revisit[index]) &&
+        (run.revisit.found === null || REVISIT_FINDINGS.includes(run.revisit.found) && !run.revisit.known.includes(run.revisit.found))));
+  }
+
+  function valid(state, hulls) {
+    const port = state.frontier;
+    if (!port || !bounded(port.samples, 6) || typeof port.display !== "boolean" ||
+        !Array.isArray(port.research) || port.research.length > 3 || new Set(port.research).size !== port.research.length ||
+        !port.research.every(id => Object.hasOwn(RESEARCH, id)) || (port.rig !== null && !port.research.includes(port.rig)) ||
+        (port.support !== null && !ownsSupport(state, port.support)) || !port.archive || Array.isArray(port.archive) || typeof port.archive !== "object" ||
+        !Object.entries(port.archive).every(([site, record]) => Object.hasOwn(SITES, site) && validRecord(record))) return false;
+    if (port.archive.observatory && !port.archive.relay?.report) return false;
+    if (!Array.isArray(port.revisit) || port.revisit.length > REVISIT_FINDINGS.length || new Set(port.revisit).size !== port.revisit.length ||
+        port.revisit.some(id => !REVISIT_FINDINGS.includes(id)) || (port.revisit.length && (!state.soundings?.findings.includes("rescue") || !port.archive.relay?.report))) return false;
+    const { tower } = port;
+    if (!tower || !subset(tower.records, TOWER_RECORDS) || !subset(tower.modules, Object.keys(HULL_WORKS)) ||
+        !subset(tower.circuits, CERTIFICATES) || (tower.records.length || tower.modules.length) && !towerOpen(state) ||
+        tower.circuits.some(id => id !== "baseline" && !tower.modules.includes(id)) ||
+        tower.modules.some(hull => !hulls.includes(hull) || !workReady(state, hull)) ||
+        tower.circuits.length && tower.records.length !== TOWER_RECORDS.length) return false;
+    if (port.active !== null && !validRun(port.active, state)) return false;
+    const last = port.last;
+    if (last?.tower !== undefined) {
+      const result = last.tower;
+      return !!result && towerOpen(state) && last.site === "observatory" && typeof last.safe === "boolean" && last.report === false &&
+        last.earned === 0 && last.revisit === undefined && hulls.includes(result.hull) && TOWER_MODES.includes(result.mode) &&
+        subset(result.picked, TOWER_RECORDS) && typeof result.complete === "boolean" && typeof result.used === "boolean" &&
+        (!result.used || tower.modules.includes(result.hull)) && (last.safe || !result.complete && !result.picked.length) &&
+        (result.mode === "chart" ? result.picked.length === Number(result.complete) &&
+          last.credits === (TOWER_STARS[result.picked[0]] ?? 0) && result.picked.every(id => tower.records.includes(id)) :
+          tower.records.length === TOWER_RECORDS.length && last.credits === 0 &&
+          (!result.complete || result.picked.length === TOWER_RECORDS.length && tower.circuits.includes(result.used ? result.hull : "baseline")));
+    }
+    return last === null || (last && Object.hasOwn(SITES, last.site) && typeof last.safe === "boolean" &&
+      typeof last.report === "boolean" && bounded(last.earned, 3) && bounded(last.credits, 11) &&
+      (last.safe || !last.report && !last.earned && !last.credits) && (last.revisit === undefined ||
+        (last.site === "relay" && !last.earned && !last.report && last.credits === (REVISIT_STARS[last.revisit] ?? 0) &&
+          (last.revisit === null || last.safe && port.revisit.includes(last.revisit)))));
+  }
+
+  const api = { SITES, ROOMS, MAIN, SUPPORT, RESEARCH, DISPLAY_COST, REWARDS, REVISIT_STARS, TOWER_RECORDS, TOWER_STARS, HULL_WORKS, CERTIFICATES,
+    fresh, towerFresh, unlocked, canVisit, canRevisit, ownsSupport, towerOpen, canSurvey, workReady, canInstall, install, circuitComplete,
+    configure, fund, begin, commands, act, preview, connections, gateState, nextTide, visitedRooms, rewardFor, valid };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideFrontier = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const FRAMES = { survey: [18, 30], freight: [20, 34], tide: [22, 36] };
+  const BRANCHES = {
+    lenslink: { frame: "survey", cost: 42 }, spectral: { frame: "survey", cost: 48 },
+    recycler: { frame: "freight", cost: 44 }, catchnet: { frame: "freight", cost: 50 },
+    bracket: { frame: "tide", cost: 46 }, slip: { frame: "tide", cost: 52 },
+  };
+  const FLAGSHIPS = { survey: 68, freight: 72, tide: 76 };
+  const FLAGSHIP_WEEKS = 12;
+  const STUDIO = {
+    amber: { slot: "trail", cost: 3 }, aurora: { slot: "trail", cost: 7 },
+    brooch: { slot: "mio", cost: 6 }, window: { slot: "cabin", cost: 9 },
+    bell: { slot: "mio", cost: 2 }, prismwake: { slot: "trail", cost: 13, trials: 3 },
+    gala: { slot: "outfit", cost: 22, weeks: 8 }, starroom: { slot: "cabin", cost: 28, weeks: 12 },
+    ivory: { slot: "skin", cost: 15, proofs: 1 },
+    lantern: { slot: "skin", cost: 10, relayReport: 1 },
+    eclipse: { slot: "skin", cost: 18, constellations: 2 },
+    aurorawing: { slot: "skin", cost: 26, weeks: 12 },
+    emberstream: { slot: "trail", cost: 11, weeks: 4 },
+    tideclip: { slot: "mio", cost: 5 },
+    watchcase: { slot: "cabin", cost: 12, towerRecords: 1 },
+    spectraltrail: { slot: "trail", cost: 20, towerCircuits: 1 },
+  };
+  const SLOTS = ["trail", "mio", "cabin", "skin"];
+  const JOURNAL_COST = 6;
+  const JOURNAL_LIMIT = 36;
+  const BEACON_COST = 9;
+  const FIRST_WEEK = "2026-11-30";
+  const DAY = 86400000;
+  const FIRST = Date.parse(`${FIRST_WEEK}T00:00:00Z`);
+  const WEEK_GOALS = ["cargo", "relic", "relay"];
+
+  function fresh() {
+    return { frames: { survey: 0, freight: 0, tide: 0 }, fitted: null, trials: [], weeks: [], purchases: [],
+      decor: { trail: null, mio: null, cabin: null, skin: null }, journal: [], framed: [], exhibit: null,
+      branches: [], programs: { survey: null, freight: null, tide: null }, proofs: [], flagships: [] };
+  }
+
+  function docked(state) {
+    return !state.run && !state.frontier.active && !state.soundings?.active && !state.undertow?.active;
+  }
+
+  function missions(state) {
+    return [
+      ["outer", state.charted >= 3, 1], ["rim", state.charted >= 7, 2],
+      ["relics3", state.relics.length >= 3, 1], ["relics8", state.relics.length >= 8, 1], ["relics12", state.relics.length >= 12, 2],
+      ["relay", !!state.frontier.archive.relay?.report, 1], ["observatory", !!state.frontier.archive.observatory?.report, 1],
+      ["constellation", state.expedition.records.length >= 1, 1], ["constellations3", state.expedition.records.length >= 3, 2],
+      ["gold", state.feats.dailyGold, 2],
+      ["outerBeacon", !!state.soundings?.findings.includes("beacon"), 1],
+      ["undertowSwell", !!state.undertow?.records?.swell, 1],
+      ["observationSwell", !!state.undertow?.observation?.records.swell, 1],
+      ["towerCircuit", !!state.frontier.tower?.circuits.length, 1],
+    ];
+  }
+
+  function treasury(state) {
+    const { trials, weeks, purchases, framed, proofs } = state.economy;
+    const earned = trials.length + weeks.length + proofs.length + missions(state).reduce((sum, [, done, amount]) => sum + (done ? amount : 0), 0);
+    const spent = framed.length + purchases.reduce((sum, id) => sum + STUDIO[id].cost, 0);
+    return { earned, spent, balance: earned - spent };
+  }
+
+  function canRefit(state, id) {
+    if (!Object.hasOwn(FRAMES, id) || !docked(state) || state.returns === 0) return false;
+    const level = state.economy.frames[id];
+    return level < 2 && state.credits >= FRAMES[id][level] && (level === 0 || state.economy.trials.some(key => key.startsWith(`${id}-`)));
+  }
+
+  function refit(state, id) {
+    if (!canRefit(state, id)) return false;
+    const ship = state.economy;
+    state.credits -= FRAMES[id][ship.frames[id]];
+    ship.frames[id]++;
+    ship.fitted = id;
+    return true;
+  }
+
+  function fit(state, id) {
+    if (!docked(state) || (id !== null && (!Object.hasOwn(FRAMES, id) || !state.economy.frames[id]))) return false;
+    state.economy.fitted = id;
+    return true;
+  }
+
+  function trialCount(state, frame) {
+    return state.economy.trials.filter(key => key.startsWith(`${frame}-`)).length;
+  }
+
+  function canResearch(state, id) {
+    if (!Object.hasOwn(BRANCHES, id) || !docked(state)) return false;
+    const { frame, cost } = BRANCHES[id];
+    return state.economy.frames[frame] === 2 && trialCount(state, frame) >= 2 && state.credits >= cost &&
+      !state.economy.branches.includes(id);
+  }
+
+  function mountBranch(state, id) {
+    if (!docked(state) || !state.economy.branches.includes(id)) return false;
+    const { frame } = BRANCHES[id];
+    state.economy.programs[frame] = id;
+    state.economy.fitted = frame;
+    return true;
+  }
+
+  function research(state, id) {
+    if (!canResearch(state, id)) return false;
+    state.credits -= BRANCHES[id].cost;
+    state.economy.branches.push(id);
+    return mountBranch(state, id);
+  }
+
+  function canFlagship(state, frame) {
+    const ship = state.economy;
+    return docked(state) && Object.hasOwn(FLAGSHIPS, frame) && !ship.flagships.includes(frame) &&
+      ship.weeks.length >= FLAGSHIP_WEEKS && state.credits >= FLAGSHIPS[frame] &&
+      ship.proofs.some(id => BRANCHES[id]?.frame === frame);
+  }
+
+  function commission(state, frame) {
+    if (!canFlagship(state, frame)) return false;
+    state.credits -= FLAGSHIPS[frame];
+    state.economy.flagships.push(frame);
+    return true;
+  }
+
+  function proofKey(id, deep) {
+    return deep ? `deep-${id}` : id;
+  }
+
+  function canProve(state, id, deep) {
+    if (!Object.hasOwn(BRANCHES, id) || !docked(state) || !state.economy.branches.includes(id)) return false;
+    return !deep || (state.economy.flagships.includes(BRANCHES[id].frame) && state.economy.proofs.includes(id));
+  }
+
+  function meetsProof(run) {
+    const { program, found, extraFound, distant, used, net, storm } = run.frame;
+    const goal = { lenslink: distant, spectral: found && extraFound,
+      recycler: used === "compress" && run.cargo >= 4, catchnet: net >= 2,
+      bracket: used === "hold" && storm, slip: used === "slip" && storm };
+    return !!goal[program] && (!run.proof.deep || (run.cargo >= 7 && run.fuel >= 4));
+  }
+
+  function meetsTrial(run) {
+    const frame = run.frame;
+    if (!frame) return false;
+    if (frame.id === "survey") return frame.found && run.fuel >= run.sector + 2;
+    if (frame.id === "freight") return !!frame.used && run.cargo >= run.sector + 4;
+    return frame.storm && run.cargo >= 2;
+  }
+
+  function awardTrial(state, run) {
+    if (!meetsTrial(run)) return 0;
+    const key = `${run.frame.id}-${run.sector}`;
+    if (state.economy.trials.includes(key)) return 0;
+    state.economy.trials.push(key);
+    return [8, 12, 16][run.sector];
+  }
+
+  function unlockProgress(state, requirements) {
+    const counts = {
+      charted: () => state.charted,
+      relics: () => state.relics.length,
+      survey: () => state.contracts.survey,
+      relayReport: () => Number(!!state.frontier.archive.relay?.report),
+      reports: () => Object.values(state.frontier.archive).filter(site => site.report).length,
+      constellations: () => state.expedition.records.length,
+      deepConstellations: () => state.expedition.records.filter(record => record.slice(2).includes("1")).length,
+      flagshipRoutes: () => state.economy.proofs.filter(key => key.startsWith("deep-")).length,
+      trials: () => state.economy.trials.length,
+      weeks: () => state.economy.weeks.length,
+      proofs: () => state.economy.proofs.length,
+      towerRecords: () => state.frontier.tower?.records.length ?? 0,
+      towerCircuits: () => state.frontier.tower?.circuits.length ?? 0,
+    };
+    return Object.entries(counts).filter(([kind]) => requirements[kind])
+      .map(([kind, count]) => ({ kind, count: count(), target: requirements[kind] }));
+  }
+
+  function meetsRequirements(state, requirements) {
+    return unlockProgress(state, requirements).every(({ count, target }) => count >= target);
+  }
+
+  function studioCondition(state, id) {
+    return Object.hasOwn(STUDIO, id) && meetsRequirements(state, STUDIO[id]);
+  }
+
+  function availableDecor(state, id, slot) {
+    if (id === null) return true;
+    if (id === "silver") return slot === "trail" && state.economy.trials.length >= 3;
+    if (id === "wayfarer") return slot === "cabin" && state.economy.weeks.length >= 12;
+    return Object.hasOwn(STUDIO, id) && STUDIO[id].slot === slot && state.economy.purchases.includes(id);
+  }
+
+  function decorate(state, slot, id) {
+    if (slot === "outfit") {
+      if (!availableDecor(state, id, slot)) return false;
+      state.mioOutfit = id ?? "original";
+      return true;
+    }
+    if (!SLOTS.includes(slot) || !availableDecor(state, id, slot)) return false;
+    state.economy.decor[slot] = id;
+    return true;
+  }
+
+  function purchase(state, id) {
+    if (!Object.hasOwn(STUDIO, id) || !studioCondition(state, id) || state.economy.purchases.includes(id) || treasury(state).balance < STUDIO[id].cost) return false;
+    state.economy.purchases.push(id);
+    return decorate(state, STUDIO[id].slot, id);
+  }
+
+  function canWriteJournal(state) {
+    const { last } = state;
+    const entries = state.economy.journal;
+    return docked(state) && last?.success && last.trip > 0 && state.credits >= JOURNAL_COST &&
+      entries.length < JOURNAL_LIMIT && !entries.some(entry => entry.trip === last.trip);
+  }
+
+  function writeJournal(state) {
+    if (!canWriteJournal(state)) return false;
+    const { trip, sector, turns, payout, frame } = state.last;
+    state.credits -= JOURNAL_COST;
+    state.economy.journal.push({ trip, sector, turns, payout, frame: frame ?? null });
+    return true;
+  }
+
+  function exhibitJournal(state, trip) {
+    const e = state.economy;
+    if (!e.journal.some(entry => entry.trip === trip)) return false;
+    if (!e.framed.includes(trip)) {
+      if (treasury(state).balance < 1) return false;
+      e.framed.push(trip);
+    }
+    e.exhibit = trip;
+    return true;
+  }
+
+  function weekStart(date) {
+    const time = Date.parse(`${date}T00:00:00Z`);
+    if (!Number.isFinite(time)) return null;
+    const offset = (new Date(time).getUTCDay() + 6) % 7;
+    return new Date(time - offset * DAY).toISOString().slice(0, 10);
+  }
+
+  function isWeek(day) {
+    return typeof day === "string" && /^\d{4}-\d\d-\d\d$/.test(day) && day >= FIRST_WEEK && weekStart(day) === day;
+  }
+
+  function weekGoal(day) {
+    const index = Math.round((Date.parse(`${day}T00:00:00Z`) - FIRST) / (7 * DAY));
+    return WEEK_GOALS[index % WEEK_GOALS.length];
+  }
+
+  function meetsWeek(run, relays) {
+    const goal = weekGoal(run.day);
+    if (goal === "cargo") return run.cargo >= 5;
+    if (goal === "relic") return run.relics.length >= 1;
+    return run.cargo >= 3 && relays >= 1;
+  }
+
+  function bounded(value, limit) {
+    return Number.isInteger(value) && value >= 0 && value <= limit;
+  }
+
+  function unique(values, limit, predicate) {
+    return Array.isArray(values) && values.length <= limit && new Set(values).size === values.length && values.every(predicate);
+  }
+
+  function valid(state) {
+    const e = state.economy;
+    return e && e.frames && Object.keys(FRAMES).every(id => bounded(e.frames[id], 2)) &&
+      (e.fitted === null || (Object.hasOwn(FRAMES, e.fitted) && e.frames[e.fitted] > 0)) &&
+      unique(e.trials, 9, key => typeof key === "string" && /^(survey|freight|tide)-[0-2]$/.test(key) && e.frames[key.split("-")[0]] > 0) &&
+      unique(e.weeks, 5200, isWeek) && unique(e.purchases, Object.keys(STUDIO).length, id => Object.hasOwn(STUDIO, id)) &&
+      e.decor && SLOTS.every(slot => availableDecor(state, e.decor[slot], slot)) &&
+      Array.isArray(e.journal) && e.journal.length <= JOURNAL_LIMIT &&
+      unique(e.journal.map(entry => entry?.trip), JOURNAL_LIMIT, trip => bounded(trip, state.sorties) && trip > 0) &&
+      e.journal.every(entry => bounded(entry.sector, 2) && bounded(entry.turns, 120) && bounded(entry.payout, 210) &&
+        (entry.frame === null || Object.hasOwn(FRAMES, entry.frame))) &&
+      unique(e.framed, JOURNAL_LIMIT, trip => e.journal.some(entry => entry.trip === trip)) &&
+      (e.exhibit === null || e.framed.includes(e.exhibit)) &&
+      unique(e.branches, 6, id => Object.hasOwn(BRANCHES, id) && e.frames[BRANCHES[id].frame] === 2) &&
+      e.programs && Object.keys(FRAMES).every(frame => e.programs[frame] === null ||
+        (e.branches.includes(e.programs[frame]) && BRANCHES[e.programs[frame]].frame === frame)) &&
+      unique(e.flagships, 3, frame => Object.hasOwn(FLAGSHIPS, frame) && e.weeks.length >= FLAGSHIP_WEEKS) &&
+      unique(e.proofs, 12, key => typeof key === "string" && (e.branches.includes(key) ||
+        (key.startsWith("deep-") && e.branches.includes(key.slice(5)) && e.proofs.includes(key.slice(5)) &&
+          e.flagships.includes(BRANCHES[key.slice(5)].frame)))) &&
+      e.flagships.every(frame => e.proofs.some(id => BRANCHES[id]?.frame === frame)) && treasury(state).balance >= 0;
+  }
+
+  const api = { FRAMES, BRANCHES, FLAGSHIPS, FLAGSHIP_WEEKS, STUDIO, SLOTS, FIRST_WEEK, JOURNAL_COST, JOURNAL_LIMIT, BEACON_COST,
+    fresh, missions, treasury, canRefit, refit, fit, trialCount, canResearch, research, mountBranch, canFlagship, commission, proofKey,
+    canProve, meetsProof, meetsTrial, awardTrial, unlockProgress, meetsRequirements, studioCondition, availableDecor, decorate, purchase, canWriteJournal, writeJournal,
+    exhibitJournal, weekStart, isWeek, weekGoal, meetsWeek, valid };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideEconomy = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const PLACES = ["port", "marker", "shoal", "relay", "light", "wreck"];
+  const FINDINGS = ["bearing", "beacon", "rescue"];
+  const BASE = [["port", "marker", 2], ["marker", "shoal", 2, 2], ["marker", "relay", 3], ["shoal", "light", 3, 1], ["relay", "light", 3]];
+  const REVISION = "soundings-v1";
+  const MAX_TURNS = 90;
+  const fresh = () => ({known: ["port", "marker"], findings: [], active: null, last: null});
+  const unlocked = state => state.returns > 0 || !!state.frontier.archive.relay?.report;
+  const stage = data => FINDINGS.find(id => !data.findings.includes(id)) ?? "complete";
+  const phase = run => (run.turn + (run.hull === "twin" ? 1 : 0)) % 3;
+
+  function begin(state, performance) {
+    if (!unlocked(state) || state.run || state.frontier.active || state.soundings.active || state.undertow?.active) return false;
+    state.soundings.active = {rules: REVISION, here: "port", turn: 0, fuel: performance.maxFuel, ...performance,
+      hull: state.hull, core: state.relicCore, frame: state.economy.fitted, report: !!state.frontier.archive.relay?.report,
+      known: [...state.soundings.known], finding: null, charged: false, coreUsed: false, hullUsed: false, traced: false, towing: false};
+    state.soundings.last = null;
+    return true;
+  }
+
+  function edges(data, run) {
+    const routes = [...BASE];
+    if (data.findings.includes("beacon") || run.finding === "beacon") routes.push(["light", "port", 4]);
+    if (data.findings.includes("beacon")) {
+      routes.push(["light", "wreck", 3, 1]);
+      if (run.traced || run.report) routes.push(["relay", "wreck", 2]);
+    }
+    return routes;
+  }
+
+  function actions(data) {
+    const run = data.active;
+    if (!run) return [];
+    const result = [];
+    const next = (phase(run) + 1) % 3;
+    const objective = stage(data);
+    const add = (id, cost, details = {}) => {
+      const enabled = details.enabled !== false && run.fuel >= cost;
+      result.push({id, cost, next, ...details, enabled,
+        danger: enabled && run.fuel === cost && (details.to ?? run.here) !== "port"});
+    };
+    if (run.turn >= MAX_TURNS) {
+      add(run.here === "port" ? "return" : "abort", 0);
+      return result;
+    }
+    for (const [a, b, base, storm] of edges(data, run)) {
+      const to = run.here === a ? b : run.here === b ? a : null;
+      if (!to) continue;
+      const rough = next === storm;
+      const cost = base + (rough ? Math.max(0, 2 - run.protection - Number(run.hull === "reef")) : 0) + Number(run.towing);
+      add(`move:${to}`, cost, {to, rough});
+    }
+    if (run.here === "marker" && objective === "bearing" && !run.finding) add("bearing", 1);
+    if (run.here === "relay" && !run.charged) add("charge", 0, {gain: Math.min(run.relayGain + 2, run.maxFuel - run.fuel)});
+    if (run.here === "relay" && objective === "rescue" && !run.traced && !run.report) {
+      const lens = run.core === "lens" && !run.coreUsed;
+      add(lens ? "lens" : "trace", lens ? 0 : 1);
+    }
+    if (run.here === "light" && objective === "beacon" && !run.finding) {
+      add("beacon", 1, {enabled: phase(run) === 2});
+      if (run.report) add("relay-beacon", 2);
+    }
+    if (run.here === "wreck" && objective === "rescue" && !run.finding) {
+      add("guide", 1, {enabled: phase(run) === 0 || run.frame === "survey"});
+      if (run.hull === "whale") add("tow", 2);
+    }
+    const freeWait = run.hull === "gull" && !run.hullUsed;
+    add("wait", freeWait ? 0 : 1, {freeWait});
+    if (run.core === "prism" && !run.coreUsed) add("prism", 0);
+    if (run.here === "port" && run.turn) add("return", 0);
+    if (run.here !== "port") add("abort", 0);
+    return result;
+  }
+
+  function finish(state, safe) {
+    const data = state.soundings;
+    const run = data.active;
+    const id = safe ? run.finding : null;
+    const credits = id === "bearing" ? 4 : id === "beacon" ? 7 : 0;
+    if (safe) data.known = run.known;
+    if (id) data.findings.push(id);
+    state.credits = Math.min(1e9, state.credits + credits);
+    data.last = {safe, id, fuel: run.fuel, credits};
+    data.active = null;
+  }
+
+  function act(state, id) {
+    const data = state.soundings;
+    const run = data.active;
+    const action = actions(data).find(choice => choice.id === id && choice.enabled);
+    if (!action) return false;
+    if (id === "abort" || id === "return") {
+      finish(state, id === "return");
+      return true;
+    }
+    run.fuel -= action.cost;
+    run.turn++;
+    if (action.to) {
+      run.here = action.to;
+      if (!run.known.includes(run.here)) run.known.push(run.here);
+    }
+    if (action.freeWait) run.hullUsed = true;
+    if (id === "prism" || id === "lens") run.coreUsed = true;
+    if (id === "lens" || id === "trace") run.traced = true;
+    if (id === "charge") {run.fuel += action.gain; run.charged = true;}
+    if (id === "bearing") run.finding = "bearing";
+    if (id === "beacon" || id === "relay-beacon") run.finding = "beacon";
+    if (id === "guide" || id === "tow") run.finding = "rescue";
+    if (id === "tow") run.towing = true;
+    if (!run.fuel && run.here !== "port") finish(state, false);
+    return true;
+  }
+
+  const whole = (value, low, high) => Number.isSafeInteger(value) && value >= low && value <= high;
+  const subset = (items, allowed) => Array.isArray(items) && items.length <= allowed.length && new Set(items).size === items.length && items.every(id => allowed.includes(id));
+  const discoverable = findings => findings.includes("beacon") ? PLACES : PLACES.slice(0, -1);
+  function valid(state, performance) {
+    const data = state.soundings;
+    if (!data || !subset(data.findings, FINDINGS) || data.findings.some((id, i) => id !== FINDINGS[i]) ||
+        !subset(data.known, discoverable(data.findings)) || !["port", "marker"].every(id => data.known.includes(id))) return false;
+    const last = data.last;
+    if (last !== null && (!last || typeof last.safe !== "boolean" || !whole(last.fuel, 0, 27) ||
+        (last.id !== null && (!last.safe || !data.findings.includes(last.id))) || last.credits !== (({bearing: 4, beacon: 7})[last.id] ?? 0))) return false;
+    const run = data.active;
+    if (run === null) return true;
+    return !!run && unlocked(state) && !state.run && !state.frontier.active && last === null && run.rules === REVISION &&
+      run.hull === state.hull && run.core === state.relicCore && run.frame === state.economy.fitted && run.report === !!state.frontier.archive.relay?.report &&
+      ["maxFuel", "relayGain", "protection"].every(key => run[key] === performance[key]) &&
+      subset(run.known, discoverable(data.findings)) && data.known.every(id => run.known.includes(id)) && run.known.includes(run.here) &&
+      whole(run.fuel, run.here === "port" ? 0 : 1, run.maxFuel) && whole(run.turn, 0, MAX_TURNS) &&
+      (run.finding === null || FINDINGS.includes(run.finding) && run.finding === stage(data)) &&
+      ["charged", "coreUsed", "hullUsed", "traced", "towing"].every(key => typeof run[key] === "boolean") &&
+      (!run.coreUsed || ["prism", "lens"].includes(run.core)) && (!run.hullUsed || run.hull === "gull") &&
+      (!run.towing || run.hull === "whale" && run.finding === "rescue");
+  }
+
+  const api = {PLACES, FINDINGS, fresh, unlocked, stage, phase, begin, edges, actions, act, valid};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideSoundings = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const RULES = "undertow-v1";
+  const WEATHERS = ["quiet", "swell"];
+  const TOOLS = ["meter", "line"];
+  const METHODS = ["decode", "haul"];
+  const REPORTS = ["signal", "stock"];
+  const PAY = {quiet: 4, swell: 7};
+  const OBSERVATION_PAY = {quiet: 6, swell: 10};
+  const RECEIVER = Object.freeze({stars: 24, fragments: 3});
+  const observationFresh = () => ({next: "quiet", records: {quiet: null, swell: null}, receiver: false});
+  const fresh = () => ({next: "quiet", records: {quiet: null, swell: null}, reports: [], active: null, last: null,
+    observation: observationFresh()});
+  const unlocked = state => state.frontier.revisit.length > 0;
+  const observationUnlocked = state => !!state.undertow.records.quiet;
+  const observationComplete = run => run.leg === 3 && run.marks === 2 && run.load <= 2;
+  const reserve = (leg, load) => 4 + leg * 2 + (load >= 3 ? 2 : 0);
+  const reportFor = hull => hull === "gull" || hull === "twin" ? "signal" : "stock";
+
+  function dispatchChoices(state, hulls) {
+    if (!state.undertow.records.quiet && !state.undertow.records.swell) return [];
+    return hulls.filter(hull => hull !== state.hull && !state.undertow.reports.includes(reportFor(hull)));
+  }
+
+  function begin(state, performance, hulls, dispatch, observation = false) {
+    const data = state.undertow;
+    if (!unlocked(state) || data.active || state.run || state.frontier.active || state.soundings.active ||
+        (observation && (!observationUnlocked(state) || dispatch !== null)) ||
+        (dispatch !== null && !dispatchChoices(state, hulls).includes(dispatch))) return false;
+    const agenda = observation ? data.observation : data;
+    data.active = {rules: RULES, weather: agenda.next, ...performance, fuel: performance.maxFuel,
+      hull: state.hull, core: state.relicCore, frame: state.economy.fitted, dispatch,
+      leg: 0, load: 0, method: null, tool: null, signal: false};
+    if (observation) Object.assign(data.active, {kind: "observation", marks: 0, support: state.frontier.support});
+    data.last = null;
+    return true;
+  }
+
+  function canResearch(state) {
+    const data = state.undertow;
+    return !!data.observation.records.quiet && !data.observation.receiver && !data.active &&
+      !state.run && !state.frontier.active && !state.soundings.active &&
+      state.credits >= RECEIVER.stars && state.fragments >= RECEIVER.fragments;
+  }
+
+  function research(state) {
+    if (!canResearch(state)) return false;
+    state.credits -= RECEIVER.stars;
+    state.fragments -= RECEIVER.fragments;
+    state.undertow.observation.receiver = true;
+    return true;
+  }
+
+  function observe(run, data, add) {
+    const storm = run.weather === "swell";
+    const signal = data.reports.includes("signal");
+    const stock = data.reports.includes("stock");
+    if (run.leg === 0) {
+      add("trace", run.hull === "gull" || run.frame === "survey" ? 2 : 3, {mark: 1});
+      add("skim", 1, {mark: 1, load: storm ? 3 : 2});
+    } else if (run.leg === 1) {
+      add("sweep", 3, {mark: 1, load: storm ? 2 : 1});
+      if (run.support === "song") add("listen", 2, {mark: 1});
+      if (run.hull === "gull" && run.load === 0) add("glint", 2, {mark: 1});
+      if (signal || run.tool === "meter") add("filter", signal ? 2 : 4, {mark: 1, load: -1});
+      add("forego", 1);
+    } else if (run.leg === 2) {
+      add("shield", Math.max(1, (storm ? 4 : 3) - run.protection - Number(run.hull === "reef")),
+        {load: run.tool === "line" ? -2 : -1});
+      add("transmit", 1, {load: storm ? 2 : 1});
+      if (run.hull === "reef" && run.load >= 2) add("ground", 1, {load: -3});
+      if (stock) add("buoy", 2, {gain: 2, load: -Number(run.tool === "line")});
+      if (data.observation.receiver && run.marks === 2) add("calibrate", 2, {load: -3});
+    }
+  }
+
+  function actions(state) {
+    const run = state.undertow.active;
+    if (!run) return [];
+    const results = [];
+    const readings = state.frontier.revisit;
+    const reports = state.undertow.reports;
+    const rough = run.weather === "swell";
+    const tow = run.hull === "whale" || run.tool === "line";
+    const canDecode = readings.includes("drift-route") || reports.includes("signal") || run.signal || run.tool === "meter" || run.core === "lens";
+    const add = (id, cost, extra = {}) => {
+      const leg = run.leg + 1;
+      const fuel = Math.min(run.maxFuel, run.fuel - cost + (extra.gain ?? 0));
+      const load = Math.max(0, run.load + (extra.load ?? 0));
+      const needed = reserve(leg, load);
+      results.push({...extra, id, cost, fuel, load, needed, leg, enabled: extra.available !== false && cost <= run.fuel,
+        ...(run.kind === "observation" && {marks: run.marks + (extra.mark ?? 0)}),
+        danger: load >= 5 ? "load" : fuel < needed ? "fuel" : null});
+    };
+    if (run.kind === "observation" && (run.leg !== 1 || run.tool !== null)) {
+      observe(run, state.undertow, add);
+    } else if (run.leg === 0) {
+      const gain = run.relayGain + Number(readings.includes("drift-tide")) + Number(reports.includes("stock"));
+      const observedSignal = reports.includes("signal");
+      add("receive", 3, {gain, load: rough ? 2 : 1});
+      add("bypass", 2);
+      if (readings.includes("drift-route") || observedSignal) add("chart", 1, {signal: true, load: rough && !observedSignal ? 1 : 0});
+    } else if (run.leg === 1 && run.tool === null) {
+      for (const tool of TOOLS) results.push({id: tool, tool, enabled: true});
+    } else if (run.leg === 1) {
+      add("decode", 4, {available: canDecode, method: "decode"});
+      add("haul", 2, {load: tow ? 1 : 3, method: "haul"});
+      add("miss", 1);
+    } else if (run.leg === 2) {
+      const protection = run.protection + Number(run.hull === "reef");
+      add("shelter", Math.max(2, (rough ? 5 : 3) - protection));
+      add("sail", 1, {load: rough ? (tow ? 1 : 2) : 1});
+      if (readings.includes("drift-tide") || run.frame === "tide") add("tune", 2);
+      if (reports.includes("stock")) add("cache", 3, {gain: 2});
+    }
+    if (run.leg > 0) results.push({id: "return", cost: reserve(run.leg, run.load), enabled: run.fuel >= reserve(run.leg, run.load)});
+    else results.push({id: "abort", enabled: true});
+    return results;
+  }
+
+  function finish(state, safe) {
+    const data = state.undertow, run = data.active;
+    const observation = run.kind === "observation";
+    const agenda = observation ? data.observation : data;
+    const completed = safe && (observation ? observationComplete(run) : run.leg === 3 && run.method !== null);
+    const prior = agenda.records[run.weather];
+    const first = completed && prior === null;
+    const payout = first ? (observation ? OBSERVATION_PAY : PAY)[run.weather] : 0;
+    if (completed) {
+      if (!prior || run.fuel > prior.fuel || run.fuel === prior.fuel && run.load < prior.load) {
+        agenda.records[run.weather] = {fuel: run.fuel, load: run.load, ...(observation ? {} : {method: run.method})};
+      }
+      agenda.next = run.weather === "quiet" ? "swell" : "quiet";
+    }
+    const report = safe && run.leg >= 2 && run.dispatch ? reportFor(run.dispatch) : null;
+    if (report) data.reports.push(report);
+    data.last = {safe, completed, first, payout, report, weather: run.weather, fuel: run.fuel};
+    if (observation) Object.assign(data.last, {kind: "observation", marks: run.marks, load: run.load});
+    state.credits = Math.min(1e9, state.credits + payout);
+    data.active = null;
+  }
+
+  function act(state, id) {
+    const run = state.undertow.active;
+    const action = actions(state).find(entry => entry.id === id && entry.enabled);
+    if (!action) return false;
+    if (id === "abort") finish(state, false);
+    else if (id === "return") {
+      run.fuel -= action.cost;
+      finish(state, true);
+    } else if (action.tool) run.tool = action.tool;
+    else {
+      run.leg = action.leg;
+      run.fuel = action.fuel;
+      run.load = action.load;
+      if (action.signal) run.signal = true;
+      if (action.method) run.method = action.method;
+      if (action.marks !== undefined) run.marks = action.marks;
+      if (action.danger) finish(state, false);
+    }
+    return true;
+  }
+
+  const bounded = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+  function valid(state, performance, hulls) {
+    const data = state.undertow;
+    if (!data || !WEATHERS.includes(data.next) || !data.records || !Array.isArray(data.reports) ||
+        data.reports.length > REPORTS.length || new Set(data.reports).size !== data.reports.length ||
+        data.reports.some(report => !REPORTS.includes(report))) return false;
+    if (!WEATHERS.every(id => {
+      const record = data.records[id];
+      return record === null || (record && bounded(record.fuel, 27) && bounded(record.load, 4) && METHODS.includes(record.method));
+    }) || (data.records.swell || data.reports.length || data.next === "swell") && !data.records.quiet) return false;
+    const chart = data.observation;
+    if (!chart || !WEATHERS.includes(chart.next) || !chart.records || typeof chart.receiver !== "boolean" ||
+        !WEATHERS.every(id => {
+          const record = chart.records[id];
+          return record === null || observationUnlocked(state) && record && bounded(record.fuel, 27) && bounded(record.load, 2);
+        }) || (chart.next === "swell" || chart.records.swell || chart.receiver) && !chart.records.quiet) return false;
+    if ((data.records.quiet || data.last || data.active) && !unlocked(state)) return false;
+    const last = data.last;
+    if (last !== null && (!last || !WEATHERS.includes(last.weather) || !bounded(last.fuel, 27) ||
+        !["safe", "completed", "first"].every(key => typeof last[key] === "boolean") ||
+        (last.first && !last.completed) ||
+        (last.kind === "observation" ? !observationUnlocked(state) || !bounded(last.marks, 2) || !bounded(last.load, 6) ||
+          last.report !== null || last.completed && (!last.safe || !chart.records[last.weather] || last.marks !== 2 || last.load > 2) ||
+          last.payout !== (last.first ? OBSERVATION_PAY[last.weather] : 0) :
+          last.kind !== undefined || last.completed && (!last.safe || !data.records[last.weather]) ||
+          last.payout !== (last.first ? PAY[last.weather] : 0) ||
+          last.report !== null && (!last.safe || !data.reports.includes(last.report))))) return false;
+    const run = data.active;
+    if (run === null) return true;
+    const observation = run?.kind === "observation";
+    return !!run && last === null && run.rules === RULES && run.weather === (observation ? chart : data).next &&
+      !state.run && !state.frontier.active && !state.soundings.active &&
+      run.hull === state.hull && run.core === state.relicCore && run.frame === state.economy.fitted &&
+      ["maxFuel", "relayGain", "protection"].every(key => run[key] === performance[key]) &&
+      bounded(run.fuel, run.maxFuel) && bounded(run.leg, 3) && bounded(run.load, 4) && run.fuel >= reserve(run.leg, run.load) &&
+      (run.tool === null ? run.leg <= 1 : run.leg >= 1 && TOOLS.includes(run.tool)) &&
+      typeof run.signal === "boolean" &&
+      (observation ? observationUnlocked(state) && run.method === null && run.dispatch === null && !run.signal &&
+        run.support === state.frontier.support && bounded(run.marks, Math.min(run.leg, 2)) && (!run.leg || run.marks >= 1) :
+        run.kind === undefined && (run.method === null || run.leg >= 2 && METHODS.includes(run.method)) &&
+        (run.dispatch === null || dispatchChoices(state, hulls).includes(run.dispatch)));
+  }
+
+  const api = {WEATHERS, RECEIVER, OBSERVATION_PAY, fresh, observationFresh, unlocked, observationUnlocked, observationComplete, reserve, reportFor, dispatchChoices,
+    begin, canResearch, research, actions, act, valid};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideUndertow = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const F = typeof module === "object" && module.exports ? require("./frontier") : root.StarTideFrontier;
+  const E = typeof module === "object" && module.exports ? require("./economy") : root.StarTideEconomy;
+  const C = typeof module === "object" && module.exports ? require("./soundings") : root.StarTideSoundings;
+  const U = typeof module === "object" && module.exports ? require("./undertow") : root.StarTideUndertow;
+  const VERSION = "0.22.0";
+  const SCHEMA = 20;
+  const AUDIO_DEFAULTS = Object.freeze({ music: 55, effects: 100, voice: 80 });
+  const COLS = 8;
+  const ROWS = 6;
+  const HOME = 33;
+  const STORAGE = "star-tide-save";
+  const SAVE_LIMIT = 256000;
+  const DAILY_RULESET = "daily-v1";
+  const DAILY_ACTION_LIMIT = 26;
+  const SIGNALS = [[27, 14], [10, 39], [44, 5]];
+  const FOLDED_SIGNALS = [SIGNALS[0], [19, 47], [28, 6]];
+  const FOLDS = [
+    null,
+    { clear: [7, 38, 45], storms: [[26, 1], [29, 2]] },
+    { clear: [2, 20, 45], storms: [[19, 0], [37, 1]] },
+  ];
+  const RESERVED_SIGNALS = new Set([...SIGNALS.flat(), ...FOLDED_SIGNALS.flat()]);
+  const CONSTELLATIONS = ["灯のゆりかご", "暁のしずく", "星を曳く舟", "双針の幻灯",
+    "遠雷を抱く鯨", "流星の手紙", "夜明けの羅針", "双灯の環"];
+  const PHASES = ["凪", "満潮", "引潮"];
+  const DAILY_TIERS = [25, 45, 65];
+  const dayFormat = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  const SECTORS = [
+    { name: "薄明の礁", unlock: 0, storms: 7, rule: "" },
+    { name: "玻璃の海", unlock: 3, storms: 10, rule: "凪に中継点へ入ると充電量＋3" },
+    { name: "夜明けの縁", unlock: 7, storms: 14, rule: "逆潮 · 凪、引潮、満潮の順に進行" },
+  ];
+  const UPGRADES = [
+    { id: "tank", name: "燃料タンク", info: "最大燃料が2増加", costs: [14, 30, 56] },
+    { id: "relay", name: "中継受電器", info: "中継点の充電量が1増加", costs: [16, 34, 60] },
+    { id: "hull", name: "位相装甲", info: "星嵐の追加消費が1減少", costs: [26, 58] },
+  ];
+  const CONTRACTS = {
+    gather: { name: "採集便", reward: 7, detail: "星片を7個集めて帰港" },
+    survey: { name: "測候便", reward: 8, detail: "中継点を2か所利用し、星片を3個集めて帰港" },
+    recover: { name: "遺物回収便", reward: 9, detail: "遺物を回収し、燃料を3残して帰港" },
+  };
+  const RELICS = [
+    ["凪のプリズム", "光を浴びると、星潮の止まった一瞬を映す。"],
+    ["古い航路針", "針の先は、もう存在しないはずの港を指している。"],
+    ["珊瑠の振子", "外から力を加えなくても、三拍子で揺れ続ける。"],
+    ["眠りのレンズ", "覗いた人にだけ、昔の星図が見えるという。"],
+    ["群青の標本", "深い青の内部に、小さな発光体が浮いている。"],
+    ["薄明の鐘", "鳴らしても無音だが、周囲の粒子が輪を描く。"],
+    ["星鯨の譜面", "紙片に刻まれた点列は、潮の満ち引きと同じ周期を持つ。"],
+    ["空の羅針盤", "三本の針が、別々の星潮の位相を追っている。"],
+    ["白環の種子", "殻の白い帯は、光を当てると少しずつ開く。"],
+    ["遠雷のレコード", "針を落とすたび、異なる雷鳴が記録される。"],
+    ["終端の硝子", "裏側から見ると、船が通る前の航路が残っている。"],
+    ["黎明の余韻", "持ち帰った夜にだけ、窓辺が淡く明るくなった。"],
+  ];
+  const RELIC_CORES = Object.freeze({ prism: 0, needle: 1, lens: 3, specimen: 4 });
+  const CORE_ACTION = -3;
+  const CORE_MOVE_BASE = -4;
+  const FRAME_BURN = -53;
+  const FRAME_REPACK = -54;
+  const FRAME_SKIP = -55;
+  const FRAME_COMPRESS = -56;
+  const FRAME_MOVE_BASE = -60;
+  const FRAME_SLIP_BASE = -110;
+  const RELAY_ACTION = -160;
+  const MIO_OUTFITS = {
+    original: () => true,
+    mechanic: state => state.relics.length >= 3,
+    observer: state => pinUnlocked(state),
+    gala: state => E.availableDecor(state, "gala", "outfit"),
+  };
+  const CABIN_LAMP_COST = 2;
+  const FIRST_MAP = [
+    ".2.aR.1c", "1b.+.c.R", "..2a.2+.", "c2..3b.2",
+    ".H2b+.cR", "1..2.2..",
+  ].join("");
+  const PROOF_MAPS = {
+    survey: ["....R...", "..+..b..", ".2.a..3.", "..c...a.", ".H23.+..", "..1...c."],
+    freight: ["....R...", "..+...b.", ".2.a..3.", "..3.a...", ".H223+..", "..2.b..."],
+    tide: ["..a...+.", "..+..c..", ".2.a..3.", "..2...R.", ".H2b.+..", "..3.b..."],
+  };
+  const DEEP_TERRAIN = {
+    survey: { 27: "a", 35: "b", 37: "a", 42: "3" },
+    freight: { 18: "3", 25: "2", 27: "3", 35: "c", 42: "b" },
+    tide: { 25: "b", 27: "c", 41: "a" },
+  };
+  const BADGES = [
+    { name: "初航の灯", detail: "探査を1回完了する", earned: state => state.charted >= 1 },
+    { name: "礁の向こう", detail: "探査を3回完了する", earned: state => state.charted >= 3 },
+    { name: "外縁の地図師", detail: "探査を7回完了する", earned: state => state.charted >= 7 },
+    { name: "積荷の名匠", detail: "一航海で星片を20個獲得する", earned: state => state.best >= 20 },
+    { name: "最後の一滴", detail: "星片か遺物を積み、燃料0で帰港する", earned: state => state.feats.lastDrop },
+    { name: "双星の回収", detail: "一航海で遺物を2点持ち帰る", earned: state => state.feats.doubleRelic },
+    { name: "星潮の蒐集家", detail: "遺物図鑑の12種をすべて集める", earned: state => state.relics.length === RELICS.length },
+    { name: "黎明のメダル", detail: "日替わりで65点以上を記録する", earned: state => state.feats.dailyGold },
+  ];
+  const HULLS = {
+    standard: { fuel: 18, relay: 4 },
+    gull: { fuel: 16, relay: 4, price: 24, charted: 1 },
+    crab: { fuel: 17, relay: 3, price: 40, relics: 3 },
+    whale: { fuel: 21, relay: 2, relayReport: 1 },
+    reef: { fuel: 16, relay: 3, price: 62, charted: 7 },
+    twin: { fuel: 17, relay: 4, deepConstellations: 1, flagshipRoutes: 1 },
+  };
+  const LIVERIES = {
+    standard: {},
+    amber: { charted: 1 },
+    violet: { relics: 3 },
+    nautilus: { survey: 3 },
+    caravan: { relics: 8 },
+    comet: { constellations: 3 },
+    reefguard: { reports: 2 },
+    starweave: { flagshipRoutes: 3 },
+  };
+
+  function hash(value) {
+    let result = 2166136261;
+    for (const char of String(value)) result = Math.imul(result ^ char.charCodeAt(0), 16777619);
+    return result >>> 0;
+  }
+
+  function random(seed) {
+    let state = seed;
+    return max => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return Math.floor(state / 4294967296 * max);
+    };
+  }
+
+  function mapFor(run) {
+    const cells = baseMap(run);
+    if (run.cache !== undefined) cells[run.cache] = { kind: "echo", value: 4 };
+    return cells;
+  }
+
+  function baseMap(run) {
+    if (run.seed === "first" || run.proof) {
+      let relic = 0;
+      const frame = run.proof && E.BRANCHES[run.proof.id].frame;
+      const layout = frame ? PROOF_MAPS[frame].join("") : FIRST_MAP;
+      return [...layout].map((symbol, index) => {
+        const char = (run.proof?.deep && DEEP_TERRAIN[frame][index]) || symbol;
+        if (char === "H") return { kind: "home" };
+        if (char === "+") return { kind: "relay" };
+        if (char === "R") return { kind: "relic", value: run.proof ? run.sector * 4 : relic++ };
+        if ("abc".includes(char)) return { kind: "storm", value: "abc".indexOf(char) };
+        if ("123".includes(char)) return { kind: "shard", value: Number(char) };
+        return { kind: "empty" };
+      });
+    }
+    const roll = random(hash(run.seed));
+    const cells = Array.from({ length: COLS * ROWS }, () => ({ kind: "empty" }));
+    cells[HOME] = { kind: "home" };
+    const nearby = [HOME - COLS, HOME + 1, HOME + COLS, HOME - 1];
+    cells[nearby.splice(roll(nearby.length), 1)[0]] = { kind: "shard", value: 2 };
+    cells[nearby.splice(roll(nearby.length), 1)[0]] = { kind: "shard", value: 1 };
+    const far = cells.map((_, index) => index).filter(index => distance(index, HOME) >= 3);
+    const relicIds = Array.from({ length: 4 }, (_, index) => run.sector * 4 + index);
+    for (let index = 0; index < 3; index++) {
+      cells[far.splice(roll(far.length), 1)[0]] = { kind: "relic", value: relicIds.splice(roll(relicIds.length), 1)[0] };
+    }
+    const middle = far.filter(index => distance(index, HOME) <= 5);
+    cells[middle.splice(roll(middle.length), 1)[0]] = { kind: "relay" };
+    const available = far.filter(index => cells[index].kind === "empty");
+    cells[available.splice(roll(available.length), 1)[0]] = { kind: "relay" };
+    const open = cells.map((_, index) => index).filter(index => cells[index].kind === "empty");
+    for (let index = 0; index < SECTORS[run.sector].storms; index++) {
+      const eligible = open.filter(position => distance(position, HOME) >= 2);
+      const position = eligible[roll(eligible.length)];
+      open.splice(open.indexOf(position), 1);
+      cells[position] = { kind: "storm", value: roll(3) };
+    }
+    for (let index = 0; index < 10; index++) {
+      cells[open.splice(roll(open.length), 1)[0]] = { kind: "shard", value: 1 + roll(3) };
+    }
+    if (run.expedition) {
+      const { leg, folded, echo } = run.expedition;
+      for (const index of SIGNALS.flat()) cells[index] = { kind: "empty" };
+      if (folded) {
+        const change = FOLDS[leg];
+        for (const index of change.clear) if (cells[index].kind === "storm") cells[index] = { kind: "empty" };
+        for (const [index, value] of change.storms) {
+          if (["empty", "shard"].includes(cells[index].kind)) cells[index] = { kind: "storm", value };
+        }
+      }
+      for (const [value, index] of expeditionSignals(run.expedition).entries()) cells[index] = { kind: "signal", value };
+      if (echo) cells[echo.index] = { kind: "echo", value: echo.fuel };
+    }
+    return cells;
+  }
+
+  function distance(a, b) {
+    return Math.abs(a % COLS - b % COLS) + Math.abs(Math.floor(a / COLS) - Math.floor(b / COLS));
+  }
+
+  function coordinate(index) {
+    return String.fromCharCode(65 + Math.floor(index / COLS)) + (index % COLS + 1);
+  }
+
+  function neighbor(index, dx, dy) {
+    const x = index % COLS + dx;
+    const y = Math.floor(index / COLS) + dy;
+    return x < 0 || x >= COLS || y < 0 || y >= ROWS ? -1 : y * COLS + x;
+  }
+
+  function fresh() {
+    return {
+      schema: SCHEMA, credits: 0, relics: [], sorties: 0, returns: 0, best: 0,
+      charted: 0, contracts: { gather: 0, survey: 0, recover: 0 }, daily: {},
+      feats: { lastDrop: false, doubleRelic: false, dailyGold: false },
+      livery: "standard", hull: "standard", hullPurchases: [],
+      expedition: freshExpedition(), navigator: "full", mioPin: false,
+      technique: false, music: false, voiceEnabled: false, audioLevels: { ...AUDIO_DEFAULTS },
+      relicCore: null, fragments: 0, mioOutfit: "original", cabinLamp: false, frontier: F.fresh(), economy: E.fresh(), soundings: C.fresh(), undertow: U.fresh(),
+      upgrades: { tank: 0, relay: 0, hull: 0 }, sound: true, run: null, last: null,
+    };
+  }
+
+  function freshExpedition() {
+    return { sector: 0, choices: [], echo: null, records: [], revision: 2 };
+  }
+
+  function expeditionSignals({ leg, folded }) {
+    return (folded ? FOLDED_SIGNALS : SIGNALS)[leg];
+  }
+
+  function isFolded(revision, signal) {
+    return revision === 2 && signal === 1;
+  }
+
+  function echoFor(expedition, signal) {
+    return { index: expedition.anchor ?? expeditionSignals(expedition)[signal], fuel: signal === 0 ? 2 : 6 };
+  }
+
+  function expeditionForecast(run, candidate = 0) {
+    const current = run?.expedition;
+    if (!current || current.leg === 2 || !integer(candidate, 0, 1)) return null;
+    const signal = current.signal ?? candidate;
+    const leg = current.leg + 1;
+    const folded = isFolded(current.revision, signal);
+    const echo = echoFor(current, signal);
+    const expedition = { leg, folded, echo };
+    const storms = folded ? FOLDS[leg].storms.map(([index]) => index)
+      .filter(index => !FOLDS[leg].clear.includes(index) && index !== echo.index) : [];
+    const map = storms.length ? mapFor({ ...run, expedition }) : [];
+    return { signal, folded, echo, signals: expeditionSignals(expedition), storms: storms.filter(index => map[index].kind === "storm") };
+  }
+
+  function pinUnlocked(state) {
+    return state.expedition.records.some(record => record.slice(2).includes("1"));
+  }
+
+  function beginExpedition(state, sector = state.expedition.sector) {
+    const journey = state.expedition;
+    const leg = journey.choices.length;
+    if (atSea(state) || !integer(sector, 0, Math.min(2, journey.records.length)) || (leg > 0 && sector !== journey.sector)) return false;
+    journey.sector = sector;
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `expedition-v1-${sector}`, sector, null);
+    state.run.expedition = { leg, revision: journey.revision, folded: isFolded(journey.revision, journey.choices.at(-1)),
+      echo: journey.echo, anchor: null, signal: null };
+    state.last = null;
+    return true;
+  }
+
+  function constellation(choices) {
+    return CONSTELLATIONS[Number.parseInt(choices, 2)];
+  }
+
+  function markEcho(state) {
+    const run = state.run;
+    if (!run?.expedition || run.expedition.leg === 2 || !canMarkEcho(run)) {
+      return { ok: false, message: "港から2マス以上離れた空域・星片マスに刻めます。" };
+    }
+    const index = run.position;
+    run.expedition.anchor = index;
+    append(run, `${coordinate(index)}に航跡を刻みました。`);
+    return { ok: true, kind: "mark" };
+  }
+
+  function canMarkEcho(run) {
+    if (!run.expedition || run.expedition.leg === 2 || distance(run.position, HOME) < 2 ||
+        run.expedition.anchor === run.position || reservedForExpedition(run.expedition.revision, run.position)) return false;
+    return ["empty", "shard"].includes(mapFor(run)[run.position].kind);
+  }
+
+  function reservedForExpedition(revision, index) {
+    return revision === 2 ? RESERVED_SIGNALS.has(index) : SIGNALS.some(pair => pair.includes(index));
+  }
+
+  function isContract(value) {
+    return value === null || (typeof value === "string" && Object.hasOwn(CONTRACTS, value));
+  }
+
+  function begin(state, sector = 0, contract = null) {
+    if (atSea(state) || !SECTORS[sector] || state.charted < SECTORS[sector].unlock || !isContract(contract)) return false;
+    const seed = state.sorties === 0 ? "first" : `voyage-${state.sorties}-${sector}`;
+    state.run = makeRun(state.upgrades, seed, sector, contract, null, state.hull);
+    if (seed !== "first") state.run.rules = 2;
+    equipForLaunch(state);
+    state.sorties++;
+    state.last = null;
+    return true;
+  }
+
+  function equipForLaunch(state) {
+    const run = state.run;
+    if (state.relicCore) run.core = { id: state.relicCore, used: false };
+    else if (state.technique && state.expedition.records.length) run.reversal = true;
+    const id = state.economy.fitted;
+    if (!id) return;
+    const program = state.economy.programs[id];
+    run.frame = { id, level: state.economy.frames[id], used: null, found: false, storm: false,
+      index: id === "survey" ? beaconFor(run) : null };
+    if (program) Object.assign(run.frame, { program, extra: program === "spectral" ? secondBeacon(run) : null,
+      extraFound: false, distant: false, net: 0 });
+  }
+
+  function beginProof(state, id, deep = false) {
+    if (!E.canProve(state, id, deep) || !E.mountBranch(state, id)) return false;
+    const sector = Object.keys(E.FRAMES).indexOf(E.BRANCHES[id].frame);
+    state.run = makeRun(state.upgrades, `proof-${E.proofKey(id, deep)}`, sector, null);
+    state.run.proof = { id, deep };
+    equipForLaunch(state);
+    state.sorties++;
+    state.last = null;
+    return true;
+  }
+
+  function shipPerformance(upgrades, hull = "standard") {
+    const base = HULLS[hull];
+    return { maxFuel: base.fuel + 2 * upgrades.tank, relayGain: base.relay + upgrades.relay, protection: upgrades.hull };
+  }
+
+  function atSea(state) { return !!(state.run || state.frontier.active || state.soundings?.active || state.undertow?.active); }
+
+  function beginSoundings(state) { return C.begin(state, shipPerformance(state.upgrades, state.hull)); }
+
+  function ownedHulls(state) { return Object.keys(HULLS).filter(id => ownsHull(state, id)); }
+
+  function beginUndertow(state, dispatch = null) {
+    return U.begin(state, shipPerformance(state.upgrades, state.hull), ownedHulls(state), dispatch);
+  }
+
+  function beginObservation(state) {
+    return U.begin(state, shipPerformance(state.upgrades, state.hull), ownedHulls(state), null, true);
+  }
+
+  function makeRun(upgrades, seed, sector, contract, day = null, hull = "standard") {
+    const { maxFuel, relayGain, protection } = shipPerformance(upgrades, hull);
+    return {
+      seed, sector, contract, day, actions: day ? [] : null, rules: day ? 0 : 1,
+      ...(hull !== "standard" && { hull }),
+      position: HOME, fuel: maxFuel, maxFuel, turn: 0, cargo: 0,
+      relics: [], used: [], trail: [HOME], relayGain,
+      protection, logs: [{ text: "灯台港から出航しました。", kind: "info" }],
+    };
+  }
+
+  function dailyDate(date = new Date()) {
+    const parts = Object.fromEntries(dayFormat.formatToParts(date).map(part => [part.type, part.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+
+  function isDay(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const at = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(at.valueOf()) && at.toISOString().slice(0, 10) === value;
+  }
+
+  function dailySector(day) {
+    return hash(day) % SECTORS.length;
+  }
+
+  function beginDaily(state, day = dailyDate()) {
+    if (atSea(state) || !isDay(day)) return false;
+    const sector = dailySector(day);
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `daily-${day}`, sector, null, day);
+    const record = state.daily[day] ?? { attempts: 0, finishes: 0, score: 0, turns: null, replay: null };
+    record.attempts++;
+    state.daily[day] = record;
+    const history = Object.keys(state.daily).sort().filter(key => key !== day);
+    if (history.length >= 365) for (const key of history.slice(0, history.length - 364)) delete state.daily[key];
+    state.last = null;
+    return true;
+  }
+
+  function beginWeekly(state, day, today = dailyDate()) {
+    if (atSea(state) || !E.isWeek(day) || !isDay(today) || day > today) return false;
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `daily-${day}`, dailySector(day), null, day);
+    state.run.weekly = true;
+    state.run.actions = null;
+    state.last = null;
+    return true;
+  }
+
+  function dailyScore(run) {
+    if (!run.cargo && !run.relics.length) return 0;
+    return Math.max(0, 3 * run.cargo + 12 * run.relics.length + run.fuel - run.turn);
+  }
+
+  function dailyTier(score) {
+    return DAILY_TIERS.filter(threshold => score >= threshold).length;
+  }
+
+  function equipLivery(state, id) {
+    if (!hasLivery(state, id)) return false;
+    state.livery = id;
+    return true;
+  }
+
+  function hasLivery(state, id) {
+    return typeof id === "string" && Object.hasOwn(LIVERIES, id) && E.meetsRequirements(state, LIVERIES[id]);
+  }
+
+  function ownsHull(state, id) {
+    return Object.hasOwn(HULLS, id) && (HULLS[id].price ? state.hullPurchases.includes(id) : E.meetsRequirements(state, HULLS[id]));
+  }
+
+  function equipHull(state, id) {
+    if (atSea(state) || !ownsHull(state, id)) return false;
+    state.hull = id;
+    return true;
+  }
+
+  function canInstallHullWork(state, id) { return F.canInstall(state, id, ownsHull(state, id)); }
+  function installHullWork(state, id) { return F.install(state, id, ownsHull(state, id)); }
+
+  function buyHull(state, id) {
+    if (atSea(state) || !Object.hasOwn(HULLS, id)) return false;
+    const hull = HULLS[id];
+    if (!hull.price || ownsHull(state, id) || state.credits < hull.price || !E.meetsRequirements(state, hull)) return false;
+    state.credits -= hull.price;
+    state.hullPurchases.push(id);
+    state.hull = id;
+    return true;
+  }
+
+  function equipCore(state, id) {
+    if (atSea(state)) return false;
+    if (id === "reversal" && !state.expedition.records.length) return false;
+    if (id !== null && id !== "reversal" && !hasCore(state, id)) return false;
+    state.technique = id === "reversal";
+    state.relicCore = state.technique ? null : id;
+    return true;
+  }
+
+  function hasCore(state, id) {
+    return typeof id === "string" && Object.hasOwn(RELIC_CORES, id) && state.relics.includes(RELIC_CORES[id]);
+  }
+
+  function equipOutfit(state, id) {
+    if (!Object.hasOwn(MIO_OUTFITS, id) || !MIO_OUTFITS[id](state)) return false;
+    state.mioOutfit = id;
+    return true;
+  }
+
+  function buildCabinLamp(state) {
+    if (atSea(state) || state.cabinLamp || state.fragments < CABIN_LAMP_COST) return false;
+    state.fragments -= CABIN_LAMP_COST;
+    state.cabinLamp = true;
+    return true;
+  }
+
+  function earnedBadges(state) {
+    return BADGES.flatMap((badge, index) => badge.earned(state) ? [index] : []);
+  }
+
+  function append(run, text, kind = "info") {
+    run.logs.unshift({ text, kind });
+    run.logs.length = Math.min(8, run.logs.length);
+  }
+
+  function phaseStep(run) {
+    return run.rules >= 1 && run.sector === 2 ? 2 : 1;
+  }
+
+  function phase(run) {
+    const step = phaseStep(run);
+    const held = run.core?.id === "needle" && run.core.used ? step : 0;
+    const frame = run.frame?.used === "hold" ? -step : ["skip", "slip"].includes(run.frame?.used) ? step : 0;
+    return (run.turn * step + (run.expedition?.leg ?? 0) + (run.hull === "twin" ? 1 : 0) +
+      (run.reversal === false ? step : 0) - held + frame) % PHASES.length;
+  }
+
+  function nextPhase(run, current = phase(run)) {
+    return (current + phaseStep(run)) % PHASES.length;
+  }
+
+  function cost(run, cell, arrival = nextPhase(run)) {
+    if (cell.kind !== "storm") return 1;
+    if (run.hull === "reef") return cell.value === arrival ? 2 - run.protection : 2;
+    return cell.value === arrival ? 3 - run.protection : 1;
+  }
+
+  function waitCost(run) {
+    return run.hull === "gull" && !run.hullUsed ? 0 : 1;
+  }
+
+  function recharge(run, arrival) {
+    return run.relayGain + (run.rules >= 1 && run.sector === 1 && arrival === 0 ? 3 : 0);
+  }
+
+  function supply(run, cell, arrival) {
+    return cell.kind === "echo" ? cell.value : recharge(run, arrival);
+  }
+
+  function relayPreview(run) {
+    if (run?.rules !== 2 || run.used.includes(run.position) || mapFor(run)[run.position].kind !== "relay") return null;
+    const current = phase(run);
+    return {gain: Math.min(recharge(run, current), run.maxFuel - run.fuel), next: nextPhase(run, current)};
+  }
+
+  function chargeRelay(state) {
+    const run = state.run;
+    const forecast = relayPreview(run);
+    if (!forecast?.gain) return {ok: false, message: "未使用の中継点で、燃料に空きがあるときに受電できます。"};
+    run.used.push(run.position);
+    run.fuel += forecast.gain;
+    run.turn++;
+    append(run, `中継点から燃料を ${forecast.gain} 受電し、位相を「${PHASES[forecast.next]}」に進めました。`, "relay");
+    return {ok: true, kind: "relay"};
+  }
+
+  function canGuard(from, to, terrain, arrival) {
+    return distance(to, HOME) < distance(from, HOME) && terrain.kind === "storm" && terrain.value === arrival;
+  }
+
+  function coreTargets(run) {
+    const id = run?.core?.used === false && run.core.id;
+    if (id !== "needle" && id !== "lens") return [];
+    return mapFor(run).flatMap((cell, index) => {
+      if (distance(run.position, index) !== 1) return [];
+      if (id === "needle") return canGuard(run.position, index, cell, nextPhase(run)) ? [index] : [];
+      return run.fuel > 1 && cell.kind === "shard" && !run.used.includes(index) ? [index] : [];
+    });
+  }
+
+  function canDrawReserve(cell, used, fuel, maxFuel, tide) {
+    return cell.kind === "relay" && used && fuel <= maxFuel - 2 && tide === 0;
+  }
+
+  function coreAvailable(run) {
+    if (run?.core?.used !== false) return false;
+    if (run.core.id === "prism") return true;
+    if (run.core.id === "specimen") {
+      return canDrawReserve(mapFor(run)[run.position], run.used.includes(run.position), run.fuel, run.maxFuel, phase(run));
+    }
+    return coreTargets(run).length > 0;
+  }
+
+  function beaconFor(run) {
+    if (run.proof) return 28;
+    const map = mapFor(run);
+    const pick = map.flatMap((cell, index) => cell.kind === "empty" && distance(index, HOME) >= 3 && distance(index, HOME) <= 5 ? [index] : []);
+    return pick.length ? pick[hash(`${run.seed}-beacon`) % pick.length] : map.findIndex(cell => cell.kind === "shard");
+  }
+
+  function secondBeacon(run) {
+    if (run.proof) return 43;
+    const first = beaconFor(run);
+    const map = baseMap(run);
+    const pick = map.flatMap((cell, index) => cell.kind === "empty" && index !== first && distance(index, HOME) >= 3 ? [index] : []);
+    return pick.length ? pick[hash(`${run.seed}-spectral`) % pick.length] : null;
+  }
+
+  function visibleBeacons(run) {
+    const frame = run?.frame;
+    if (frame?.used !== "survey") return [];
+    return [!frame.found ? frame.index : null, !frame.extraFound ? frame.extra : null].filter(Number.isInteger);
+  }
+
+  function remoteBeacon(run) {
+    const limit = run.frame.program === "lenslink" ? 2 : 1;
+    return visibleBeacons(run).find(index => distance(run.position, index) <= limit);
+  }
+
+  function neighboringShards(run) {
+    return mapFor(run).flatMap((cell, index) => cell.kind === "shard" && !run.used.includes(index) &&
+      distance(run.position, index) === 1 ? [{ index, value: cell.value }] : []);
+  }
+
+  function holdFuel(run, cell, current, arrival) {
+    if (run.frame?.program === "bracket" && run.core?.id === "prism" && cell.kind === "storm" && cell.value === arrival) return 0;
+    return cost(run, cell, current);
+  }
+
+  function frameMoveCost(run, cell, id) {
+    const arrival = nextPhase(run);
+    return id === "hold" ? holdFuel(run, cell, phase(run), arrival) : cost(run, cell, nextPhase(run, arrival));
+  }
+
+  function compressedFuel(run) {
+    return run.core?.id === "specimen" ? 4 : 3;
+  }
+
+  function freightOptions(run, fuel) {
+    if (fuel >= run.maxFuel) return [];
+    return [...(run.cargo >= 3 ? ["burn"] : []), ...(run.frame.level === 2 && run.cargo >= 2 ? ["repack"] : []),
+      ...(run.frame.program === "recycler" && run.cargo >= 4 ? ["compress"] : [])];
+  }
+
+  function frameOptions(run) {
+    if (!run?.frame) return [];
+    const { id, level, used, program } = run.frame;
+    if (id === "survey") {
+      if (!used) return run.fuel > 1 ? ["survey"] : [];
+      const free = program === "lenslink" && run.core?.id === "lens";
+      return level === 2 && (free || run.fuel > 1) && remoteBeacon(run) !== undefined ? ["remote"] : [];
+    }
+    if (used) return [];
+    if (id === "freight") return [...(run.position !== HOME ? freightOptions(run, run.fuel) : []),
+      ...(program === "catchnet" && run.fuel > 1 && neighboringShards(run).length ? ["net"] : [])];
+    return ["hold", ...(level === 2 && run.fuel > 1 ? ["skip"] : []), ...(program === "slip" ? ["slip"] : [])];
+  }
+
+  function collectBeacon(run, index) {
+    if (run.frame.index === index) run.frame.found = true;
+    else run.frame.extraFound = true;
+    run.cargo += 3;
+    append(run, "漂流標識を回収。星片を3個積み込みました。", "shard");
+  }
+
+  function canDeployCache(state) {
+    const run = state.run;
+    return !!run && !run.day && !run.expedition && state.economy.trials.length > 0 && run.cache === undefined &&
+      run.fuel > 1 && distance(run.position, HOME) >= 2 && state.credits >= E.BEACON_COST &&
+      mapFor(run)[run.position].kind === "empty" && run.frame?.index !== run.position && run.frame?.extra !== run.position;
+  }
+
+  function deployCache(state) {
+    if (!canDeployCache(state)) return { ok: false, message: "補給標は灯台港から2マス以上離れた空域に設置できます。" };
+    const run = state.run;
+    state.credits -= E.BEACON_COST;
+    run.cache = run.position;
+    run.turn++;
+    run.fuel--;
+    append(run, "補給標を設置しました。戻って踏むと一度だけ燃料を4補給できます。", "relay");
+    return { ok: true, kind: "relay" };
+  }
+
+  function contractProgress(run) {
+    if (!run.contract) return null;
+    if (run.contract === "gather") return { done: run.cargo >= 7, summary: `星片 ${run.cargo} / 7` };
+    if (run.contract === "recover") {
+      return { done: run.relics.length > 0 && run.fuel >= 3, summary: `遺物 ${run.relics.length} / 1 · 帰港時に燃料3` };
+    }
+    const map = mapFor(run);
+    const relays = run.used.filter(index => map[index].kind === "relay").length;
+    return { done: relays >= 2 && run.cargo >= 3, summary: `中継点 ${relays} / 2 · 星片 ${run.cargo} / 3` };
+  }
+
+  function recoveryTarget(run) {
+    if (run.contract !== "recover" || run.relics.length > 0) return null;
+    let target = null;
+    let bestDistance = Infinity;
+    for (const [index, cell] of mapFor(run).entries()) {
+      if (cell.kind !== "relic" || run.used.includes(index)) continue;
+      const totalDistance = distance(run.position, index) + distance(index, HOME);
+      if (totalDistance >= bestDistance) continue;
+      bestDistance = totalDistance;
+      target = index;
+    }
+    return target;
+  }
+
+  function returnRoute(run, minimumFuel = 0) {
+    if (run.position === HOME) {
+      return run.fuel >= minimumFuel ? { steps: [HOME], fuel: run.fuel, relays: 0 } : null;
+    }
+    const map = mapFor(run);
+    const relays = map.flatMap((cell, index) => ["relay", "echo"].includes(cell.kind) && !run.used.includes(index) ? [index] : []);
+    const abilityBit = 1 << relays.length;
+    const frameBit = abilityBit << 1;
+    const hullBit = frameBit << 1;
+    const core = run.core?.used === false ? run.core.id : null;
+    const frame = run.frame?.used === null ? run.frame : null;
+    const point = { index: run.position, phase: phase(run), fuel: run.fuel, mask: 0, previous: null, depth: 0 };
+    const keyOf = point => (point.mask * PHASES.length + point.phase) * map.length + point.index;
+    const richest = new Map([[keyOf(point), point.fuel]]);
+    const queue = [point];
+    let best = null;
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const current = queue[cursor];
+      if (best && current.depth > best.depth) break;
+      if (current.index === HOME) {
+        if (current.fuel >= minimumFuel && (!best || current.fuel > best.fuel)) best = current;
+        continue;
+      }
+      if (best) continue;
+      const arrival = nextPhase(run, current.phase);
+      const targets = [neighbor(current.index, 0, -1), neighbor(current.index, -1, 0),
+        neighbor(current.index, 1, 0), neighbor(current.index, 0, 1), current.index];
+      const moored = relays.indexOf(current.index);
+      if (frame && !(current.mask & frameBit)) {
+        if (frame.id === "freight") {
+          targets.push(...freightOptions(run, current.fuel).map(id => id === "burn" ? FRAME_BURN : id === "repack" ? FRAME_REPACK : FRAME_COMPRESS));
+        }
+        if (frame.id === "tide") {
+          const near = targets.filter(index => index >= 0 && index !== current.index);
+          targets.push(...near.map(index => FRAME_MOVE_BASE - index));
+          if (frame.program === "slip") targets.push(...near.map(index => FRAME_SLIP_BASE - index));
+          if (frame.level === 2) targets.push(FRAME_SKIP);
+        }
+      }
+      if (!(current.mask & abilityBit)) {
+        if (run.reversal === true) targets.push(-2);
+        const relay = relays.indexOf(current.index);
+        const spentRelay = run.used.includes(current.index) || (relay >= 0 && !!(current.mask & (1 << relay)));
+        if (core === "prism" || (core === "specimen" && canDrawReserve(map[current.index],
+          spentRelay, current.fuel, run.maxFuel, current.phase))) {
+          targets.push(CORE_ACTION);
+        }
+        if (core === "needle") {
+          targets.push(...targets.filter(index => index >= 0 && canGuard(current.index, index, map[index], arrival))
+            .map(index => CORE_MOVE_BASE - index));
+        }
+      }
+      if (run.rules === 2 && moored >= 0 && map[current.index].kind === "relay" &&
+          !(current.mask & (1 << moored)) && current.fuel < run.maxFuel) targets.push(RELAY_ACTION);
+      for (const target of targets) {
+        if (target === -1) continue;
+        const charging = target === RELAY_ACTION;
+        const slipping = target <= FRAME_SLIP_BASE && !charging;
+        const holding = target <= FRAME_MOVE_BASE && !slipping && !charging;
+        const guard = target <= CORE_MOVE_BASE && target >= CORE_MOVE_BASE - (COLS * ROWS - 1);
+        const reverse = target === -2;
+        const activate = target === CORE_ACTION;
+        const burn = target === FRAME_BURN || target === FRAME_REPACK || target === FRAME_COMPRESS;
+        const skip = target === FRAME_SKIP;
+        const index = slipping ? FRAME_SLIP_BASE - target : holding ? FRAME_MOVE_BASE - target : guard ? CORE_MOVE_BASE - target :
+          reverse || activate || burn || skip || charging ? current.index : target;
+        const waiting = index === current.index;
+        const movePhase = slipping ? nextPhase(run, arrival) : holding || guard ? current.phase : arrival;
+        const freeWait = target === current.index && waitCost(run) === 0 && !(current.mask & hullBit);
+        const required = charging ? -recharge(run, current.phase) :
+          burn ? (target === FRAME_COMPRESS ? -compressedFuel(run) : target === FRAME_BURN ? -2 : -1) :
+          activate ? (core === "specimen" ? -2 : 0) : reverse || freeWait ? 0 : waiting || guard ? 1 :
+            holding ? holdFuel(run, map[index], current.phase, arrival) : cost(run, map[index], movePhase);
+        if (required > current.fuel) continue;
+        let fuel = Math.min(run.maxFuel, current.fuel - required);
+        let mask = current.mask;
+        if (guard || reverse || activate) mask |= abilityBit;
+        if (holding || slipping || burn || skip) mask |= frameBit;
+        if (freeWait) mask |= hullBit;
+        if (charging) mask |= 1 << moored;
+        const relay = waiting ? -1 : relays.indexOf(index);
+        if (relay >= 0 && !(mask & (1 << relay)) && (run.rules !== 2 || map[index].kind === "echo" || !fuel)) {
+          mask |= 1 << relay;
+          fuel = Math.min(run.maxFuel, fuel + supply(run, map[index], movePhase));
+        }
+        if (!fuel && index !== HOME) continue;
+        const targetPhase = skip ? nextPhase(run, arrival) : reverse ? (current.phase + PHASES.length - phaseStep(run)) % PHASES.length : movePhase;
+        const action = target <= -2 ? target : waiting ? -1 : index;
+        const next = { index, phase: targetPhase, fuel, mask, previous: current, depth: current.depth + 1, action };
+        const key = keyOf(next);
+        if (richest.has(key) && richest.get(key) >= fuel) continue;
+        richest.set(key, fuel);
+        queue.push(next);
+      }
+    }
+    if (!best) return null;
+    const steps = [];
+    const actions = [];
+    for (let next = best; next; next = next.previous) {
+      steps.push(next.index);
+      if (next.previous) actions.push(next.action);
+    }
+    const relayCount = relays.filter((_, index) => best.mask & (1 << index)).length;
+    const route = { steps: steps.reverse(), fuel: best.fuel, relays: relayCount };
+    if (actions.some(action => action <= -2)) route.actions = actions.reverse();
+    return route;
+  }
+
+  function closeDaily(state, success) {
+    const run = state.run;
+    const prior = earnedBadges(state);
+    const score = success ? dailyScore(run) : 0;
+    const record = state.daily[run.day];
+    if (success) {
+      record.finishes++;
+      if (dailyTier(score) === DAILY_TIERS.length) state.feats.dailyGold = true;
+      const tied = score === record.score && run.turn === record.turns;
+      if (record.turns === null || score > record.score || (score === record.score && run.turn < record.turns) ||
+          (tied && record.replay === null && run.actions)) {
+        record.score = score;
+        record.turns = run.turn;
+        record.replay = run.actions ? { rules: DAILY_RULESET, day: run.day, actions: run.actions.slice() } : null;
+      }
+    }
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout: 0, newRelics: [],
+      sector: run.sector, contract: null, bonus: 0, day: run.day, score, qualified: null,
+      badges: earnedBadges(state).filter(id => !prior.includes(id)) };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function closeRun(state, success) {
+    const run = state.run;
+    if (run.proof) {
+      const met = success && E.meetsProof(run);
+      const key = E.proofKey(run.proof.id, run.proof.deep);
+      const first = met && !state.economy.proofs.includes(key);
+      if (first) state.economy.proofs.push(key);
+      const payout = first ? (run.proof.deep ? 26 : 16) : 0;
+      state.credits = Math.min(1e9, state.credits + payout);
+      state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics: [], sector: run.sector, contract: null, bonus: 0,
+        day: null, score: 0, qualified: null, badges: [], proof: { ...run.proof, met, first } };
+      state.run = null;
+      return { ok: true, ended: true, kind: success ? "home" : "loss" };
+    }
+    if (run.weekly) {
+      const met = success && E.meetsWeek(run, run.used.filter(index => mapFor(run)[index].kind === "relay").length);
+      const first = met && state.economy.weeks.length < 5200 && !state.economy.weeks.includes(run.day);
+      if (first) state.economy.weeks.push(run.day);
+      state.last = { success, turns: run.turn, cargo: run.cargo, payout: 0, newRelics: [], sector: run.sector,
+        contract: null, bonus: 0, day: run.day, score: success ? dailyScore(run) : 0, qualified: null,
+        badges: [], weekly: { met, first } };
+      state.run = null;
+      return { ok: true, ended: true, kind: success ? "home" : "loss" };
+    }
+    if (run.day) return closeDaily(state, success);
+    if (run.expedition) return closeExpedition(state, success);
+    const prior = earnedBadges(state);
+    const newRelics = success ? run.relics.filter(id => !state.relics.includes(id)) : [];
+    const duplicates = success ? run.relics.length - newRelics.length : 0;
+    const bonus = success && contractProgress(run)?.done ? CONTRACTS[run.contract].reward : 0;
+    const trial = success ? E.awardTrial(state, run) : 0;
+    const payout = success ? run.cargo + 4 * duplicates + bonus + trial : 0;
+    const qualified = success && (run.cargo >= 6 || run.relics.length > 0 || bonus > 0);
+    if (success) {
+      state.returns++;
+      if (qualified) state.charted++;
+      if (bonus) state.contracts[run.contract]++;
+      state.credits = Math.min(1e9, state.credits + payout);
+      state.fragments = Math.min(999, state.fragments + duplicates);
+      state.relics.push(...newRelics);
+      state.best = Math.max(state.best, payout);
+      if (!run.fuel && (run.cargo || run.relics.length)) state.feats.lastDrop = true;
+      if (run.relics.length >= 2) state.feats.doubleRelic = true;
+    }
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics, sector: run.sector,
+      contract: run.contract, bonus, day: null, score: 0, qualified, fragments: duplicates, trial, trip: state.sorties, frame: run.frame?.id ?? null,
+      badges: earnedBadges(state).filter(id => !prior.includes(id)) };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function closeExpedition(state, success) {
+    const run = state.run;
+    const { leg, signal, anchor } = run.expedition;
+    const journey = state.expedition;
+    const delivered = success && signal !== null;
+    const newRelics = success ? run.relics.filter(id => !state.relics.includes(id)) : [];
+    const duplicates = success ? run.relics.length - newRelics.length : 0;
+    const payout = success ? run.cargo + 4 * duplicates : 0;
+    let discovery = null;
+    if (delivered) {
+      journey.choices.push(signal);
+      if (leg === 2) {
+        const pattern = journey.choices.join("");
+        const id = `${run.sector}-${pattern}`;
+        if (!journey.records.includes(id)) journey.records.push(id);
+        discovery = constellation(pattern);
+        journey.choices = [];
+        journey.echo = null;
+        journey.revision = 2;
+      } else {
+        journey.echo = echoFor(run.expedition, signal);
+      }
+    }
+    state.credits += payout;
+    state.fragments = Math.min(999, state.fragments + duplicates);
+    state.relics.push(...newRelics);
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics, sector: run.sector,
+      contract: null, bonus: 0, day: null, score: 0, qualified: null, badges: [], fragments: duplicates,
+      expedition: { leg, delivered, signal, discovery } };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function move(state, index, guard = false, maneuver = null) {
+    const run = state.run;
+    if (!run || !Number.isInteger(index) || index < 0 || index >= COLS * ROWS || distance(run.position, index) !== 1) {
+      return { ok: false, message: "上下左右のマスを選んでください。" };
+    }
+    const cell = mapFor(run)[index];
+    const arrival = nextPhase(run);
+    if (guard && (run.core?.id !== "needle" || run.core.used || !canGuard(run.position, index, cell, arrival))) {
+      return { ok: false, message: "港に近づく方向の、次の位相で荒れる星嵐を選んでください。" };
+    }
+    if (maneuver && !["hold", "slip"].some(id => id === maneuver && frameOptions(run).includes(id))) {
+      return { ok: false, message: "この航海では改装航法を使えません。" };
+    }
+    const required = guard ? 1 : maneuver ? frameMoveCost(run, cell, maneuver) : cost(run, cell, arrival);
+    if (required > run.fuel) return { ok: false, message: "このマスに進む燃料が足りません。" };
+    if (guard) {
+      run.core.used = true;
+      append(run, "古い航路針に沿って星嵐を通過。燃料1、位相はそのまま。", "info");
+    }
+    if (maneuver) {
+      run.frame.used = maneuver;
+      run.frame.storm = cell.kind === "storm" && cell.value === arrival;
+      append(run, maneuver === "hold" ? "操潮船で今の位相を保ったまま進みました。" : "転潮航法で位相を二つ進めて移動しました。");
+    }
+    run.fuel -= required;
+    run.turn++;
+    run.position = index;
+    run.trail.push(index);
+    run.actions?.push(index);
+    let kind = "move";
+    if (!run.used.includes(index)) {
+      if (cell.kind === "shard") {
+        const amount = collectShards(run, cell.value);
+        append(run, `星片を ${amount} 個回収しました。`, "shard");
+        kind = "shard";
+      }
+      if (cell.kind === "relic") {
+        run.relics.push(cell.value);
+        append(run, `「${RELICS[cell.value][0]}」を発見しました。`, "relic");
+        kind = "relic";
+      }
+      if (cell.kind === "relay" && run.rules === 2 && run.fuel) {
+        append(run, "未使用の中継点。ここで受電するか、帰りのために残せます。");
+      } else if (cell.kind === "relay" || cell.kind === "echo") {
+        const available = supply(run, cell, phase(run));
+        const regained = Math.min(available, run.maxFuel - run.fuel);
+        run.fuel += regained;
+        const event = cell.kind === "echo" ? (run.cache === index ? "補給標" : "前の航跡") :
+          run.rules === 2 ? "中継点の緊急受電" : available > run.relayGain ? "凪に共鳴した中継点" : "中継点";
+        append(run, `${event}で燃料が ${regained} 回復しました。`, "relay");
+        kind = "relay";
+      }
+      if (cell.kind === "signal" && run.expedition.signal === null) {
+        run.expedition.signal = cell.value;
+        append(run, cell.value ? "深層信号を受信。港へ持ち帰ってください。" : "近傍信号を受信。港へ持ち帰ってください。", "relic");
+        kind = "signal";
+      }
+      if (kind !== "move") run.used.push(index);
+    }
+    if (visibleBeacons(run).includes(index)) {
+      collectBeacon(run, index);
+      kind = "shard";
+    }
+    if (required > 1) {
+      append(run, `星嵐を通過。燃料を ${required} 消費しました。`, "storm");
+      kind = "storm";
+    }
+    if (index === HOME) return closeRun(state, true);
+    if (run.fuel === 0) return closeRun(state, false);
+    return { ok: true, kind: (guard || maneuver) && kind === "move" ? "core" : kind };
+  }
+
+  function collectShards(run, amount) {
+    if (run.hull === "crab" && !run.hullUsed) {
+      run.hullUsed = true;
+      amount += 2;
+      append(run, "蟹爪の補助回収で、初回の星片が2個増えました。", "shard");
+    }
+    run.cargo += amount;
+    return amount;
+  }
+
+  function activateFrame(state, id, target) {
+    const run = state.run;
+    if (!frameOptions(run).includes(id)) return { ok: false, message: "この場所では改装の操作を使えません。" };
+    if (id === "hold" || id === "slip") return move(state, target, false, id);
+    if (id !== "remote") run.frame.used = id;
+    run.turn++;
+    if (["burn", "repack", "compress"].includes(id)) {
+      run.cargo -= id === "compress" ? 4 : id === "burn" ? 3 : 2;
+      run.fuel = Math.min(run.maxFuel, run.fuel + (id === "compress" ? compressedFuel(run) : id === "burn" ? 2 : 1));
+      append(run, "積荷の星片を燃料に変換しました。", "relay");
+    } else if (id === "net") {
+      const cells = neighboringShards(run);
+      run.fuel--;
+      run.frame.net = cells.length;
+      collectShards(run, cells.reduce((sum, cell) => sum + cell.value, 0));
+      run.used.push(...cells.map(cell => cell.index));
+      append(run, `回収網で隣接する ${cells.length} マスの星片を引き寄せました。`, "shard");
+    } else {
+      if (id !== "remote" || run.frame.program !== "lenslink" || run.core?.id !== "lens") run.fuel--;
+      if (id === "remote") {
+        const index = remoteBeacon(run);
+        if (run.frame.program === "lenslink" && distance(run.position, index) === 2) run.frame.distant = true;
+        collectBeacon(run, index);
+      } else if (id === "survey") append(run, `漂流標識の座標は ${visibleBeacons(run).map(coordinate).join("、")}。回収して港へ持ち帰れます。`);
+      else append(run, `二つ送りで位相を「${PHASES[phase(run)]}」へ進めました。`);
+    }
+    return { ok: true, kind: "core" };
+  }
+
+  function followRouteAction(state, action) {
+    if (action === -1) return wait(state);
+    if (action === -2) return reverseTide(state);
+    if (action === CORE_ACTION) return activateCore(state);
+    if (action === FRAME_BURN) return activateFrame(state, "burn");
+    if (action === FRAME_REPACK) return activateFrame(state, "repack");
+    if (action === FRAME_COMPRESS) return activateFrame(state, "compress");
+    if (action === FRAME_SKIP) return activateFrame(state, "skip");
+    if (action === RELAY_ACTION) return chargeRelay(state);
+    if (action <= FRAME_SLIP_BASE) return activateFrame(state, "slip", FRAME_SLIP_BASE - action);
+    if (action <= FRAME_MOVE_BASE) return activateFrame(state, "hold", FRAME_MOVE_BASE - action);
+    if (action <= CORE_MOVE_BASE) return activateCore(state, CORE_MOVE_BASE - action);
+    return move(state, action);
+  }
+
+  function wait(state) {
+    const run = state.run;
+    if (!run || run.fuel <= waitCost(run)) return { ok: false, message: "待機には燃料が2以上必要です。" };
+    const required = waitCost(run);
+    run.turn++;
+    run.fuel -= required;
+    if (!required) {
+      run.hullUsed = true;
+      append(run, "測候帆で、燃料を使わずに位相を待ちました。");
+    }
+    run.actions?.push(-1);
+    append(run, `待機して位相を「${PHASES[phase(run)]}」へ送りました。`);
+    return { ok: true, kind: "wait" };
+  }
+
+  function reverseTide(state) {
+    const run = state.run;
+    if (run?.reversal !== true) return { ok: false, message: "この航海では逆響を使えません。" };
+    run.reversal = false;
+    run.turn++;
+    append(run, `逆響で位相を「${PHASES[phase(run)]}」へ戻しました。`);
+    return { ok: true, kind: "reverse" };
+  }
+
+  function activateCore(state, target) {
+    const run = state.run;
+    if (!coreAvailable(run)) return { ok: false, message: "この位置や位相では遺物を使えません。" };
+    const id = run.core.id;
+    if (id === "needle") return move(state, target, true);
+    if (id === "lens" && !coreTargets(run).includes(target)) return { ok: false, message: "隣の未回収の星片を選んでください。" };
+    run.core.used = true;
+    run.turn++;
+    if (id === "prism") {
+      append(run, `凪のプリズムで燃料を使わず、位相を「${PHASES[phase(run)]}」へ送りました。`);
+    } else if (id === "specimen") {
+      run.fuel += 2;
+      append(run, "群青の標本で、使用済み中継点から燃料を2回収しました。", "relay");
+    } else {
+      run.fuel--;
+      const amount = collectShards(run, mapFor(run)[target].value);
+      run.used.push(target);
+      append(run, `眠りのレンズで ${coordinate(target)} の星片を ${amount} 個回収しました。`, "shard");
+    }
+    return { ok: true, kind: "core" };
+  }
+
+  function rescue(state) {
+    if (!state.run || returnRoute(state.run)) return { ok: false, message: "帰港できる航路があります。" };
+    return closeRun(state, false);
+  }
+
+  function buy(state, id) {
+    const upgrade = UPGRADES.find(entry => entry.id === id);
+    if (!upgrade || atSea(state)) return false;
+    const next = upgrade.costs[state.upgrades[id]];
+    if (next === undefined || next > state.credits) return false;
+    state.credits -= next;
+    state.upgrades[id]++;
+    return true;
+  }
+
+  function integer(value, min, max) {
+    return Number.isSafeInteger(value) && value >= min && value <= max;
+  }
+
+  function validActions(actions, min = 0) {
+    return Array.isArray(actions) && integer(actions.length, min, DAILY_ACTION_LIMIT) &&
+      Array.from(actions).every(action => integer(action, -1, COLS * ROWS - 1));
+  }
+
+  function validReplay(proof, day) {
+    return proof && proof.rules === DAILY_RULESET && proof.day === day && validActions(proof.actions, 2);
+  }
+
+  function replayDaily(proof, expectedDay) {
+    if (!isDay(expectedDay) || !validReplay(proof, expectedDay)) return null;
+    const state = fresh();
+    if (!beginDaily(state, expectedDay)) return null;
+    for (const action of proof.actions) {
+      if (!state.run) return null;
+      const result = action === -1 ? wait(state) : move(state, action);
+      if (!result.ok) return null;
+    }
+    return state.last?.success ? { score: state.last.score, turns: state.last.turns } : null;
+  }
+
+  function uniqueList(values, max) {
+    return Array.isArray(values) && values.length <= max + 1 &&
+      values.every(value => integer(value, 0, max)) && new Set(values).size === values.length;
+  }
+
+  function validRun(run) {
+    const end = COLS * ROWS - 1;
+    const base = HULLS[run?.hull ?? "standard"];
+    return run && typeof run.seed === "string" && /^[\w-]{1,64}$/.test(run.seed) &&
+      integer(run.sector, 0, SECTORS.length - 1) && isContract(run.contract) && integer(run.position, 0, end) &&
+      integer(run.rules, 0, 2) &&
+      (run.rules !== 2 || run.day === null && !run.proof && !run.expedition) &&
+      (run.proof === undefined || (run.proof && validProof(run.proof) && run.frame?.program === run.proof.id &&
+        run.day === null && run.expedition === undefined && run.contract === null && run.seed === `proof-${E.proofKey(run.proof.id, run.proof.deep)}` &&
+        run.rules === 1 && run.sector === Object.keys(E.FRAMES).indexOf(E.BRANCHES[run.proof.id].frame))) &&
+      (run.weekly === undefined || (run.weekly === true && E.isWeek(run.day))) &&
+      (run.cache === undefined || (run.day === null && run.expedition === undefined && integer(run.cache, 0, end) &&
+        distance(run.cache, HOME) >= 2 && baseMap(run)[run.cache].kind === "empty" && run.trail?.includes(run.cache))) &&
+      (run.frame === undefined || (run.day === null && run.expedition === undefined && validFrame(run))) &&
+      (run.expedition === undefined || validExpeditionRun(run)) &&
+      (run.reversal === undefined || (typeof run.reversal === "boolean" && run.day === null && run.expedition === undefined)) &&
+      (run.core === undefined || (run.core && Object.hasOwn(RELIC_CORES, run.core.id) && typeof run.core.used === "boolean" &&
+        (!run.core.used || run.turn > 0) &&
+        run.day === null && run.expedition === undefined && run.reversal === undefined)) &&
+      (run.actions === null || (run.day !== null && validActions(run.actions) && run.actions.length === run.turn)) &&
+      (run.day === null || (isDay(run.day) && run.contract === null && run.seed === `daily-${run.day}` &&
+        run.rules === 0 && run.sector === dailySector(run.day) && run.maxFuel === 18 && run.relayGain === 4 && run.protection === 0)) &&
+      (run.hull === undefined || (Object.hasOwn(HULLS, run.hull) && run.hull !== "standard" &&
+        run.day === null && !run.expedition && !run.proof)) &&
+      (run.hullUsed === undefined || (run.hullUsed === true && run.turn > 0 && ["gull", "crab"].includes(run.hull))) &&
+      integer(run.maxFuel, base.fuel, base.fuel + 6) && integer(run.fuel, 1, run.maxFuel) &&
+      integer(run.turn, 0, 120) && integer(run.cargo, 0, 150) &&
+      integer(run.relayGain, base.relay, base.relay + 3) && integer(run.protection, 0, 2) &&
+      uniqueList(run.relics, RELICS.length - 1) && uniqueList(run.used, end) &&
+      Array.isArray(run.trail) && run.trail.length > 0 && run.trail.length <= run.turn + 1 &&
+      run.trail[0] === HOME && run.trail.at(-1) === run.position &&
+      run.trail.every((index, step) => integer(index, 0, end) && (!step || distance(index, run.trail[step - 1]) === 1)) &&
+      Array.isArray(run.logs) && run.logs.length <= 8 && run.logs.every(log =>
+        log && typeof log.text === "string" && log.text.length <= 110 &&
+        ["info", "shard", "relic", "relay", "storm"].includes(log.kind));
+  }
+
+  function validProof(proof) {
+    return Object.hasOwn(E.BRANCHES, proof.id) && typeof proof.deep === "boolean";
+  }
+
+  function validFrame(run) {
+    const frame = run.frame;
+    if (!frame || !Object.hasOwn(E.FRAMES, frame.id) || !integer(frame.level, 1, 2) ||
+        typeof frame.found !== "boolean" || typeof frame.storm !== "boolean") return false;
+    if (frame.program !== undefined && (!Object.hasOwn(E.BRANCHES, frame.program) || E.BRANCHES[frame.program].frame !== frame.id ||
+        frame.level !== 2 || typeof frame.extraFound !== "boolean" || typeof frame.distant !== "boolean" || !integer(frame.net, 0, 4) ||
+        (frame.distant && (frame.program !== "lenslink" || !frame.found)) || (frame.net && frame.used !== "net") ||
+        frame.extra !== (frame.program === "spectral" ? secondBeacon({ ...run, cache: undefined }) : null) ||
+        (frame.extraFound && (frame.extra === null || frame.used !== "survey")))) return false;
+    if (frame.id === "survey") return frame.index === beaconFor({ ...run, cache: undefined }) && run.cache !== frame.index &&
+      [null, "survey"].includes(frame.used) && (!frame.found || frame.used === "survey") && !frame.storm;
+    const modes = (frame.id === "freight" ? ["burn", "repack"] : ["hold", "skip"]).slice(0, frame.level);
+    if (frame.program === "recycler") modes.push("compress");
+    if (frame.program === "catchnet") modes.push("net");
+    if (frame.program === "slip") modes.push("slip");
+    return frame.index === null && !frame.found && (frame.used === null || modes.includes(frame.used)) &&
+      (!frame.storm || frame.id === "tide" && ["hold", "slip"].includes(frame.used));
+  }
+
+  function validEcho(echo) {
+    return echo && integer(echo.index, 0, COLS * ROWS - 1) && distance(echo.index, HOME) >= 2 && [2, 6].includes(echo.fuel);
+  }
+
+  function validJourney(journey) {
+    return journey && integer(journey.sector, 0, 2) && Array.isArray(journey.choices) &&
+      integer(journey.revision, 1, 2) &&
+      journey.choices.length <= 2 && journey.choices.every(value => integer(value, 0, 1)) &&
+      (journey.choices.length ? validEcho(journey.echo) : journey.echo === null) &&
+      Array.isArray(journey.records) && journey.records.length <= 24 &&
+      journey.records.every(value => typeof value === "string" && /^[0-2]-[01]{3}$/.test(value)) &&
+      new Set(journey.records).size === journey.records.length;
+  }
+
+  function validExpeditionRun(run) {
+    const data = run.expedition;
+    return data && run.day === null && run.contract === null && run.seed === `expedition-v1-${run.sector}` &&
+      run.maxFuel === 18 && run.relayGain === 4 && run.protection === 0 && run.rules === 1 &&
+      integer(data.revision, 1, 2) && typeof data.folded === "boolean" && (!data.folded || (data.leg > 0 && data.revision === 2)) &&
+      integer(data.leg, 0, 2) && (data.leg === 0 ? data.echo === null : validEcho(data.echo)) &&
+      (!data.echo || !expeditionSignals(data).includes(data.echo.index)) &&
+      (data.anchor === null || (data.leg < 2 && integer(data.anchor, 0, COLS * ROWS - 1) &&
+        distance(data.anchor, HOME) >= 2 && run.trail?.includes(data.anchor) && !reservedForExpedition(data.revision, data.anchor))) &&
+      (data.signal === null || (integer(data.signal, 0, 1) && run.used?.includes(expeditionSignals(data)[data.signal])));
+  }
+
+  function validExpeditionResult(result) {
+    return result && integer(result.leg, 0, 2) && typeof result.delivered === "boolean" &&
+      (result.signal === null || integer(result.signal, 0, 1)) &&
+      (!result.delivered || result.signal !== null) &&
+      (result.discovery === null || (result.leg === 2 && result.delivered && CONSTELLATIONS.includes(result.discovery)));
+  }
+
+  function decode(raw) {
+    if (typeof raw !== "string" || raw.length > SAVE_LIMIT || new TextEncoder().encode(raw).length > SAVE_LIMIT) throw new Error("セーブファイルの形式が違います。");
+    const data = JSON.parse(raw);
+    if (data?.schema === 1) {
+      data.schema = 2;
+      data.charted = data.returns;
+      data.contracts = { gather: 0, survey: 0, recover: 0 };
+      if (data.run && typeof data.run === "object") data.run.contract = null;
+      if (data.last && typeof data.last === "object") Object.assign(data.last, { contract: null, bonus: 0 });
+    }
+    if (data?.schema === 2) {
+      data.schema = 3;
+      data.daily = {};
+      if (data.run && typeof data.run === "object") data.run.day = null;
+      if (data.last && typeof data.last === "object") Object.assign(data.last, { day: null, score: 0 });
+    }
+    if (data?.schema === 3) {
+      data.schema = 4;
+      data.feats = { lastDrop: false, doubleRelic: false,
+        dailyGold: Object.values(data.daily ?? {}).some(entry => entry?.score >= DAILY_TIERS.at(-1)) };
+      if (data.last && typeof data.last === "object") data.last.badges = [];
+    }
+    if (data?.schema === 4) {
+      data.schema = 5;
+      if (data.run && typeof data.run === "object") data.run.rules = 0;
+      if (data.last && typeof data.last === "object") data.last.qualified = null;
+    }
+    if (data?.schema === 5) {
+      data.schema = 6;
+      data.livery = "standard";
+      if (data.run && typeof data.run === "object") data.run.actions = null;
+      if (data.daily && typeof data.daily === "object") {
+        for (const entry of Object.values(data.daily)) {
+          if (entry && typeof entry === "object") entry.replay = null;
+        }
+      }
+    }
+    if (data?.schema === 6) {
+      data.schema = 7;
+      data.expedition = freshExpedition();
+      data.navigator = "full";
+    }
+    if (data?.schema === 7) {
+      data.schema = 8;
+      data.technique = false;
+      data.music = false;
+    }
+    if (data?.schema === 8) {
+      data.schema = 9;
+      data.mioPin = false;
+      if (data.expedition) data.expedition.revision = data.run?.expedition || data.expedition.choices?.length ? 1 : 2;
+      if (data.run?.expedition) Object.assign(data.run.expedition, { revision: 1, folded: false });
+    }
+    if (data?.schema === 9) {
+      data.schema = 10;
+      data.voiceEnabled = false;
+      data.audioLevels = { ...AUDIO_DEFAULTS };
+    }
+    if (data?.schema === 10) {
+      data.schema = 11;
+      data.relicCore = null;
+      data.fragments = 0;
+      data.mioOutfit = "original";
+      data.cabinLamp = false;
+    }
+    if (data?.schema === 11) {
+      data.schema = 12;
+      data.frontier = F.fresh();
+    }
+    if (data?.schema === 12) {
+      data.schema = 13;
+      data.economy = E.fresh();
+    }
+    if (data?.schema === 13) {
+      data.schema = 14;
+      if (data.economy?.decor) Object.assign(data.economy.decor, { skin: null });
+      if (data.economy) Object.assign(data.economy, { branches: [], programs: { survey: null, freight: null, tide: null }, proofs: [], flagships: [] });
+    }
+    if (data?.schema === 14) {
+      data.schema = 15;
+      data.hull = "standard";
+      data.hullPurchases = [];
+    }
+    if (data?.schema === 15) {
+      data.schema = 16;
+      data.soundings = C.fresh();
+    }
+    if (data?.schema === 16) {
+      data.schema = 17;
+      if (data.frontier) data.frontier.revisit = [];
+      data.undertow = U.fresh();
+    }
+    if (data?.schema === 17) {
+      data.schema = 18;
+      if (data.undertow && typeof data.undertow === "object") data.undertow.observation = U.observationFresh();
+    }
+    if (data?.schema === 18) {
+      data.schema = 19;
+      if (data.frontier && typeof data.frontier === "object") data.frontier.tower = F.towerFresh();
+    }
+    if (data?.schema === 19) data.schema = 20;
+    const validDaily = data?.daily && typeof data.daily === "object" && !Array.isArray(data.daily) &&
+      Object.keys(data.daily).length <= 365 && Object.entries(data.daily).every(([day, entry]) =>
+        isDay(day) && entry && integer(entry.attempts, 1, 1e9) && integer(entry.finishes, 0, entry.attempts) &&
+        integer(entry.score, 0, 700) && (entry.finishes ? integer(entry.turns, 2, 120) : entry.turns === null) &&
+        (entry.replay === null || (validReplay(entry.replay, day) && entry.replay.actions.length === entry.turns)));
+    const fields = ["credits", "sorties", "returns", "best"];
+    const baseValid = data && data.schema === SCHEMA &&
+      fields.every(key => integer(data[key], 0, 1e9)) && data.returns <= data.sorties &&
+      integer(data.charted, 0, data.returns) &&
+      validDaily &&
+      validJourney(data.expedition) && ["full", "brief", "off"].includes(data.navigator) &&
+      typeof data.mioPin === "boolean" && (!data.mioPin || pinUnlocked(data)) &&
+      typeof data.music === "boolean" && typeof data.technique === "boolean" && (!data.technique || data.expedition.records.length > 0) &&
+      typeof data.voiceEnabled === "boolean" && data.audioLevels &&
+      Object.keys(AUDIO_DEFAULTS).every(key => integer(data.audioLevels[key], 0, 100)) &&
+      data.contracts && Object.keys(CONTRACTS).every(key => integer(data.contracts[key], 0, data.returns)) &&
+      data.feats && ["lastDrop", "doubleRelic", "dailyGold"].every(key => typeof data.feats[key] === "boolean") &&
+      typeof data.sound === "boolean" && uniqueList(data.relics, RELICS.length - 1) &&
+      (data.relicCore === null || (!data.technique && hasCore(data, data.relicCore))) &&
+      integer(data.fragments, 0, 999) && typeof data.cabinLamp === "boolean" &&
+      F.valid(data, Object.keys(HULLS)) &&
+      E.valid(data) &&
+      hasLivery(data, data.livery) &&
+      Array.isArray(data.hullPurchases) && new Set(data.hullPurchases).size === data.hullPurchases.length &&
+      data.hullPurchases.every(id => Object.hasOwn(HULLS, id) && HULLS[id].price && E.meetsRequirements(data, HULLS[id])) &&
+      typeof data.hull === "string" && ownsHull(data, data.hull) &&
+      data.frontier.tower.modules.every(id => ownsHull(data, id)) &&
+      (!data.frontier.last?.tower || ownsHull(data, data.frontier.last.tower.hull)) &&
+      typeof data.mioOutfit === "string" && Object.hasOwn(MIO_OUTFITS, data.mioOutfit) && MIO_OUTFITS[data.mioOutfit](data) &&
+      data.upgrades && UPGRADES.every(item => integer(data.upgrades[item.id], 0, item.costs.length)) &&
+      C.valid(data, shipPerformance(data.upgrades, data.hull)) &&
+      U.valid(data, shipPerformance(data.upgrades, data.hull), ownedHulls(data)) &&
+      (data.run === null || (validRun(data.run) && (data.run.core === undefined || data.run.core.id === data.relicCore) &&
+      (!data.run.hull || (data.run.hull === data.hull &&
+        Object.entries(shipPerformance(data.upgrades, data.hull)).every(([key, value]) => data.run[key] === value))) &&
+      (!data.run.frame || (data.run.frame.id === data.economy.fitted && data.run.frame.level === data.economy.frames[data.economy.fitted] &&
+        (data.run.frame.program ?? null) === data.economy.programs[data.economy.fitted])) &&
+        (!data.run.proof || (data.economy.branches.includes(data.run.proof.id) &&
+          (!data.run.proof.deep || (data.economy.flagships.includes(data.run.frame.id) && data.economy.proofs.includes(data.run.proof.id))))) &&
+        (data.run.day === null || data.run.weekly ||
+        data.daily[data.run.day]?.attempts > data.daily[data.run.day]?.finishes) &&
+        (!data.run.expedition || (data.run.sector === data.expedition.sector &&
+          data.run.expedition.leg === data.expedition.choices.length &&
+          data.run.expedition.revision === data.expedition.revision &&
+          data.run.expedition.folded === isFolded(data.expedition.revision, data.expedition.choices.at(-1)) &&
+          JSON.stringify(data.run.expedition.echo) === JSON.stringify(data.expedition.echo)))));
+    if (!baseValid) throw new Error("セーブデータを読み込めません。");
+    const last = data.last;
+    const validLast = last && typeof last.success === "boolean" && integer(last.turns, 0, 120) &&
+      integer(last.cargo, 0, 150) && integer(last.payout, 0, 210) && integer(last.sector, 0, SECTORS.length - 1) &&
+      isContract(last.contract) && integer(last.bonus, 0, 9) &&
+      (last.day === null || isDay(last.day)) && integer(last.score, 0, 700) &&
+      (last.qualified === null || typeof last.qualified === "boolean") &&
+      (last.expedition === undefined || validExpeditionResult(last.expedition)) &&
+      (last.fragments === undefined || integer(last.fragments, 0, RELICS.length)) &&
+      (last.frame === undefined || last.frame === null || Object.hasOwn(E.FRAMES, last.frame)) &&
+      (last.proof === undefined || (last.proof && validProof(last.proof) && typeof last.proof.met === "boolean" &&
+        typeof last.proof.first === "boolean" && (!last.proof.met || last.success) &&
+        (!last.proof.first || (last.proof.met && data.economy.proofs.includes(E.proofKey(last.proof.id, last.proof.deep)))))) &&
+      (last.trip === undefined || integer(last.trip, 1, data.sorties)) && (last.trial === undefined || [0, 8, 12, 16].includes(last.trial)) &&
+      (last.weekly === undefined || (last.weekly && E.isWeek(last.day) && typeof last.weekly.met === "boolean" &&
+        typeof last.weekly.first === "boolean" && (!last.weekly.met || last.success) && (!last.weekly.first || (last.weekly.met && data.economy.weeks.includes(last.day))))) &&
+      uniqueList(last.newRelics, RELICS.length - 1) && uniqueList(last.badges, BADGES.length - 1);
+    return {
+      schema: SCHEMA, credits: data.credits, sorties: data.sorties, returns: data.returns,
+      best: data.best, relics: data.relics, upgrades: data.upgrades, sound: data.sound,
+      charted: data.charted, contracts: data.contracts, daily: data.daily, feats: data.feats, livery: data.livery,
+      hull: data.hull, hullPurchases: data.hullPurchases,
+      expedition: data.expedition, navigator: data.navigator, mioPin: data.mioPin,
+      technique: data.technique, music: data.music, voiceEnabled: data.voiceEnabled,
+      relicCore: data.relicCore, fragments: data.fragments, mioOutfit: data.mioOutfit, cabinLamp: data.cabinLamp, frontier: data.frontier,
+      economy: data.economy, soundings: data.soundings, undertow: data.undertow,
+      audioLevels: Object.fromEntries(Object.keys(AUDIO_DEFAULTS).map(key => [key, data.audioLevels[key]])),
+      run: data.run, last: validLast ? last : null,
+    };
+  }
+
+  const api = { VERSION, SCHEMA, AUDIO_DEFAULTS, COLS, ROWS, HOME, STORAGE, SAVE_LIMIT, PHASES, SECTORS, UPGRADES, CONTRACTS, RELICS,
+    mapFor, distance, coordinate, neighbor, fresh, begin, phase, nextPhase, cost, recharge, move, wait, waitCost, buy, decode, shipPerformance, atSea, beginSoundings,
+    contractProgress, recoveryTarget,
+    beginUndertow, beginObservation, researchObservation: U.research, ownedHulls, canInstallHullWork, installHullWork,
+    DAILY_TIERS, DAILY_RULESET, dailyDate, dailySector, beginDaily, dailyTier, replayDaily, returnRoute,
+    rescue, reverseTide, BADGES, earnedBadges, HULLS, ownsHull, equipHull, buyHull, LIVERIES, hasLivery, equipLivery,
+    SIGNALS, constellation, beginExpedition, markEcho, canMarkEcho,
+    expeditionSignals, expeditionForecast, pinUnlocked,
+    RELIC_CORES, CORE_ACTION, CORE_MOVE_BASE, equipCore, coreAvailable, coreTargets, activateCore,
+    MIO_OUTFITS, equipOutfit, CABIN_LAMP_COST, buildCabinLamp,
+    beginWeekly, beginProof, activateFrame, frameOptions, frameMoveCost, visibleBeacons, canDeployCache, deployCache,
+    relayPreview, chargeRelay, RELAY_ACTION, followRouteAction,
+    FRAME_BURN, FRAME_REPACK, FRAME_SKIP, FRAME_COMPRESS, FRAME_MOVE_BASE, FRAME_SLIP_BASE };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTide = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+  const Tide = typeof module === "object" && module.exports ? require("../../engine.js") : root.StarTide;
+  const MODES = ["A", "B", "C"];
+  const TICK = 20_000;
+  const CAP = 7 * 24 * 60 * 60_000;
+  const TARGETS = [4, 8, 12];
+  const PRICES = [18, 45];
+  const PHASE = [0, 1, 2, 1, 2, 0, 2, 0, 1];
+  const PRESSURE = [0, 2, 1, 1, 0, 2, 2, 1, 0];
+  const MAX = 1_000_000_000;
+  const clamp = (n, max = 6) => Math.min(max, Math.max(0, n));
+  const between = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
+  const buildLevels = values => Array.isArray(values) && values.length === 3 && values.every(value => between(value, 0, 2));
+  const eventFor = (tick, stage) => ({ phase: PHASE[tick % PHASE.length], threat: (PRESSURE[(tick + stage) % PRESSURE.length] + stage) % 3,
+    severity: (Math.floor(tick / 3) + stage) % 3 });
+
+  function fresh(mode, now) {
+    if (!MODES.includes(mode) || !between(now, 0, Number.MAX_SAFE_INTEGER)) throw new Error("Invalid trial");
+    return {schema: 1, mode, clock: now, tick: 0, stars: 12, lamps: 0, echoes: 0,
+      stage: 0, wins: 0, medals: [], build: [0, 0, 0], lead: 0, policy: mode === "B" ? 2 : 1, buffer: 3,
+      tech: false, display: false, found: false, recent: [], voyage: Tide.fresh()};
+  }
+
+  function defense(save, {phase, threat, severity}) {
+    const focus = save.lead;
+    const grades = save.build[focus];
+    const aligned = phase === focus;
+    const pulse = save.policy === 2 || save.policy === 1 && (aligned || save.buffer >= 5);
+    const spent = pulse ? Math.min(save.buffer, 3) : 0;
+    const generation = save.policy === 0 ? 2 : 1;
+    const screen = 2 + grades + (focus === threat ? 2 : 0) + Number(aligned) + spent +
+      Number(save.tech && spent > 0);
+    const need = 4 + save.stage + severity;
+    return {win: screen >= need, a: screen, b: need, reserve: clamp(save.buffer - spent + generation), burst: spent};
+  }
+
+  function formation(lead, policy) {
+    const wing = (lead + (policy === 0 ? 2 : 1)) % 3;
+    return [lead, wing, 3 - wing - lead];
+  }
+
+  function fleet(save, {phase, threat, severity}) {
+    const [lead, wing, tail] = formation(save.lead, save.policy);
+    const rested = save.policy !== 2 || save.buffer <= 2;
+    const scouting = rested ? lead : wing;
+    const fatigue = save.policy !== 2 && save.buffer >= 5 && phase !== scouting ? 1 : 0;
+    const spotted = Math.max(0, 1 + save.build[scouting] + Number(scouting === threat) * 2 + Number(scouting === phase) - fatigue);
+    const coordination = spotted >= 3 ? 2 : 0;
+    const guard = wing === scouting ? tail : wing;
+    const screened = 1 + save.build[guard] + Number(guard === (threat + 1) % 3) * 2 + coordination +
+      Number(save.tech && scouting !== lead);
+    const need = 4 + save.stage + severity;
+    return {win: spotted >= 2 && screened + spotted >= need + 2, a: spotted, b: screened,
+      reserve: clamp(save.buffer + (save.policy === 2 ? rested ? 2 : -2 : 1)), burst: scouting};
+  }
+
+  function harbor(save, {phase, threat, severity}) {
+    const route = save.lead;
+    const intake = 2 + Number(phase === 0) + save.build[0];
+    const stock = Math.min(8, save.buffer + intake);
+    const activeRoute = save.policy === 2 && threat === route ? (route + 1) % 3 : route;
+    const baseCapacity = [4, 3, 5][activeRoute] + save.build[activeRoute];
+    const disruption = threat === activeRoute ? severity + 1 : 0;
+    const diversion = save.policy === 2 && activeRoute !== route;
+    const capacity = Math.max(1, baseCapacity - disruption + Number(save.tech && diversion) + Number(activeRoute === phase));
+    const delivered = save.policy === 0 && stock < 5 ? 0 : Math.min(stock, capacity);
+    const need = 3 + save.stage + Number(severity === 2 && save.stage > 0);
+    return {win: delivered >= need, a: delivered, b: need, reserve: clamp(stock - delivered, 8), burst: activeRoute};
+  }
+
+  const OPERATIONS = {A: defense, B: fleet, C: harbor};
+  function cycle(save) {
+    const event = eventFor(save.tick, save.stage);
+    const outcome = OPERATIONS[save.mode](save, event);
+    const stars = outcome.win ? 4 + save.stage : 1;
+    const echo = outcome.win && event.severity === 2 && save.tick % 3 === 0 ? 1 : 0;
+    save.stars = clamp(save.stars + stars, MAX);
+    save.echoes = clamp(save.echoes + echo, 999);
+    save.buffer = outcome.reserve;
+    if (outcome.win) save.wins = clamp(save.wins + 1, TARGETS[save.stage]);
+    const entry = { ...event, ...outcome, stars, echo };
+    save.recent = [...save.recent.slice(-4), entry];
+    save.tick = clamp(save.tick + 1, MAX);
+    return entry;
+  }
+
+  function advance(save, now) {
+    if (!between(now, 0, Number.MAX_SAFE_INTEGER) || now < save.clock) return {ticks: 0, stars: 0, wins: 0, held: now < save.clock};
+    const span = now - save.clock;
+    const ticks = Math.floor(Math.min(span, CAP) / TICK);
+    const before = save.stars;
+    let wins = 0;
+    for (let i = 0; i < ticks; i++) wins += Number(cycle(save).win);
+    if (ticks) save.clock = now - (span > CAP ? 0 : span % TICK);
+    return {ticks, stars: save.stars - before, wins, held: false, capped: span > CAP};
+  }
+
+  function forecast(save, lead = save.lead, policy = save.policy, count = 3) {
+    const trial = { ...save, recent: [], lead, policy };
+    return Array.from({length: count}, () => cycle(trial));
+  }
+
+  function advanceStage(save) {
+    if (save.wins < TARGETS[save.stage] || save.medals.includes(save.stage)) return false;
+    save.medals.push(save.stage);
+    save.lamps++;
+    if (save.stage < TARGETS.length - 1) {
+      save.stage++;
+      save.wins = 0;
+    }
+    return true;
+  }
+
+  function voyageAction(save, id, target) {
+    const voyage = save.voyage;
+    if (id === "sail") {
+      if (Tide.atSea(voyage)) return false;
+      if (save.build.some(Boolean)) voyage.upgrades.tank = Math.max(voyage.upgrades.tank, 1);
+      return Tide.begin(voyage, target);
+    }
+    const actions = {move: () => Tide.move(voyage, target), wait: () => Tide.wait(voyage),
+      charge: () => Tide.chargeRelay(voyage), rescue: () => Tide.rescue(voyage)};
+    if (!Object.hasOwn(actions, id) || !voyage.run) return false;
+    const result = actions[id]();
+    if (!result.ok) return false;
+    if (result.ended && voyage.last.success) {
+      save.stars = clamp(save.stars + voyage.last.payout, MAX);
+      save.echoes = clamp(save.echoes + (voyage.last.fragments ?? 0), 999);
+      save.found ||= voyage.last.newRelics.length > 0;
+    }
+    return true;
+  }
+
+  function apply(save, id, value) {
+    if (id === "lead" || id === "policy") {
+      if (!between(value, 0, 2)) return false;
+      save[id] = value;
+      return true;
+    }
+    if (id === "grow") {
+      if (!between(value, 0, 2)) return false;
+      const price = PRICES[save.build[value]];
+      if (!price || save.stars < price) return false;
+      save.stars -= price;
+      save.build[value]++;
+      return true;
+    }
+    if (id === "record") return advanceStage(save);
+    if (id === "tech" && !save.tech && save.echoes >= 2 && (save.found || save.medals.length > 0)) {
+      save.tech = true;
+      save.echoes -= 2;
+      return true;
+    }
+    if (id === "display" && !save.display && save.lamps >= 2) {
+      save.display = true;
+      save.lamps -= 2;
+      return true;
+    }
+    return voyageAction(save, id, value);
+  }
+
+  function valid(save, mode) {
+    if (!save || !MODES.includes(mode) || save.schema !== 1 || save.mode !== mode ||
+      !between(save.clock, 0, Number.MAX_SAFE_INTEGER) || !between(save.tick, 0, MAX) ||
+      !between(save.stars, 0, MAX) || !between(save.lamps, 0, 3) || !between(save.echoes, 0, 999) ||
+      !between(save.stage, 0, 2) || !between(save.wins, 0, TARGETS[save.stage]) || !buildLevels(save.build) ||
+      !between(save.lead, 0, 2) || !between(save.policy, 0, 2) || !between(save.buffer, 0, mode === "C" ? 8 : 6) ||
+      !Array.isArray(save.medals) || save.medals.some((item, index) => item !== index) ||
+      !(save.medals.length === save.stage || save.stage === 2 && save.medals.length === 3) ||
+      !["tech", "display", "found"].every(id => typeof save[id] === "boolean") ||
+      save.lamps !== save.medals.length - (save.display ? 2 : 0) ||
+      !Array.isArray(save.recent) || save.recent.length > 5 || !save.recent.every(row => row && typeof row.win === "boolean" &&
+        ["phase", "threat", "severity"].every(id => between(row[id], 0, 2)) &&
+        ["a", "b"].every(id => between(row[id], 0, 20)) && between(row.reserve, 0, mode === "C" ? 8 : 6) &&
+        between(row.burst, 0, mode === "A" ? 3 : 2) && between(row.stars, 1, 6) && between(row.echo, 0, 1))) return false;
+    try {
+      if (save.voyage.schema !== Tide.SCHEMA) return false;
+      Tide.decode(JSON.stringify(save.voyage));
+      return true;
+    } catch { return false; }
+  }
+
+  const SAVE_LIMIT = Tide.SAVE_LIMIT + 4000;
+  function decode(raw, mode) {
+    if (typeof raw !== "string" || new TextEncoder().encode(raw).length > SAVE_LIMIT) throw new Error("Invalid size");
+    const save = JSON.parse(raw);
+    if (!valid(save, mode)) throw new Error("Invalid trial save");
+    const restored = fresh(mode, save.clock);
+    for (const key of Object.keys(restored)) restored[key] = save[key];
+    restored.voyage = Tide.decode(JSON.stringify(save.voyage));
+    restored.recent = save.recent.map(({phase, threat, severity, win, a, b, reserve, burst, stars, echo}) =>
+      ({phase, threat, severity, win, a, b, reserve, burst, stars, echo}));
+    return restored;
+  }
+
+  const api = { MODES, TICK, CAP, TARGETS, PRICES, SAVE_LIMIT, fresh, valid, decode, advance, forecast, eventFor, formation, apply };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideTrials = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+  const slot = "trial";
+  const backupSlot = "before-import";
+  function open(factory, mode) {
+    return new Promise((resolve, reject) => {
+      const request = factory.open(`star-tide-idle-comparison-v1-${mode}`, 1);
+      let blocked = false;
+      request.onupgradeneeded = () => request.result.createObjectStore("profiles");
+      request.onblocked = () => {
+        blocked = true;
+        reject(new Error("試作の保存先を開けません。"));
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        if (blocked) return db.close();
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+    });
+  }
+
+  function update(db, operation) {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("profiles", "readwrite");
+      const store = transaction.objectStore("profiles");
+      const request = store.get(slot);
+      let result, failure;
+      request.onsuccess = () => {
+        try {
+          result = operation(request.result);
+          if (result.backup && request.result !== undefined) store.put(request.result, backupSlot);
+          if (result.write) store.put(result.save, slot);
+        } catch (error) {
+          failure = error;
+          transaction.abort();
+        }
+      };
+      transaction.oncomplete = () => resolve(result);
+      transaction.onabort = () => reject(failure ?? transaction.error ?? new Error("保存を中止しました。"));
+    });
+  }
+
+  function readBackup(db) {
+    return new Promise((resolve, reject) => {
+      const request = db.transaction("profiles").objectStore("profiles").get(backupSlot);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  const api = {open, update, readBackup};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.TrialStore = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+  const modes = {
+    A: {
+      title: "灯の番", kind: "放置型灯台防衛", verb: "防衛", banner: "灯を守る一周期",
+      intro: "星潮で押し寄せる脅威から灯台を守る。照準を合わせ、蓄えた電力をいつ放つか決めよう。",
+      lead: "対策設備", options: ["散光幕", "位相砲", "押流壁"],
+      effects: ["小型の群れに強い散光を放つ。", "磁気波を位相の合った一撃で打ち消す。", "漂流塊を押し流す。"],
+      foes: ["群れ", "磁気波", "漂流塊"], tactics: "放電方針", policies: ["備蓄優先", "同相・満充電で放電", "毎周期放電"],
+      meter: "蓄電", max: 6, nodes: ["接近", "迎撃", "灯台"],
+      step: row => `迎撃 ${row.a}／必要 ${row.b} · 放電 ${row.burst}`,
+      tech: "共鳴器", techEffect: "放電する周期の迎撃が1上がる。",
+      mio: "目の前の群れを止めるか、次の磁気波まで電力を残すか。次の三周期を見てみよう。",
+    },
+    B: {
+      title: "潮目の船団", kind: "船団編成・オートバトル", verb: "突破", banner: "船団の一巡",
+      intro: "先頭の船が相手を見抜き、後続がその情報を使う。三隻をどう回すかで、同じ海域の突破率が変わる。",
+      lead: "先頭の船", options: ["帆耳の測候艇", "白鯨の補給艇", "礁甲の護航艇"],
+      short: ["帆耳", "白鯨", "礁甲"],
+      effects: ["浅瀬の哨戒を見つけやすい。", "妨害波を把握し、後続と連携しやすい。", "砲台がある海域で先行できる。"],
+      foes: ["哨戒艇", "妨害波", "砲台"], tactics: "後続の組み方", policies: ["逆回りで護衛", "順回りで護衛", "疲労で斥候を交代"],
+      meter: "疲労", max: 6, nodes: ["斥候", "護衛", "突破"],
+      step: row => `察知 ${row.a} · 護衛 ${row.b} · 斥候 ${modes.B.options[row.burst]}`,
+      tech: "交代用受信器", techEffect: "斥候が先頭と交代する周期に護衛が1上がる。",
+      mio: "先頭に一番強い船を置いても、後ろの船がかみ合わないと厳しいよ。",
+    },
+    C: {
+      title: "星渡りの港", kind: "拠点経営・海域開拓", verb: "納入", banner: "港の輸送周期",
+      intro: "荷は港に集まり、船が航路へ自動で運ぶ。近さ、潮待ち、外縁への大口輸送をどう使い分けるか考えよう。",
+      lead: "優先する航路", options: ["近港直送", "中継航路", "外縁航路"],
+      effects: ["直送の積載と港の集荷が増える。", "中継航路の積載が増える。", "外縁航路の積載が増える。"],
+      foes: ["直送路の渋滞", "中継路の乱流", "外縁路の嵐"], tactics: "配船方針", policies: ["満載まで留保", "積み次第出す", "障害時に迂回"],
+      meter: "倉庫", max: 8, nodes: ["集荷", "積載", "納入"],
+      step: row => `納入 ${row.a}／必要 ${row.b} · ${modes.C.options[row.burst]}`,
+      tech: "共鳴荷役機", techEffect: "迂回した周期に積める荷が1増える。",
+      mio: "倉庫に余裕があるなら積み合わせよう。嵐が続くときは、別の道を開けておこう。",
+    },
+  };
+  root.TrialLocale = {modes, phases: ["凪", "満潮", "引潮"], districts: ["港内", "玻璃の外縁", "双灯の先"]};
+})(globalThis);
+
+;
+(async function () {
+  "use strict";
+  const R = window.StarTideTrials, S = window.StarTide, Store = window.TrialStore;
+  const L = window.TrialLocale, mode = document.documentElement.dataset.mode, copy = L.modes[mode];
+  const byId = id => document.getElementById(id);
+  const set = (id, value) => { byId(id).textContent = value; };
+  const el = (tag, content = "") => {
+    const node = document.createElement(tag);
+    node.textContent = content;
+    return node;
+  };
+  let save, db, memory = false, timer, showRoute = false, pending = Promise.resolve();
+  const textNumber = value => value.toLocaleString("ja-JP");
+  const warning = message => { byId("notice").hidden = false; set("notice", message); };
+
+  function control(id, label, value) {
+    const button = el("button", label);
+    button.type = "button";
+    button.addEventListener("click", () => update({id, value}));
+    return button;
+  }
+  const options = (values, id) => values.map((name, index) => control(id, name, index));
+  const leads = options(copy.options, "lead");
+  const policies = options(copy.policies, "policy");
+  const upgrades = copy.options.map((name, index) => {
+    const card = el("article");
+    const level = el("small"), buy = control("grow", "", index);
+    buy.id = `build-${index}`;
+    card.append(el("h3", name), level, el("p", copy.effects[index]), buy);
+    byId("build").append(card);
+    return {level, buy};
+  });
+  const cells = Array.from({length: S.COLS * S.ROWS}, (_, index) => {
+    const button = control("move", "", index);
+    byId("board").append(button);
+    return button;
+  });
+  const symbols = {home: "◆", empty: "·", relay: "✚", storm: "ϟ", shard: "◇", relic: "✦", echo: "✚", signal: "◎"};
+  const names = {home: "灯台港", empty: "空域", relay: "中継点", storm: "星嵐", shard: "星片", relic: "遺物", echo: "補給標", signal: "信号"};
+  const directions = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]};
+
+  const fileInput = byId("save-file"), importButton = byId("save-import");
+  let preparedSave;
+  const transferStatus = message => set("transfer-status", message);
+  function downloadSave(snapshot, suffix = "") {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot)], {type:"application/json"}));
+    const link = el("a");
+    link.href = url;
+    link.download = `star-tide-trial-${mode.toLowerCase()}${suffix}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  fileInput.onchange = async () => {
+    preparedSave = undefined;
+    importButton.disabled = true;
+    const file = fileInput.files[0];
+    if (!file) return;
+    try {
+      if (file.size > R.SAVE_LIMIT) throw new Error("File too large");
+      const decoded = R.decode(await file.text(), mode);
+      if (fileInput.files[0] !== file) return;
+      preparedSave = decoded;
+      importButton.disabled = false;
+      transferStatus(`${copy.title} · 第${textNumber(decoded.tick + 1)}周期 · 星片${textNumber(decoded.stars)}。読み込むと現在のセーブを置き換えます。`);
+    } catch {
+      if (fileInput.files[0] === file) transferStatus("この試作のセーブJSONを読み込めませんでした。現在の進行は保持されています。");
+    }
+  };
+
+  importButton.onclick = () => {
+    if (!preparedSave) return;
+    const incoming = preparedSave;
+    fileInput.value = "";
+    preparedSave = undefined;
+    importButton.disabled = true;
+    pending = pending.then(async () => {
+      try {
+        if (!db) throw new Error("Unavailable save store");
+        R.advance(incoming, Date.now());
+        await Store.update(db, () => ({save:incoming, write:true, backup:true}));
+        save = incoming;
+        memory = false;
+        showRoute = false;
+        byId("notice").hidden = true;
+        paint();
+        transferStatus("セーブを読み込みました。置き換え前の記録も書き出せます。");
+      } catch {
+        transferStatus("保存先を更新できませんでした。現在の進行は保持されています。");
+      }
+    });
+  };
+  byId("save-export").onclick = async () => {
+    await update();
+    if (save) downloadSave(save);
+  };
+  byId("save-backup").onclick = async () => {
+    try {
+      const snapshot = db && await Store.readBackup(db);
+      if (snapshot === undefined) transferStatus("置き換え前の記録はまだありません。");
+      else downloadSave(snapshot, "-before-import");
+    } catch {
+      transferStatus("置き換え前の記録を取り出せませんでした。");
+    }
+  };
+
+  function row(entry, future = false) {
+    const node = el("li");
+    node.className = entry.win ? "success" : "failure";
+    node.append(el("strong", `${L.phases[entry.phase]} · ${copy.foes[entry.threat]}`),
+      el("small", copy.step(entry)), el("span", `${entry.win ? "達成" : "未達"} · ${future ? "見込 " : ""}${entry.stars}星片`));
+    return node;
+  }
+
+  function paintMain() {
+    const {tick, stage, medals, wins, lead, policy} = save;
+    const event = R.eventFor(tick, stage);
+    set("cycle-number", `第 ${textNumber(tick + 1)} 周期`);
+    set("district", L.districts[stage]);
+    set("condition", `次は ${L.phases[event.phase]} · ${copy.foes[event.threat]} · 強度${event.severity + 1}`);
+    set("reserve-value", `${save.buffer} / ${copy.max}`);
+    byId("reserve").value = save.buffer;
+    const upcoming = R.forecast(save);
+    byId("forecast").replaceChildren(...upcoming.map(entry => row(entry, true)));
+    set("quick-outcome", `次の3周期 · 達成見込${upcoming.filter(entry => entry.win).length}回 · 星片＋${upcoming.reduce((total, entry) => total + entry.stars, 0)}`);
+    if (mode === "B") {
+      byId("formation").hidden = false;
+      set("formation", `船の順番 · ${R.formation(lead, policy).map(id => copy.short[id]).join(" → ")}`);
+    }
+    byId("log").replaceChildren(...(save.recent.length ? [...save.recent].reverse().slice(0, 3).map(entry => row(entry)) : [el("li", "最初の周期を待っています。")]));
+    [leads, policies].forEach((buttons, ix) => buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === [lead, policy][ix]))));
+    const finished = medals.length === R.TARGETS.length;
+    set("goal", finished ? "三海域を踏破。今の海域で設定を比較できます。" : `${copy.verb} ${wins} / ${R.TARGETS[stage]} · 確定で灯印1`);
+    byId("record").disabled = finished || wins < R.TARGETS[stage];
+    set("record", finished ? "全記録を確定済み" : stage === 2 ? "最終記録を確定" : "記録を確定して次の海域へ");
+    upgrades.forEach(({level, buy}, i) => {
+      const price = R.PRICES[save.build[i]];
+      level.textContent = `強化 ${save.build[i]} / ${R.PRICES.length}`;
+      buy.textContent = price ? `${price}星片で強化` : "強化済み";
+      buy.disabled = !price || save.stars < price;
+      buy.setAttribute("aria-label", `${copy.options[i]} · ${buy.textContent}`);
+    });
+    set("research", save.tech ? `${copy.tech}を研究済み` : `${copy.tech}を研究 · 残響片2`);
+    byId("research").disabled = save.tech || save.echoes < 2 || (!save.found && !medals.length);
+    set("research-help", `${copy.techEffect} 初記録か遺物発見で研究が開きます。残響片は強度3の一部周期を達成するか、航海で遺物を重ねて持ち帰ると得られます。`);
+    set("souvenir", save.display ? "灯台の記録を展示中" : "灯台の記念記録 · 灯印2");
+    byId("souvenir").disabled = save.display || save.lamps < 2;
+    document.body.classList.toggle("has-display", save.display);
+  }
+
+  function paintVoyage() {
+    const voyage = save.voyage, run = voyage.run;
+    const sectors = byId("sectors");
+    const available = S.SECTORS.map((sector, i) => ({...sector, i})).filter(sector => voyage.charted >= sector.unlock);
+    if (sectors.options.length !== available.length) {
+      sectors.replaceChildren(...available.map(({name, i}) => {
+        const option = el("option", name);
+        option.value = String(i);
+        return option;
+      }));
+    }
+    sectors.disabled = !!run;
+    byId("sail").disabled = !!run;
+    const relay = S.relayPreview(run);
+    byId("wait").disabled = !run || run.fuel <= S.waitCost(run);
+    byId("charge").hidden = !relay?.gain;
+    if (relay?.gain) set("charge", `受電＋${relay.gain} · ${S.PHASES[relay.next]}へ`);
+    const route = run && S.returnRoute(run);
+    const away = run && run.position !== S.HOME;
+    byId("rescue").hidden = !away || !!route;
+    byId("retreat").disabled = !away;
+    byId("retreat").setAttribute("aria-pressed", String(showRoute && !!away));
+    set("voyage-status", run ? `燃料 ${run.fuel}/${run.maxFuel} · 次は ${S.PHASES[S.nextPhase(run)]} · 積荷 ${run.cargo}星片／遺物${run.relics.length}` :
+      voyage.last ? voyage.last.success ? `帰港 · 星片＋${voyage.last.payout} · 新しい遺物 ${voyage.last.newRelics.length}点` : "燃料切れ · 船は港に戻りました。" : "灯台港から出航できます。");
+    set("voyage-help", !away ? "光る隣接マスを選び、◆の灯台港に帰ります。" :
+      route ? `帰港まで最短 ${route.steps.length - 1} 手。${showRoute && route.actions?.[0] === S.RELAY_ACTION ? "次は今いる中継点で受電。" : ""}` : "帰港できる経路が見つかりません。救難艇で港へ戻れます。");
+    const board = run && S.mapFor(run);
+    cells.forEach((button, i) => {
+      const terrain = board?.[i], spent = run?.used.includes(i);
+      const current = run?.position === i;
+      const kind = terrain?.kind ?? (i === S.HOME ? "home" : "empty");
+      const hazard = kind === "storm" && S.cost(run, terrain) > 1;
+      button.textContent = current ? "▲" : spent ? "·" : symbols[kind];
+      button.disabled = !run || S.distance(run.position, i) !== 1 || S.cost(run, terrain) > run.fuel;
+      button.dataset.kind = current ? "ship" : spent ? "empty" : kind;
+      button.classList.toggle("route", !!showRoute && !!route?.steps.includes(i));
+      button.classList.toggle("hazard", hazard);
+      button.setAttribute("aria-label", `${S.coordinate(i)} ${current ? "現在地 " : ""}${names[kind]}${hazard ? " 燃料消費増" : ""}`);
+    });
+  }
+
+  function clock() {
+    if (!save) return;
+    const now = Date.now();
+    set("countdown", now < save.clock ? "停止" : `${Math.max(0, Math.ceil((R.TICK - (now - save.clock)) / 1000))} 秒`);
+  }
+  function paint() {
+    for (const name of ["stars", "lamps", "echoes"]) set(name, textNumber(save[name]));
+    if (byId("main-panel").hidden) paintVoyage();
+    else paintMain();
+    set("save-state", memory ? "一時試遊 · 保存を利用できません" : "この試作専用のセーブで保存");
+    clock();
+  }
+
+  function process(current, command) {
+    if (current !== undefined && !R.valid(current, mode)) throw new Error("Invalid trial save");
+    const now = Date.now();
+    const next = current ?? R.fresh(mode, now);
+    const progress = R.advance(next, now);
+    const changed = !!command && R.apply(next, command.id, command.value);
+    return {save: next, progress, write: !current || !!progress.ticks || changed};
+  }
+  function update(command) {
+    pending = pending.then(async () => {
+      let result;
+      if (!memory) {
+        try { result = await Store.update(db, current => process(current, command)); }
+        catch { memory = true; warning("試作の保存が使えないため、一時試遊に切り替えました。"); }
+      }
+      if (!result) result = process(save, command);
+      save = result.save;
+      const {ticks, stars, held, capped} = result.progress;
+      if (!memory && held) warning("時計が更新済みの時刻より前です。その時刻に戻るまで自動進行を保留します。");
+      else if (!memory && ticks >= 2) warning(`経過分を反映 · ${textNumber(ticks)}周期 · 星片＋${textNumber(stars)}${capped ? "（上限7日）" : ""}`);
+      paint();
+    });
+    return pending;
+  }
+  function syncTimer() {
+    clearInterval(timer);
+    if (document.hidden) return;
+    update();
+    timer = setInterval(() => {
+      if (!save || Date.now() - save.clock >= R.TICK) update();
+      else clock();
+    }, 1000);
+  }
+
+  const switchView = voyage => {
+    byId("main-tab").setAttribute("aria-pressed", String(!voyage));
+    byId("voyage-tab").setAttribute("aria-pressed", String(voyage));
+    byId("main-panel").hidden = voyage;
+    byId("voyage-panel").hidden = !voyage;
+    update();
+  };
+  document.title = `${mode} · ${copy.title} | 星潮航路`;
+  document.querySelector(`[data-trial="${mode}"]`).setAttribute("aria-current", "page");
+  set("kind", copy.kind); set("title", copy.title); set("intro", copy.intro); set("operation-title", copy.banner);
+  set("lead-label", copy.lead); set("policy-label", copy.tactics); set("tip", copy.mio); set("reserve-name", copy.meter);
+  byId("reserve").max = copy.max;
+  byId("flow").append(...copy.nodes.map(name => el("li", name)));
+  byId("leads").append(...leads); byId("policies").append(...policies);
+  byId("main-tab").onclick = () => switchView(false);
+  byId("voyage-tab").onclick = () => switchView(true);
+  for (const [element, id] of [["record", "record"], ["research", "tech"], ["souvenir", "display"], ["wait", "wait"], ["charge", "charge"], ["rescue", "rescue"]]) {
+    byId(element).onclick = () => update({id});
+  }
+  byId("sail").onclick = () => { showRoute = false; update({id: "sail", value: Number(byId("sectors").value)}); };
+  byId("retreat").onclick = () => { showRoute = !showRoute; if (save) paintVoyage(); };
+  document.addEventListener("keydown", event => {
+    const run = save?.voyage.run;
+    if (!Object.hasOwn(directions, event.key) || !run || byId("voyage-panel").hidden ||
+        event.target === byId("sectors") || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) return;
+    event.preventDefault();
+    const target = S.neighbor(run.position, ...directions[event.key]);
+    if (cells[target] && !cells[target].disabled) update({id:"move", value:target});
+  });
+  try { db = await Store.open(indexedDB, mode); }
+  catch { memory = true; warning("試作の保存が使えないため、このタブで一時試遊します。"); }
+  await update();
+  document.addEventListener("visibilitychange", syncTimer);
+  window.addEventListener("pageshow", syncTimer);
+  syncTimer();
+})();
+
+</script>
+</body>
+</html>

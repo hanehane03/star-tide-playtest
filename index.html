@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-cJ4++ygrYcdXwE/ofrqqbGDTSLTkl9pK4xhp0UsEqK4='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1322">
+  <meta name="description" content="星潮の満ち引きを読み、未知の航路を見つけるブラウザゲーム。現行版と3つの試作を無料で遊べます。">
+  <title>星潮航路 · 試遊港</title>
+  <style>
+:root { color-scheme: dark; font-family: system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background: #080f1d; color: #edf4fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.port { max-width: 1080px; padding: clamp(12px, 4vw, 34px); margin: auto; }
+.hero { display: flex; flex-direction: column; justify-content: end; min-height: 290px; padding: clamp(18px, 6vw, 50px); border: 1px solid #4b607a; border-radius: 16px;
+  background: linear-gradient(100deg, #0a1729f5 0%, #102543c8 48%, #15395936), url("data:image/webp;base64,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") center 46% / cover; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.15rem, 7.5vw, 4.5rem); line-height: 1.1; margin: .18em 0 .32em; letter-spacing: .03em; }
+h1 small { display: block; margin-top: .35em; font-size: .39em; letter-spacing: .2em; color: #a0ebdd; }
+h2 { font-size: 1.35rem; margin: .2em 0 .3em; }
+h3 { font-size: 1.21rem; margin: .2em 0 .3em; }
+p, summary { line-height: 1.65; color: #c4d2e4; }
+.signal { color: var(--accent, #a0ebdd); font-size: .87rem; font-weight: 700; letter-spacing: .12em; }
+.current { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 26px; padding: clamp(14px, 3.2vw, 26px); border: 1px solid #71a79f; border-radius: 12px; background: #12283a; }
+.play, .trial a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 13px; border-radius: 7px; text-decoration: none; font-weight: 700; }
+.play { flex: none; background: #a0ebdd; color: #102638; }
+.trials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 26px; }
+.trial { display: flex; flex-direction: column; min-width: 0; min-height: 192px; padding: 14px; border: 1px solid #465d76; border-radius: 11px; background: #142237; }
+.a { --accent: #ffd796; }
+.b { --accent: #b7cdfd; }
+.c { --accent: #a5ebcc; }
+.trial > p:last-of-type { flex: 1; margin-bottom: 10px; }
+.trial a { border: 1px solid var(--accent); color: var(--accent); }
+.play:hover { background: #c3fff2; }
+.trial a:hover { background: #25364d; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #fff2bf; outline-offset: 3px; }
+.notes { border-top: 1px solid #3b506a; padding-top: 12px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; min-height: 44px; padding: 8px 0; color: #a0ebdd; }
+footer { border-top: 1px solid #3b506a; margin-top: 22px; padding-top: 12px; font-size: .83rem; }
+footer a { color: #a0ebdd; }
+@media (max-width: 650px) {
+  .hero { min-height: 224px; }
+  .current { display: grid; }
+  .trials { grid-template-columns: 1fr; }
+  .trial { min-height: auto; }
+}
+
+</style>
+</head>
+<body>
+  <main class="port">
+    <header class="hero">
+      <p class="signal">STAR TIDE</p>
+      <h1>星潮航路 <small>試遊港</small></h1>
+      <p>潮を読んで星の海を渡るブラウザゲーム。<br>現行版と、港や船団を動かす3つの試作を遊べます。</p>
+    </header>
+    <section class="current" aria-labelledby="current-name">
+      <div><p class="signal">現行版 · v0.22.0</p><h2 id="current-name">星潮航路</h2><p>燃料と位相を読み、星片や遺物を探して灯台港へ帰る航海。船を育てて、未知の航路や施設へ。</p></div>
+      <a class="play" href="star-tide.html">現行版を遊ぶ <span aria-hidden="true">↗</span></a>
+    </section>
+    <section aria-labelledby="trials-title" class="trial-area">
+      <h2 id="trials-title">3つの比較試作</h2>
+      <p>自動進行中も任意で航海できます。運用を一つ変えて、次の3周期を見比べてみてください。</p>
+      <div class="trials">
+        <article class="trial a"><p class="signal">A · 灯台防衛</p><h3>灯の番</h3><p>迫る脅威に設備を合わせ、いつ電力を放つか選びます。</p><a href="star-tide-trial-a.html">灯の番を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial b"><p class="signal">B · 船団編成</p><h3>潮目の船団</h3><p>斥候と護衛を組み、三隻の得意分野を活かして航路を突破します。</p><a href="star-tide-trial-b.html">潮目の船団を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial c"><p class="signal">C · 港の輸送</p><h3>星渡りの港</h3><p>荷を集め、潮を待つか、嵐を迂回して送り出すか選びます。</p><a href="star-tide-trial-c.html">星渡りの港を遊ぶ <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="notes" aria-labelledby="save-title">
+      <h2 id="save-title">セーブと引き継ぎ</h2>
+      <p>進行はゲームごとに、遊んでいるブラウザへ保存されます。ローカル版や別の端末から移るときは、元のブラウザでJSONを書き出して、移行先の同じゲームに読み込んでください。</p>
+      <details><summary>書き出しと読み込みの場所</summary><p>現行版は画面上部の「？」のセーブ欄、A・B・Cは画面下部の「セーブ・引き継ぎ」を開きます。JSONは選んだブラウザ内で読み込まれます。シークレットモードやブラウザのサイトデータ消去で進行が消える場合があります。</p></details>
+    </section>
+    <footer>
+      <p>ミオの音声：VOICEVOX:冥鳴ひまり</p>
+      <p>収録音声の利用には <a href="https://voicevox.hiroshiba.jp/term/">VOICEVOXソフトウェア利用規約</a> の許諾内容2・3と <a href="https://www.meimeihimari.com/terms-of-use">冥鳴ひまりの利用規約</a> が適用されます。</p>
+    </footer>
+  </main>
+</body>
+</html>
