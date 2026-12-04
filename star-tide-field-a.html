@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja" data-game="a">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G4ZpI/1OZ6JADPPrB/0Vp8eOWT4g019qSaPfM8rpvEg='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>灯の番 · 星潮航路</title>
+  <style>
+:root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
+.deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
+.screen{background:#0c1629;border-radius:12px;border:1px solid var(--line);overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:960/460}.event{min-height:32px;border-top:1px solid var(--line);background:#151f34;padding:6px 10px;color:var(--accent);font-size:.88rem;font-weight:700}.station{margin-top:9px}.station h2{font-size:1.07rem;margin-bottom:5px}.station p{line-height:1.42}.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.slot{padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;display:flex;flex-direction:column;gap:5px}.slot p{font-size:.8rem;color:var(--ink);flex:1}.slot button{width:100%}.slot h3{font-size:.98rem;margin:0;color:var(--accent)}.slot small{display:block;color:var(--ink);line-height:1.4}.footer{margin-top:13px;color:var(--ink);font-size:.79rem;display:flex;gap:7px 12px;flex-wrap:wrap}.battle-order{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap;font-size:.87rem}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}.support{color:var(--ink);font-size:.82rem}.tags{display:flex;flex-wrap:wrap;gap:8px;color:var(--ink);font-size:.78rem;margin:6px 0}.tags span{display:inline-flex;align-items:center;gap:5px}.tag-dot{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--tag,#e4bdff)}.tag-amber{--tag:#ffc878}.tag-teal{--tag:#9aeac9}.tag-rose{--tag:#ffa4ab}
+@media(max-width:640px){.lead{display:block}.objective{margin-top:4px}.brief{font-size:.82rem}.hud li{padding:4px 6px}.hud small{font-size:.74rem}.rail{gap:4px}.slot{padding:5px;gap:4px}.slot h3{font-size:.8rem}.slot p,.slot small{font-size:.72rem}.slot button{min-height:44px;font-size:.75rem;padding:4px 2px}.slot button strong{font-size:.79rem}.top span{font-size:.66rem}.split{grid-template-columns:1fr}.station h2{font-size:.97rem}.event{font-size:.78rem}}
+
+</style>
+</head>
+<body>
+  <main class="deck">
+    <nav class="top" aria-label="試遊サイト"><a href="index.html">← 試遊港</a><span>放置型タワーディフェンス</span><button id="pause" type="button">一時停止</button></nav>
+    <header class="lead"><div><p class="kicker">A / LIGHTHOUSE SIEGE</p><h1>灯の番</h1><p class="brief">赤い星獣を灯台に近づけない。砲台は自動で撃ちます。</p></div><p class="objective" id="goal">まずは第3波を防ぐ</p></header>
+    <ul class="hud"><li><small>防衛</small><strong id="wave">第1波</strong></li><li><small>灯台耐久</small><strong id="integrity">100 / 100</strong></li><li><small>星片</small><strong id="money">22</strong></li></ul>
+    <section class="screen" aria-label="灯台防衛の戦況"><canvas width="960" height="460" id="field" aria-label="右から星獣が進み、左の灯台を二基の砲で守る戦場"></canvas><p class="event" id="event" role="status">右から接近中。灯台の耐久がなくなるまでに撃ち落とそう。</p></section>
+    <section class="station" aria-labelledby="guns"><h2 id="guns">砲台強化</h2><div class="rail">
+      <div class="slot"><h3>上段 · 琥珀砲</h3><p>装甲を貫く長射程。大型の星獣に。</p><button id="beam" type="button">射程と威力を強化</button></div>
+      <div class="slot"><h3>下段 · 潮輪砲</h3><p>周囲をまとめて撃つ。速い群れに。</p><button id="burst" type="button">爆風と発射間隔を強化</button></div>
+      <div class="slot"><h3>灯台 · 放潮</h3><p>近づいた敵を押し戻す。充電ごとに使用可能。</p><button id="pulse" class="primary" type="button">放潮する</button></div>
+    </div></section>
+    <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。波の開始地点から再開。</span></footer>
+  </main>
+  <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const integer = (value, min, max, fallback = min) => Number.isInteger(value) ? clamp(value, min, max) : fallback;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const c = $("field"), g = c.getContext("2d");
+  const width = c.width, height = c.height;
+  function path(points, t) {
+    const index = Math.min(points.length - 2, Math.floor(clamp(t, 0, 1) * (points.length - 1)));
+    const part = clamp(t, 0, 1) * (points.length - 1) - index;
+    const [a, b] = [points[index], points[index + 1]];
+    return {x:mix(a[0], b[0], part), y:mix(a[1], b[1], part), angle:Math.atan2(b[1] - a[1], b[0] - a[0])};
+  }
+  function poly(points, fill, stroke, size = 1) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function line(points, color, size = 1, dash = []) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.strokeStyle = color; g.lineWidth = size; g.setLineDash(dash); g.stroke(); g.setLineDash([]);
+  }
+  function circle(x, y, r, fill, stroke, size = 1) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function label(value, x, y, color = '#ecf2fb', size = 17, align = 'center') {
+    const readableSize=Math.max(size,9.5*width/Math.max(1,c.clientWidth));
+    g.fillStyle = color; g.font = `600 ${readableSize}px system-ui, sans-serif`; g.textAlign = align; g.fillText(value, x, y);
+  }
+  function bar(x,y,w,ratio,color) {
+    g.fillStyle='#131929'; g.fillRect(x-w/2,y,w,5);
+    g.fillStyle=color; g.fillRect(x-w/2,y,w*clamp(ratio,0,1),5);
+  }
+  function ship(x,y,angle,color,kind,size) {
+    const hulls = [
+      [[18,0],[-10,-11],[-7,0],[-10,11]],
+      [[15,-9],[21,0],[15,9],[-15,13],[-20,6],[-20,-6],[-15,-13]],
+      [[17,0],[7,-9],[-12,-12],[-16,-5],[-16,5],[-12,12],[7,9]],
+    ];
+    g.save(); g.translate(x,y); g.rotate(angle); g.scale(size,size);
+    poly([[-12,-4],[-25,0],[-12,4]],color);
+    poly(hulls[kind], '#192f45', color, 2);
+    poly([[9,0],[0,-3],[-5,0],[0,3]],color);
+    g.restore();
+  }
+  const star = Array.from({length:104}, (_,i) => [(i*271.237)%width, (i*97.921)%height, i%11]);
+  function sky(t, colors) {
+    g.fillStyle='#080f21'; g.fillRect(0,0,width,height);
+    const haze=g.createLinearGradient(0,0,width,height);
+    haze.addColorStop(0,colors[0]); haze.addColorStop(1,colors[1]);
+    g.fillStyle=haze; g.fillRect(0,0,width,height);
+    for (const [x,y,i] of star) {
+      g.globalAlpha=0.18+i*.025+Math.sin(t+i)*.09;
+      g.fillStyle=i%3?'#cbd8ff':'#f3dfbf'; g.fillRect(x,y,i===0?3:1.5,i===0?3:1.5);
+    }
+    g.globalAlpha=1;
+  }
+  function effectList() {
+    const list=[];
+    return {
+      add(x,y,color,r = 18, source) { if (list.length < 100) list.push({x,y,color,r,source,life:.42}); },
+      draw(dt) {
+        for (let i=list.length-1;i>=0;i--) {
+          const p=list[i]; p.life-=dt;
+          if (p.life<=0) {list.splice(i,1);continue;}
+          const progress=p.life/.42; g.globalAlpha=progress;
+          if (p.source) line([p.source,[p.x,p.y]],p.color,2.8*progress);
+          circle(p.x,p.y,p.r*(1-progress)+3,null,p.color,2);
+        }
+        g.globalAlpha=1;
+      },
+    };
+  }
+  const text = (id, value) => { if ($(id).textContent !== String(value)) $(id).textContent = value; };
+  function button(id, value, disabled = false) { text(id,value); $(id).disabled=disabled; }
+
+  function run(id, restore, make) {
+    const key=`star-tide-field-${id}-v1`;
+    let raw=null, saved;
+    try { raw=localStorage.getItem(key); saved=raw && JSON.parse(raw); } catch { raw=null; }
+    const game=make(restore(saved));
+    let paused=false, conflict=false, elapsed=0, pending=0, now=performance.now(), ui=0, lastSaved=0;
+    function persist() {
+      if (conflict) return;
+      try {
+        const next=JSON.stringify(game.save());
+        if (next === raw) return;
+        if (raw !== localStorage.getItem(key)) return conflictPause();
+        localStorage.setItem(key,next); raw=next;
+      } catch { text('save-status','一時試遊 · ブラウザに記録できません'); }
+    }
+    function conflictPause() {
+      conflict=true; paused=true; text('pause','停止中'); $('pause').disabled=true;
+      text('save-status','別タブの保存を検出 · このタブは再読み込みすると再開します');
+    }
+    addEventListener('storage',event=>{if(event.key===key && event.newValue!==raw) conflictPause();});
+    addEventListener('pagehide',persist);
+    document.addEventListener('visibilitychange',()=>{ now=performance.now(); pending=0; if(document.hidden) persist(); });
+    $('pause').onclick=()=>{ if(conflict)return; paused=!paused; text('pause',paused?'再開':'一時停止'); if(paused)persist(); };
+    game.mount((id, action)=>{ $(id).onclick=()=>{if(!conflict){action(); game.ui(); persist();}}; });
+    game.ui();
+    requestAnimationFrame(function frame(time) {
+      const dt=clamp((time-now)/1000,0,.1); now=time;
+      if (!paused && !document.hidden) {
+        elapsed+=dt; pending+=dt;
+        while(pending>=1/60){ game.step(1/60); pending-=1/60; }
+        if(elapsed-lastSaved>4){persist(); lastSaved=elapsed;}
+      }
+      game.draw(elapsed,paused?0:dt);
+      if(elapsed-ui>.2){game.ui(); ui=elapsed;}
+      requestAnimationFrame(frame);
+    });
+  }
+  window.Field = {$,g,width,height,clamp,integer,dist,path,poly,line,circle,label,bar,ship,sky,effectList,text,button,run};
+})();
+
+;
+(() => {
+  const F=Field, {g,integer,dist,path,clamp}=F;
+  const routes=[[[965,85],[792,104],[635,52],[515,99],[367,130],[249,144],[102,211]],[[965,357],[814,355],[665,393],[535,324],[392,328],[267,299],[104,245]]];
+  const TYPES={runner:{hp:24,speed:.102,damage:9,color:'#ff998e',size:10,loot:3}, shell:{hp:64,speed:.052,damage:17,color:'#e5b6f8',size:15,loot:5}, swarm:{hp:15,speed:.128,damage:6,color:'#ffa86c',size:7,loot:2}, heart:{hp:260,speed:.044,damage:46,color:'#fff0a3',size:24,loot:15}};
+  const guns=[{x:320,y:93,color:'#ffd584'},{x:411,y:373,color:'#9fefed'}];
+  const landmark={x:105,y:228};
+
+  F.run('a',v=>({stage:integer(v?.stage,1,100,1),credits:integer(v?.credits,0,200000,22),
+    levels:[integer(v?.levels?.[0],0,8),integer(v?.levels?.[1],0,8)],record:integer(v?.record,0,100)}), save=>{
+    const boom=F.effectList(); let enemies=[], shots=[], waveTime=0, cooldown=[0,0], stageGap=0;
+    let durability=100, charge=78, event='敵が進行中。最初の星片で、どちらかの砲台を強化できます。';
+    let stageBank=save.credits;
+    const cost = index => 18+save.levels[index]*11;
+    const stats = index => index===0 ? {range:310+save.levels[0]*20, damage:29+save.levels[0]*11, rate:.91} :
+      {range:275+save.levels[1]*14, damage:17+save.levels[1]*5, rate:Math.max(.32,.79-save.levels[1]*.071), radius:37+save.levels[1]*9};
+    function plan() {
+      const wave=save.stage, list=[];
+      const group=wave%3;
+      const amount=Math.min(23,6+wave*2);
+      for(let i=0;i<amount;i++) {
+        const type=wave<=1 ? (i%4===2?'shell':'runner') : group===2 ? (i%4===0?'shell':'swarm') : group===0 ? (i%3===0?'runner':'shell') : (i%3===1?'swarm':'runner');
+        const interval=group===2 ? .44 : .67;
+        list.push({time:.25+i*interval, lane: group===0 ? Number(i%4===0) : group===2 ? Number(i%4!==0) : i%2, type});
+      }
+      if(wave%3===0) list.push({time:amount*.70+1,lane:wave%6===0?1:0,type:'heart'});
+      return list;
+    }
+    let queue=plan();
+    function spawn(card) {
+      const kind=TYPES[card.type];
+      const hp=Math.round(kind.hp*(1+Math.min(save.stage-1,20)*.16));
+      enemies.push({...path(routes[card.lane],0),kind, lane:card.lane,type:card.type,t:0,hp,max:hp,slow:0});
+    }
+    function targetGun(index) {
+      const gun=guns[index], s=stats(index);
+      const targets=enemies.filter(e=>dist(gun,e)<s.range);
+      if(!targets.length) return false;
+      const target=targets.reduce((a,b)=>{
+        const score=e=>e.t+(index===0&&['shell','heart'].includes(e.type) ? .38 : 0);
+        return score(a)>=score(b)?a:b;
+      });
+      if(index===0) {
+        boom.add(target.x,target.y,gun.color,20,[gun.x,gun.y]); target.hp-=s.damage;
+      } else {
+        shots.push({from:gun,target,progress:0,damage:s.damage,radius:s.radius});
+      }
+      return true;
+    }
+    function spend(index) {
+      if(save.credits<cost(index)||save.levels[index]>=8)return;
+      save.credits-=cost(index); save.levels[index]++;
+      stageBank=Math.min(stageBank,save.credits);
+      const gun=guns[index]; boom.add(gun.x,gun.y,gun.color,65);
+      event=index===0?'琥珀砲が遠くまで届く。装甲の敵を優先して狙います。':'潮輪砲の爆風が拡大。群れが重なる場所で効きます。';
+    }
+    function pulse() {
+      if(charge<100||stageGap>0)return;
+      charge=0; boom.add(landmark.x,landmark.y,'#e5fbff',410);
+      let hits=0;
+      for(const e of enemies)if(dist(e,landmark)<=355) {e.t=Math.max(0,e.t-.135); e.slow=1.4; e.hp-=12; hits++;}
+      event=hits?`放潮で${hits}体を押し戻した。`:'放潮は灯台の近くに届きます。次は敵を引きつけよう。';
+    }
+    function restart() {
+      enemies=[]; shots=[]; queue=plan(); waveTime=0; cooldown=[0,0]; durability=100; stageBank=save.credits;
+      event=save.stage%3===0?'重い反応を探知。大型には琥珀砲が有効です。':'迎撃開始。敵の進路を見て、次の強化先を選ぼう。';
+    }
+    return {
+      mount(on){on('beam',()=>spend(0));on('burst',()=>spend(1));on('pulse',pulse);},
+      save:()=>save,
+      step(dt) {
+        charge=Math.min(100,charge+dt*8.5);
+        if(stageGap>0){stageGap-=dt; if(stageGap<=0)restart(); return;}
+        waveTime+=dt;
+        while(queue.length&&queue[0].time<=waveTime)spawn(queue.shift());
+        for(const e of enemies) {
+          e.slow=Math.max(0,e.slow-dt);
+          e.t+=dt*e.kind.speed*(e.slow>0?.5:1);
+          Object.assign(e,path(routes[e.lane],e.t));
+          if(e.t>=1){durability-=e.kind.damage;e.hp=0;e.breach=true;boom.add(landmark.x,landmark.y,'#ff948c',63);}
+        }
+        for(const [i] of guns.entries()) {
+          cooldown[i]-=dt;
+          if(cooldown[i]<=0&&targetGun(i))cooldown[i]=stats(i).rate;
+        }
+        for(const s of shots) {
+          s.progress+=dt*4.5;
+          if(s.progress>=1) {
+            boom.add(s.target.x,s.target.y,s.from.color,s.radius);
+            for(const e of enemies)if(dist(e,s.target)<=s.radius){e.hp-=s.damage*(e.type==='shell'?.68:1);e.slow=Math.max(e.slow,.48);}
+          }
+        }
+        shots=shots.filter(s=>s.progress<1);
+        enemies=enemies.filter(e=>{
+          if(e.hp>0)return true;
+          if(!e.breach){save.credits=Math.min(200000,save.credits+e.kind.loot);boom.add(e.x,e.y,e.kind.color,e.kind.size*1.7);}
+          return false;
+        });
+        if(durability<=0){
+          save.credits=Math.max(save.credits,stageBank); event='灯台に届かれた。速い群れは潮輪砲、大型は琥珀砲。4秒後に再挑戦。';
+          stageGap=4; enemies=[]; shots=[];
+        } else if(!enemies.length&&!queue.length){
+          save.record=Math.max(save.record,save.stage); save.stage=Math.min(100,save.stage+1); save.credits=Math.min(200000,save.credits+9);
+          event=save.record===3?'第3波を防衛。次は群れの向きに合わせて育てよう。':'防衛成功 · 星片＋9。次の波まで3秒。';
+          stageGap=3;
+        }
+      },
+      draw(t,dt) {
+        F.sky(t,['#291b3f99','#3b1c3866']);
+        for(const [i,route] of routes.entries()) {
+          F.line(route,'#343651',31); F.line(route,i?'#78c2d279':'#bca38079',2,[8,13]);
+        }
+        F.circle(105,228,59,'#efae7119','#ffce8490',2); F.circle(105,228,44,'#322b41','#ffd48d',2);
+        F.poly([[80,250],[88,204],[98,204],[98,194],[112,194],[112,204],[122,204],[130,250]],'#6a4967','#ffcd94',3);
+        F.circle(105,198,10,'#ffd391'); F.bar(105,283,85,durability/100,'#edc28a');
+        F.label('灯台',105,314,'#f4d8b8',23);
+        guns.forEach((node,i)=>{
+          const s=stats(i);
+          F.circle(node.x,node.y,s.range,null,i?'#69cbd519':'#ffc98728',1);
+          F.circle(node.x,node.y,21,'#132138',node.color,2);
+          F.poly([[node.x-9,node.y+5],[node.x-6,node.y-7],[node.x+18,node.y-6],[node.x+18,node.y+6]],node.color);
+          F.label(`${i?'潮輪砲':'琥珀砲'} Lv.${save.levels[i]+1}`,node.x,node.y+(i?-30:42),node.color,19);
+        });
+        for(const e of enemies){
+          const {x,y,kind}=e; let size=kind.size;
+          F.poly([[x-size*1.5,y],[x,y-size],[x+size*1.1,y],[x,y+size]], '#522840',kind.color,2.2);
+          if(e.type==='heart'||e.type==='shell')F.circle(x,y,size*.53,kind.color);
+          F.bar(x,y-size-10,Math.max(22,size*2.5),e.hp/e.max,kind.color);
+        }
+        shots.forEach(s=>F.circle(F.clamp(s.progress,0,1)*(s.target.x-s.from.x)+s.from.x,s.from.y+s.progress*(s.target.y-s.from.y),6,s.from.color));
+        boom.draw(dt);
+        if(stageGap>0)F.label(durability<=0?'灯台の灯を点け直している':'次の波に備える',557,219,'#ffe1af',29);
+        else F.label(save.stage%3===2?'小型の群れ':save.stage%3===0?'強敵 · 装甲核':'星獣接近',815,35,'#ffd9a3',22);
+      },
+      ui(){
+        F.text('money',save.credits);F.text('wave',`第${save.stage}波`);F.text('integrity',`${Math.max(0,durability)} / 100`);F.text('event',event);
+        F.text('goal',save.record<3?'まずは第3波を防ぐ':save.record<6?'次は第6波を防ぐ':`防衛記録 · 第${save.record}波`);
+        ['beam','burst'].forEach((id,i)=>F.button(id,save.levels[i]>=8?'最大強化':`Lv.${save.levels[i]+1} → ${save.levels[i]+2} · ${cost(i)}星片`,save.levels[i]>=8||save.credits<cost(i)));
+        F.button('pulse',charge>=100?'放潮する':`充電 ${Math.floor(charge)}%`,charge<100||stageGap>0);
+      },
+    };
+  });
+})();
+
+</script>
+</body>
+</html>

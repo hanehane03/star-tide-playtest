@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja" data-game="c">
+<head><meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L71vr8zQbL58Izzt2mIh5Xbx5zWwU3sgcOKdmLO/Mxw='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星渡りの港 · 星潮航路</title><style>
+:root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
+.deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
+.screen{background:#0c1629;border-radius:12px;border:1px solid var(--line);overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:960/460}.event{min-height:32px;border-top:1px solid var(--line);background:#151f34;padding:6px 10px;color:var(--accent);font-size:.88rem;font-weight:700}.station{margin-top:9px}.station h2{font-size:1.07rem;margin-bottom:5px}.station p{line-height:1.42}.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.slot{padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;display:flex;flex-direction:column;gap:5px}.slot p{font-size:.8rem;color:var(--ink);flex:1}.slot button{width:100%}.slot h3{font-size:.98rem;margin:0;color:var(--accent)}.slot small{display:block;color:var(--ink);line-height:1.4}.footer{margin-top:13px;color:var(--ink);font-size:.79rem;display:flex;gap:7px 12px;flex-wrap:wrap}.battle-order{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap;font-size:.87rem}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}.support{color:var(--ink);font-size:.82rem}.tags{display:flex;flex-wrap:wrap;gap:8px;color:var(--ink);font-size:.78rem;margin:6px 0}.tags span{display:inline-flex;align-items:center;gap:5px}.tag-dot{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--tag,#e4bdff)}.tag-amber{--tag:#ffc878}.tag-teal{--tag:#9aeac9}.tag-rose{--tag:#ffa4ab}
+@media(max-width:640px){.lead{display:block}.objective{margin-top:4px}.brief{font-size:.82rem}.hud li{padding:4px 6px}.hud small{font-size:.74rem}.rail{gap:4px}.slot{padding:5px;gap:4px}.slot h3{font-size:.8rem}.slot p,.slot small{font-size:.72rem}.slot button{min-height:44px;font-size:.75rem;padding:4px 2px}.slot button strong{font-size:.79rem}.top span{font-size:.66rem}.split{grid-template-columns:1fr}.station h2{font-size:.97rem}.event{font-size:.78rem}}
+
+</style></head>
+<body>
+  <main class="deck">
+    <nav class="top" aria-label="試遊サイト"><a href="index.html">← 試遊港</a><span>港の経営・海域開拓</span><button id="pause" type="button">一時停止</button></nav>
+    <header class="lead"><div><p class="kicker">C / STAR HARBOR</p><h1>星渡りの港</h1><p class="brief">採集地から灯台港へ荷を運ぶ。届いた資材で航路を広げよう。</p></div><p id="goal" class="objective">目標 · 鉱片12で培養所へ</p></header>
+    <ul class="hud"><li><small>港の鉱片</small><strong id="ore">8</strong></li><li><small>培養藻</small><strong id="kelp">0</strong></li><li><small>外縁結晶</small><strong id="crystal">0</strong></li></ul>
+    <section class="screen" aria-label="輸送と開拓の星図"><canvas id="field" width="960" height="460" aria-label="灯台港と採石場、培養所、外縁を結ぶ輸送航路。三角の船が荷を運ぶ"></canvas><p id="event" class="event" role="status">一号船は鉱片を積んで帰港中。港に着くと鉱片が増えます。</p></section>
+    <div class="tags" aria-label="資源の色"><span><i class="tag-dot tag-amber"></i>採石場の鉱片</span><span><i class="tag-dot tag-teal"></i>培養所の藻</span><span><i class="tag-dot"></i>外縁の結晶</span></div>
+    <div class="split"><section class="station" aria-labelledby="routes-title"><h2 id="routes-title">船を配属する</h2><div class="rail">
+      <div class="slot"><h3>一号船</h3><small id="ship-0">鉱片を輸送</small><button id="route-0" type="button">航路を変更</button></div>
+      <div class="slot"><h3>二号船</h3><small id="ship-1">未建造</small><button id="route-1" type="button">未建造</button></div>
+      <div class="slot"><h3>三号船</h3><small id="ship-2">未建造</small><button id="route-2" type="button">未建造</button></div>
+    </div></section>
+    <section class="station" aria-labelledby="works-title"><h2 id="works-title">設備と開拓</h2><div class="rail">
+      <div class="slot"><h3>新航路</h3><small id="expand-note">培養所へつなぐ</small><button id="expand" class="primary" type="button">鉱片12</button></div>
+      <div class="slot"><h3>造船所</h3><small id="fleet-note">二号船を追加</small><button id="fleet" type="button">鉱片16</button></div>
+      <div class="slot"><h3 id="works-name">荷役桟橋</h3><small id="works-note">積載量を増やす</small><button id="works" type="button">鉱片14</button></div>
+    </div></section></div>
+    <section id="charters" class="station" aria-labelledby="charter-title" hidden>
+      <h2 id="charter-title">外縁航路の整備</h2>
+      <div class="split"><div class="slot"><h3>潮見の中継灯</h3><p>引潮での減速を解消する。往復時間を短縮。</p><button id="beacon" type="button">鉱片28＋藻14＋結晶20</button></div>
+      <div class="slot"><h3>外縁荷揚げ場</h3><p>外縁便だけ積載＋4。結晶が貯まってから運ぶ方針向け。</p><button id="crane" type="button">鉱片38＋藻10＋結晶18</button></div></div>
+    </section>
+    <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。資源・施設・配属を保存。</span></footer>
+  </main>
+  <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const integer = (value, min, max, fallback = min) => Number.isInteger(value) ? clamp(value, min, max) : fallback;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const c = $("field"), g = c.getContext("2d");
+  const width = c.width, height = c.height;
+  function path(points, t) {
+    const index = Math.min(points.length - 2, Math.floor(clamp(t, 0, 1) * (points.length - 1)));
+    const part = clamp(t, 0, 1) * (points.length - 1) - index;
+    const [a, b] = [points[index], points[index + 1]];
+    return {x:mix(a[0], b[0], part), y:mix(a[1], b[1], part), angle:Math.atan2(b[1] - a[1], b[0] - a[0])};
+  }
+  function poly(points, fill, stroke, size = 1) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function line(points, color, size = 1, dash = []) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.strokeStyle = color; g.lineWidth = size; g.setLineDash(dash); g.stroke(); g.setLineDash([]);
+  }
+  function circle(x, y, r, fill, stroke, size = 1) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function label(value, x, y, color = '#ecf2fb', size = 17, align = 'center') {
+    const readableSize=Math.max(size,9.5*width/Math.max(1,c.clientWidth));
+    g.fillStyle = color; g.font = `600 ${readableSize}px system-ui, sans-serif`; g.textAlign = align; g.fillText(value, x, y);
+  }
+  function bar(x,y,w,ratio,color) {
+    g.fillStyle='#131929'; g.fillRect(x-w/2,y,w,5);
+    g.fillStyle=color; g.fillRect(x-w/2,y,w*clamp(ratio,0,1),5);
+  }
+  function ship(x,y,angle,color,kind,size) {
+    const hulls = [
+      [[18,0],[-10,-11],[-7,0],[-10,11]],
+      [[15,-9],[21,0],[15,9],[-15,13],[-20,6],[-20,-6],[-15,-13]],
+      [[17,0],[7,-9],[-12,-12],[-16,-5],[-16,5],[-12,12],[7,9]],
+    ];
+    g.save(); g.translate(x,y); g.rotate(angle); g.scale(size,size);
+    poly([[-12,-4],[-25,0],[-12,4]],color);
+    poly(hulls[kind], '#192f45', color, 2);
+    poly([[9,0],[0,-3],[-5,0],[0,3]],color);
+    g.restore();
+  }
+  const star = Array.from({length:104}, (_,i) => [(i*271.237)%width, (i*97.921)%height, i%11]);
+  function sky(t, colors) {
+    g.fillStyle='#080f21'; g.fillRect(0,0,width,height);
+    const haze=g.createLinearGradient(0,0,width,height);
+    haze.addColorStop(0,colors[0]); haze.addColorStop(1,colors[1]);
+    g.fillStyle=haze; g.fillRect(0,0,width,height);
+    for (const [x,y,i] of star) {
+      g.globalAlpha=0.18+i*.025+Math.sin(t+i)*.09;
+      g.fillStyle=i%3?'#cbd8ff':'#f3dfbf'; g.fillRect(x,y,i===0?3:1.5,i===0?3:1.5);
+    }
+    g.globalAlpha=1;
+  }
+  function effectList() {
+    const list=[];
+    return {
+      add(x,y,color,r = 18, source) { if (list.length < 100) list.push({x,y,color,r,source,life:.42}); },
+      draw(dt) {
+        for (let i=list.length-1;i>=0;i--) {
+          const p=list[i]; p.life-=dt;
+          if (p.life<=0) {list.splice(i,1);continue;}
+          const progress=p.life/.42; g.globalAlpha=progress;
+          if (p.source) line([p.source,[p.x,p.y]],p.color,2.8*progress);
+          circle(p.x,p.y,p.r*(1-progress)+3,null,p.color,2);
+        }
+        g.globalAlpha=1;
+      },
+    };
+  }
+  const text = (id, value) => { if ($(id).textContent !== String(value)) $(id).textContent = value; };
+  function button(id, value, disabled = false) { text(id,value); $(id).disabled=disabled; }
+
+  function run(id, restore, make) {
+    const key=`star-tide-field-${id}-v1`;
+    let raw=null, saved;
+    try { raw=localStorage.getItem(key); saved=raw && JSON.parse(raw); } catch { raw=null; }
+    const game=make(restore(saved));
+    let paused=false, conflict=false, elapsed=0, pending=0, now=performance.now(), ui=0, lastSaved=0;
+    function persist() {
+      if (conflict) return;
+      try {
+        const next=JSON.stringify(game.save());
+        if (next === raw) return;
+        if (raw !== localStorage.getItem(key)) return conflictPause();
+        localStorage.setItem(key,next); raw=next;
+      } catch { text('save-status','一時試遊 · ブラウザに記録できません'); }
+    }
+    function conflictPause() {
+      conflict=true; paused=true; text('pause','停止中'); $('pause').disabled=true;
+      text('save-status','別タブの保存を検出 · このタブは再読み込みすると再開します');
+    }
+    addEventListener('storage',event=>{if(event.key===key && event.newValue!==raw) conflictPause();});
+    addEventListener('pagehide',persist);
+    document.addEventListener('visibilitychange',()=>{ now=performance.now(); pending=0; if(document.hidden) persist(); });
+    $('pause').onclick=()=>{ if(conflict)return; paused=!paused; text('pause',paused?'再開':'一時停止'); if(paused)persist(); };
+    game.mount((id, action)=>{ $(id).onclick=()=>{if(!conflict){action(); game.ui(); persist();}}; });
+    game.ui();
+    requestAnimationFrame(function frame(time) {
+      const dt=clamp((time-now)/1000,0,.1); now=time;
+      if (!paused && !document.hidden) {
+        elapsed+=dt; pending+=dt;
+        while(pending>=1/60){ game.step(1/60); pending-=1/60; }
+        if(elapsed-lastSaved>4){persist(); lastSaved=elapsed;}
+      }
+      game.draw(elapsed,paused?0:dt);
+      if(elapsed-ui>.2){game.ui(); ui=elapsed;}
+      requestAnimationFrame(frame);
+    });
+  }
+  window.Field = {$,g,width,height,clamp,integer,dist,path,poly,line,circle,label,bar,ship,sky,effectList,text,button,run};
+})();
+
+;
+(() => {
+  const F=Field,{integer,path,clamp}=F;
+  const port={x:245,y:260};
+  const sites=[
+    {title:'採石場',goods:'鉱片',color:'#ffd384',x:467,y:102,supply:1.25,speed:.21,points:[[263,241],[332,177],[396,111],[467,102]]},
+    {title:'培養所',goods:'培養藻',color:'#8cfbd3',x:620,y:346,supply:1.06,speed:.15,points:[[266,274],[398,284],[511,358],[620,346]]},
+    {title:'外縁の灯',goods:'結晶',color:'#c6b9ff',x:830,y:133,supply:.79,speed:.104,points:[[263,253],[431,210],[568,174],[710,214],[830,133]]},
+  ];
+  const config={expansions:[[12,0,0],[22,9,0]],fleet:[[16,0,0],[26,11,0]],work:[[14,0,0],[18,7,0],[24,10,8]]};
+  const charters={beacon:[28,14,20],crane:[38,10,18]};
+  const currency=['鉱片','藻','結晶'];
+  const describe=cost=>cost.map((quantity,i)=>quantity?`${currency[i]}${quantity}`:'').filter(Boolean).join('＋');
+
+  F.run('c',v=>{
+    const routes=integer(v?.routes,1,3,1), fleet=integer(v?.fleet,1,3,1);
+    return {routes,fleet,warehouse:v?.warehouse===true,stage:integer(v?.stage,0,3),survey:integer(v?.survey,0,5000),
+      beacon:v?.beacon===true,crane:v?.crane===true,
+      stock:[0,1,2].map(i=>integer(v?.stock?.[i],0,20000,i===0?8:0)),
+      assignment:Array.from({length:fleet},(_,i)=>integer(v?.assignment?.[i],0,routes-1,i%routes)),
+      delivered:[0,1,2].map(i=>integer(v?.delivered?.[i],0,100000))};
+  },save=>{
+    const fx=F.effectList(), stores=[5,1,1];
+    const create=i=>({i,dest:save.assignment[i],pos:0,home:false,load:0,dwell:0});
+    const ships=Array.from({length:save.fleet},(_,i)=>create(i));
+    if(!save.delivered.some(Boolean)&&ships.length===1&&save.routes===1)Object.assign(ships[0],{pos:.36,home:true,load:4});
+    let tide=0, event='一号船の最初の貨物が帰港します。届いた鉱片で培養所を開こう。';
+    const capacity=()=>4+save.stage*2;
+    const can=cost=>cost&&cost.every((n,i)=>save.stock[i]>=n);
+    function pay(cost) { if(!can(cost))return false;save.stock=save.stock.map((v,i)=>v-cost[i]);return true; }
+    function expand(){
+      if(save.routes===3){
+        if(pay([12+Math.min(save.survey,12)*2,8,12])){
+          save.survey++;fx.add(830,133,'#e5d9ff',95);event='調査灯を増設。外縁で結晶が貯まる速度が上がった。';
+        }
+        return;
+      }
+      if(!pay(config.expansions[save.routes-1]))return;
+      const site=sites[save.routes++];stores[save.routes-1]=4;
+      fx.add(site.x,site.y,site.color,76);
+      event=`${site.title}への航路を開通。船の「配属先」を押すと次の便から向かいます。`;
+    }
+    function buildFleet(){
+      if(!pay(config.fleet[save.fleet-1]))return;
+      save.assignment.push((save.fleet)%save.routes); ships.push(create(save.fleet)); save.fleet++;
+      fx.add(port.x,port.y,'#aaf3e0',85);event='新造船が発進。複数の資源を同時に運べるようになった。';
+    }
+    function works(){
+      if(!pay(config.work[save.stage]))return;
+      save.stage++;
+      if(save.stage===3)save.warehouse=true;
+      fx.add(port.x,port.y,'#f1d58a',100);event=save.warehouse?'仕分け棟が完成。全船の停泊が短くなった。':`荷役桟橋が拡張。次の積み込みから資源を${capacity()}個運べる。`;
+    }
+    function route(i){
+      if(i>=save.fleet||save.routes<2)return;
+      save.assignment[i]=(save.assignment[i]+1)%save.routes;
+      event=`${i+1}号船を${sites[save.assignment[i]].title}へ。いまの輸送は持ち帰ります。`;
+    }
+    function charter(id){
+      if(save.routes<3||save[id]||!pay(charters[id]))return;
+      save[id]=true;
+      if(id==='beacon') { fx.add(710,214,'#b7f7ed',95); event='潮見の中継灯が点灯。外縁航路の船は引潮でも減速しません。'; }
+      else { fx.add(830,133,'#c6b9ff',95); event='外縁荷揚げ場が完成。外縁便は結晶を4個多く積めます。'; }
+    }
+    function ferry(ship,dt){
+      if(ship.dwell>0){ship.dwell-=dt;return;}
+      const dock=sites[ship.dest];
+      const outer=ship.dest===2&&tide<.46&&!save.beacon ? .65 : 1;
+      ship.pos+=dt*dock.speed*outer*(ship.home?-1:1);
+      if(ship.pos>=1&&!ship.home){
+        if(stores[ship.dest]<1){ship.pos=1;return;}
+        ship.load=Math.min(capacity()+(ship.dest===2&&save.crane?4:0),Math.floor(stores[ship.dest]));
+        stores[ship.dest]-=ship.load; ship.pos=1; ship.home=true; ship.dwell=save.warehouse?.12:.5;
+        fx.add(dock.x,dock.y,dock.color,40);
+      } else if(ship.pos<=0&&ship.home){
+        save.stock[ship.dest]=Math.min(20000,save.stock[ship.dest]+ship.load);
+        save.delivered[ship.dest]=Math.min(100000,save.delivered[ship.dest]+ship.load);
+        event=`${ship.i+1}号船が帰港 · ${dock.goods}＋${ship.load}。`;
+        fx.add(port.x,port.y,dock.color,75);
+        ship.home=false;ship.pos=0;ship.load=0;ship.dest=save.assignment[ship.i];ship.dwell=save.warehouse?.17:.69;
+      }
+    }
+    const nextGoal=()=>save.routes===1?'目標 · 鉱片12で培養所へ':save.fleet===1?'目標 · 二号船を建造して並行輸送':
+      save.routes===2?'目標 · 鉱片と培養藻で外縁へ':save.survey===0?'目標 · 3種の資源で外縁に調査灯を設置':`外縁の調査灯 ${save.survey}基 · 三つの航路が開通`;
+    return {
+      mount(on){on('expand',expand);on('fleet',buildFleet);on('works',works);for(let i=0;i<3;i++)on(`route-${i}`,()=>route(i));Object.keys(charters).forEach(id=>on(id,()=>charter(id)));},
+      save:()=>save,
+      step(dt){
+        tide=(tide+dt*.054)%1;
+        for(let i=0;i<save.routes;i++)stores[i]=Math.min(13+save.stage*4,stores[i]+(sites[i].supply+(i===2?Math.min(15,save.survey)*.17:0))*dt);
+        ships.forEach(ship=>ferry(ship,dt));
+      },
+      draw(t,dt){
+        F.sky(t,['#122e438c','#123b396f']);
+        [0,1,2,3,4].forEach(i=>F.line([[42,57+i*82],[925,57+i*82]],'#80b7ce12',1,[3,12]));
+        sites.forEach((dock,i)=>{
+          const open=i<save.routes;
+          F.line(dock.points,open?`${dock.color}29`:'#66839a25',open?22:8);
+          F.line(dock.points,open?`${dock.color}aa`:'#607a92a0',open?2:1,[6,9]);
+          F.circle(dock.x,dock.y,35,open?'#13263d':'#131d2e',open?dock.color:'#5d7183',3);
+          if(open){
+            F.circle(dock.x,dock.y,38+Math.sin(t*4)*5,null,`${dock.color}35`,2);
+            for(let j=0;j<Math.min(6,Math.floor(stores[i]));j++) {
+              const x=dock.x+(j%3-1)*14,y=dock.y+Math.floor(j/3)*14-7;
+              F.poly([[x,y-5],[x+5,y],[x,y+5],[x-5,y]],dock.color);
+            }
+          } else F.label('未開通',dock.x,dock.y+6,'#a5afbd',17);
+          F.label(dock.title,dock.x,dock.y+(i===1?64:-55),open?dock.color:'#a5afbd',24);
+        });
+        const size=49+save.stage*5;
+        F.circle(port.x,port.y,size+6,'#16364180','#9ddad07d',2);
+        const outline=Array.from({length:6},(_,i)=>{const angle=Math.PI*i/3;return [port.x+size*Math.cos(angle),port.y+size*Math.sin(angle)];});
+        F.poly(outline,'#17424f','#a8f0df',3);
+        F.poly([[231,278],[239,228],[250,228],[259,278]],'#518696','#b4fff3',2);
+        F.circle(244,225,8,'#e6f8c1');
+        for(let i=0;i<save.fleet;i++)F.circle(202+i*34,304,6,'#c0e1eb');
+        F.label('灯台港',port.x,337,'#b8f1e1',25);
+        if(save.beacon){F.circle(710,214,19,'#234a56','#b7f7ed',2);F.label('潮見灯',710,258,'#b7f7ed',18);}
+        if(save.crane){F.poly([[845,153],[872,153],[872,174],[845,174]],'#30405a','#c6b9ff',2);}
+        const phase=save.beacon?'外縁 · 通年航行':tide<.46?'外縁 · 引潮で減速':'外縁 · 順潮';
+        F.label(phase,737,438,'#b8d9e7',20);
+        ships.forEach(ship=>{
+          const dock=sites[ship.dest], p=path(dock.points,ship.pos);
+          const offset=(ship.i-1)*10;
+          F.ship(p.x,p.y+offset,p.angle+(ship.home?Math.PI:0),dock.color,2,1.25);
+          if(ship.load)F.label(`◆ ${ship.load}`,p.x,p.y+offset-22,dock.color,20);
+        });
+        fx.draw(dt);
+      },
+      ui(){
+        ['ore','kelp','crystal'].forEach((id,i)=>F.text(id,save.stock[i]));
+        F.text('goal',nextGoal());F.text('event',event);
+        F.text('expand-note',save.routes===1?'培養所へ延伸':save.routes===2?'外縁航路へ延伸':`結晶を増産 · 調査灯 ${save.survey}基`);
+        const next=save.routes<3?config.expansions[save.routes-1]:[12+Math.min(save.survey,12)*2,8,12];
+        F.button('expand',describe(next),!can(next));
+        F.text('fleet-note',save.fleet===3?'3隻で運航可能':'別の航路を同時に運航');
+        F.button('fleet',save.fleet===3?'造船完了':describe(config.fleet[save.fleet-1]),!can(config.fleet[save.fleet-1]));
+        F.text('works-name',save.stage===2||save.warehouse?'仕分け棟':'荷役桟橋');
+        F.text('works-note',save.stage<2?`積載 ${capacity()} → ${capacity()+2}`:save.warehouse?'停泊時間を短縮済み':'積載を増やし停泊時間を短縮');
+        F.button('works',save.warehouse?'設備完成':describe(config.work[save.stage]),!can(config.work[save.stage]));
+        F.$('charters').hidden=save.routes<3;
+        Object.entries(charters).forEach(([id,cost])=>F.button(id,save[id]?'稼働中':describe(cost),save[id]||!can(cost)));
+        for(let i=0;i<3;i++){
+          F.button(`route-${i}`,i>=save.fleet?'未建造':save.routes===1?'採石場':`配属 · ${sites[save.assignment[i]].title}`,i>=save.fleet||save.routes===1);
+          const ship=ships[i]; F.text(`ship-${i}`,ship?(ship.home?`${sites[ship.dest].goods} ${ship.load}個を運搬中`:ship.pos>=1?`${sites[ship.dest].goods}を積み込み待ち`:`${sites[ship.dest].title}へ航行`):'造船所で建造');
+        }
+      },
+    };
+  });
+})();
+
+</script>
+</body></html>

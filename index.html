@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1322">
-  <meta name="description" content="星潮の満ち引きを読み、未知の航路を見つけるブラウザゲーム。現行版と3つの試作を無料で遊べます。">
+  <meta name="description" content="星潮の満ち引きを読み、未知の航路を見つけるブラウザゲーム。灯台防衛、船団戦、港経営の比較試作も無料で遊べます。">
   <title>星潮航路 · 試遊港</title>
   <style>
 :root { color-scheme: dark; font-family: system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; background: #080f1d; color: #edf4fb; }
@@ -62,17 +62,20 @@ footer a { color: #a0ebdd; }
     </section>
     <section aria-labelledby="trials-title" class="trial-area">
       <h2 id="trials-title">3つの比較試作</h2>
-      <p>自動進行中も任意で航海できます。運用を一つ変えて、次の3周期を見比べてみてください。</p>
+      <p>灯台を守る、船団で戦う、港を広げる。最初の一手で何が変わるか、戦場と星図で見比べてください。</p>
       <div class="trials">
-        <article class="trial a"><p class="signal">A · 灯台防衛</p><h3>灯の番</h3><p>迫る脅威に設備を合わせ、いつ電力を放つか選びます。</p><a href="star-tide-trial-a.html">灯の番を遊ぶ <span aria-hidden="true">↗</span></a></article>
-        <article class="trial b"><p class="signal">B · 船団編成</p><h3>潮目の船団</h3><p>斥候と護衛を組み、三隻の得意分野を活かして航路を突破します。</p><a href="star-tide-trial-b.html">潮目の船団を遊ぶ <span aria-hidden="true">↗</span></a></article>
-        <article class="trial c"><p class="signal">C · 港の輸送</p><h3>星渡りの港</h3><p>荷を集め、潮を待つか、嵐を迂回して送り出すか選びます。</p><a href="star-tide-trial-c.html">星渡りの港を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial a"><p class="signal">A · タワーディフェンス</p><h3>灯の番</h3><p>迫る星獣を自動砲で迎撃。大型を抜く射程か、群れを巻き込む爆風か。</p><a href="star-tide-field-a.html">灯の番を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial b"><p class="signal">B · 船団オートバトル</p><h3>潮目の船団</h3><p>3隻の配置と装備を決め、自動戦闘へ。前衛を支え、敵の旗艦まで突破する。</p><a href="star-tide-field-b.html">潮目の船団を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial c"><p class="signal">C · 港経営・海域開拓</p><h3>星渡りの港</h3><p>帰港便の資材で新航路を引く。輸送船を増やし、星図の外縁まで開拓する。</p><a href="star-tide-field-c.html">星渡りの港を遊ぶ <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
     <section class="notes" aria-labelledby="save-title">
       <h2 id="save-title">セーブと引き継ぎ</h2>
-      <p>進行はゲームごとに、遊んでいるブラウザへ保存されます。ローカル版や別の端末から移るときは、元のブラウザでJSONを書き出して、移行先の同じゲームに読み込んでください。</p>
-      <details><summary>書き出しと読み込みの場所</summary><p>現行版は画面上部の「？」のセーブ欄、A・B・Cは画面下部の「セーブ・引き継ぎ」を開きます。JSONは選んだブラウザ内で読み込まれます。シークレットモードやブラウザのサイトデータ消去で進行が消える場合があります。</p></details>
+      <p>今回の3案はそれぞれ新規スタートです。進行はゲームごとにブラウザへ保存されます。現行版と旧試作は、以前のセーブから続けられます。</p>
+      <details><summary>旧試作を遊ぶ・以前のセーブを書き出す</summary>
+        <p><a href="star-tide-trial-a.html">旧A・灯の番</a> ／ <a href="star-tide-trial-b.html">旧B・潮目の船団</a> ／ <a href="star-tide-trial-c.html">旧C・星渡りの港</a></p>
+        <p>現行版は画面上部の「？」のセーブ欄、旧試作は画面下部の「セーブ・引き継ぎ」を開きます。端末を変えるときはJSONを書き出して、移行先の同じ版へ読み込みます。</p>
+      </details>
     </section>
     <footer>
       <p>ミオの音声：VOICEVOX:冥鳴ひまり</p>

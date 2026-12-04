@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja" data-game="b">
+<head><meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tu4M+sCLGYOSaYaDyks1+wSJWpqs+eoZMyt/mS/yf6E='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮目の船団 · 星潮航路</title><style>
+:root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
+.deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
+.screen{background:#0c1629;border-radius:12px;border:1px solid var(--line);overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:960/460}.event{min-height:32px;border-top:1px solid var(--line);background:#151f34;padding:6px 10px;color:var(--accent);font-size:.88rem;font-weight:700}.station{margin-top:9px}.station h2{font-size:1.07rem;margin-bottom:5px}.station p{line-height:1.42}.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.slot{padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;display:flex;flex-direction:column;gap:5px}.slot p{font-size:.8rem;color:var(--ink);flex:1}.slot button{width:100%}.slot h3{font-size:.98rem;margin:0;color:var(--accent)}.slot small{display:block;color:var(--ink);line-height:1.4}.footer{margin-top:13px;color:var(--ink);font-size:.79rem;display:flex;gap:7px 12px;flex-wrap:wrap}.battle-order{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap;font-size:.87rem}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7px}.support{color:var(--ink);font-size:.82rem}.tags{display:flex;flex-wrap:wrap;gap:8px;color:var(--ink);font-size:.78rem;margin:6px 0}.tags span{display:inline-flex;align-items:center;gap:5px}.tag-dot{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--tag,#e4bdff)}.tag-amber{--tag:#ffc878}.tag-teal{--tag:#9aeac9}.tag-rose{--tag:#ffa4ab}
+@media(max-width:640px){.lead{display:block}.objective{margin-top:4px}.brief{font-size:.82rem}.hud li{padding:4px 6px}.hud small{font-size:.74rem}.rail{gap:4px}.slot{padding:5px;gap:4px}.slot h3{font-size:.8rem}.slot p,.slot small{font-size:.72rem}.slot button{min-height:44px;font-size:.75rem;padding:4px 2px}.slot button strong{font-size:.79rem}.top span{font-size:.66rem}.split{grid-template-columns:1fr}.station h2{font-size:.97rem}.event{font-size:.78rem}}
+
+</style></head>
+<body>
+  <main class="deck">
+    <nav class="top" aria-label="試遊サイト"><a href="index.html">← 試遊港</a><span>船団オートバトル</span><button id="pause" type="button">一時停止</button></nav>
+    <header class="lead"><div><p class="kicker">B / FLEET FORMATION</p><h1>潮目の船団</h1><p class="brief">前衛を決め、3隻で突破する。出撃後は船におまかせ。</p></div><p id="threat" class="objective">目標 · 哨戒群を突破</p></header>
+    <ul class="hud"><li><small>海域</small><strong id="rank">薄明の海</strong></li><li><small>味方船</small><strong id="alive">3 / 3</strong></li><li><small>星片</small><strong id="money">20</strong></li></ul>
+    <section class="screen" aria-label="船団戦の戦況"><canvas id="field" width="960" height="460" aria-label="左から味方三隻、右から星獣の敵船が進み、距離ごとの武器で交戦する海域"></canvas><p id="event" class="event" role="status">前衛に護航艇を置けば砲火を引き受けます。</p></section>
+    <div class="battle-order"><button id="launch" class="primary" type="button">戦闘開始</button><span id="formation" class="support">前衛・中衛・後衛をタップして入れ替える</span></div>
+    <section class="station" aria-labelledby="ships"><h2 id="ships">配置と装備</h2><div class="rail">
+      <div class="slot"><h3 id="title-0">護航艇</h3><p>短射程の連射。前に出て敵の砲火を引き受ける。</p><button id="pos-0" type="button">前衛</button><button id="kit-0" type="button">耐圧盾</button></div>
+      <div class="slot"><h3 id="title-1">測候艇</h3><p>速い機動と長射程。重装甲の敵を測距する。</p><button id="pos-1" type="button">後衛</button><button id="kit-1" type="button">貫通鏡</button></div>
+      <div class="slot"><h3 id="title-2">補給艇</h3><p>近くの味方を修理。孤立すると支援が届きにくい。</p><button id="pos-2" type="button">中衛</button><button id="kit-2" type="button">広域修理</button></div>
+    </div></section>
+    <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。海域の出撃前から再開。</span></footer>
+  </main>
+  <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const integer = (value, min, max, fallback = min) => Number.isInteger(value) ? clamp(value, min, max) : fallback;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const c = $("field"), g = c.getContext("2d");
+  const width = c.width, height = c.height;
+  function path(points, t) {
+    const index = Math.min(points.length - 2, Math.floor(clamp(t, 0, 1) * (points.length - 1)));
+    const part = clamp(t, 0, 1) * (points.length - 1) - index;
+    const [a, b] = [points[index], points[index + 1]];
+    return {x:mix(a[0], b[0], part), y:mix(a[1], b[1], part), angle:Math.atan2(b[1] - a[1], b[0] - a[0])};
+  }
+  function poly(points, fill, stroke, size = 1) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function line(points, color, size = 1, dash = []) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.strokeStyle = color; g.lineWidth = size; g.setLineDash(dash); g.stroke(); g.setLineDash([]);
+  }
+  function circle(x, y, r, fill, stroke, size = 1) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = size; g.stroke(); }
+  }
+  function label(value, x, y, color = '#ecf2fb', size = 17, align = 'center') {
+    const readableSize=Math.max(size,9.5*width/Math.max(1,c.clientWidth));
+    g.fillStyle = color; g.font = `600 ${readableSize}px system-ui, sans-serif`; g.textAlign = align; g.fillText(value, x, y);
+  }
+  function bar(x,y,w,ratio,color) {
+    g.fillStyle='#131929'; g.fillRect(x-w/2,y,w,5);
+    g.fillStyle=color; g.fillRect(x-w/2,y,w*clamp(ratio,0,1),5);
+  }
+  function ship(x,y,angle,color,kind,size) {
+    const hulls = [
+      [[18,0],[-10,-11],[-7,0],[-10,11]],
+      [[15,-9],[21,0],[15,9],[-15,13],[-20,6],[-20,-6],[-15,-13]],
+      [[17,0],[7,-9],[-12,-12],[-16,-5],[-16,5],[-12,12],[7,9]],
+    ];
+    g.save(); g.translate(x,y); g.rotate(angle); g.scale(size,size);
+    poly([[-12,-4],[-25,0],[-12,4]],color);
+    poly(hulls[kind], '#192f45', color, 2);
+    poly([[9,0],[0,-3],[-5,0],[0,3]],color);
+    g.restore();
+  }
+  const star = Array.from({length:104}, (_,i) => [(i*271.237)%width, (i*97.921)%height, i%11]);
+  function sky(t, colors) {
+    g.fillStyle='#080f21'; g.fillRect(0,0,width,height);
+    const haze=g.createLinearGradient(0,0,width,height);
+    haze.addColorStop(0,colors[0]); haze.addColorStop(1,colors[1]);
+    g.fillStyle=haze; g.fillRect(0,0,width,height);
+    for (const [x,y,i] of star) {
+      g.globalAlpha=0.18+i*.025+Math.sin(t+i)*.09;
+      g.fillStyle=i%3?'#cbd8ff':'#f3dfbf'; g.fillRect(x,y,i===0?3:1.5,i===0?3:1.5);
+    }
+    g.globalAlpha=1;
+  }
+  function effectList() {
+    const list=[];
+    return {
+      add(x,y,color,r = 18, source) { if (list.length < 100) list.push({x,y,color,r,source,life:.42}); },
+      draw(dt) {
+        for (let i=list.length-1;i>=0;i--) {
+          const p=list[i]; p.life-=dt;
+          if (p.life<=0) {list.splice(i,1);continue;}
+          const progress=p.life/.42; g.globalAlpha=progress;
+          if (p.source) line([p.source,[p.x,p.y]],p.color,2.8*progress);
+          circle(p.x,p.y,p.r*(1-progress)+3,null,p.color,2);
+        }
+        g.globalAlpha=1;
+      },
+    };
+  }
+  const text = (id, value) => { if ($(id).textContent !== String(value)) $(id).textContent = value; };
+  function button(id, value, disabled = false) { text(id,value); $(id).disabled=disabled; }
+
+  function run(id, restore, make) {
+    const key=`star-tide-field-${id}-v1`;
+    let raw=null, saved;
+    try { raw=localStorage.getItem(key); saved=raw && JSON.parse(raw); } catch { raw=null; }
+    const game=make(restore(saved));
+    let paused=false, conflict=false, elapsed=0, pending=0, now=performance.now(), ui=0, lastSaved=0;
+    function persist() {
+      if (conflict) return;
+      try {
+        const next=JSON.stringify(game.save());
+        if (next === raw) return;
+        if (raw !== localStorage.getItem(key)) return conflictPause();
+        localStorage.setItem(key,next); raw=next;
+      } catch { text('save-status','一時試遊 · ブラウザに記録できません'); }
+    }
+    function conflictPause() {
+      conflict=true; paused=true; text('pause','停止中'); $('pause').disabled=true;
+      text('save-status','別タブの保存を検出 · このタブは再読み込みすると再開します');
+    }
+    addEventListener('storage',event=>{if(event.key===key && event.newValue!==raw) conflictPause();});
+    addEventListener('pagehide',persist);
+    document.addEventListener('visibilitychange',()=>{ now=performance.now(); pending=0; if(document.hidden) persist(); });
+    $('pause').onclick=()=>{ if(conflict)return; paused=!paused; text('pause',paused?'再開':'一時停止'); if(paused)persist(); };
+    game.mount((id, action)=>{ $(id).onclick=()=>{if(!conflict){action(); game.ui(); persist();}}; });
+    game.ui();
+    requestAnimationFrame(function frame(time) {
+      const dt=clamp((time-now)/1000,0,.1); now=time;
+      if (!paused && !document.hidden) {
+        elapsed+=dt; pending+=dt;
+        while(pending>=1/60){ game.step(1/60); pending-=1/60; }
+        if(elapsed-lastSaved>4){persist(); lastSaved=elapsed;}
+      }
+      game.draw(elapsed,paused?0:dt);
+      if(elapsed-ui>.2){game.ui(); ui=elapsed;}
+      requestAnimationFrame(frame);
+    });
+  }
+  window.Field = {$,g,width,height,clamp,integer,dist,path,poly,line,circle,label,bar,ship,sky,effectList,text,button,run};
+})();
+
+;
+(() => {
+  const F=Field, {clamp,dist,integer}=F;
+  const names=['護航艇','測候艇','補給艇'], roles=['前衛','中衛','後衛'];
+  const seas=['薄明の海','星礁帯','冠片の海'];
+  const frames=[{hp:180,range:168,speed:74,gun:24,rate:.62,color:'#a4befb'},
+    {hp:98,range:340,speed:96,gun:36,rate:1.08,color:'#ffdba0'},
+    {hp:118,range:245,speed:66,gun:18,rate:.93,color:'#abf5d6'}];
+  const foes=[{hp:53,range:159,speed:59,gun:15,rate:.72,color:'#ff9eab',kind:0,name:'哨戒艇'},
+    {hp:108,range:278,speed:38,gun:19,rate:1.04,color:'#ffb88d',kind:1,name:'砲艇'},
+    {hp:225,range:305,speed:34,gun:28,rate:.92,color:'#ec9cec',kind:1,name:'旗艦'}];
+  const gear=['耐圧盾','貫通鏡','広域修理'];
+  const orderOf = value => Array.isArray(value)&&value.length===3&&new Set(value).size===3&&value.every(i=>[0,1,2].includes(i)) ? value : [0,2,1];
+  const initialPosition = position=>({x:286-position*94,y:[228,312,141][position]});
+
+  F.run('b',v=>({sector:integer(v?.sector,1,80,1),credits:integer(v?.credits,0,200000,20),
+    order:orderOf(v?.order),mods:[0,1,2].map(i=>integer(v?.mods?.[i],0,3)),wins:integer(v?.wins,0,20000)}),save=>{
+    const fx=F.effectList(); let team=[], rivals=[], selected=-1, briefing=8, battle=0, state='prep', outcome='';
+    let losses=0, firstLoss='';
+    const titleOfFight=()=>save.sector%3===0?'重装の旗艦を撃破':save.sector%3===2?'星礁帯の長射程砲を突破':'哨戒群を突破';
+    const cost = id => 20+save.mods[id]*18;
+    function fleet(){
+      return save.order.map((id,slot)=>{
+        const base=frames[id]; const hp=base.hp+(id===0?55:14)*save.mods[id];
+        return {...base,...initialPosition(slot),id,slot,max:hp,hp,dir:0,fire:.3+slot*.24,aux:1,mod:save.mods[id]};
+      });
+    }
+    function enemyFleet(){
+      const kindList=save.sector%3===0?[2,1,0]:save.sector%3===2?[1,1,0]:[0,0,1];
+      if(save.sector>=5)kindList.push(0);
+      return kindList.map((kind,i)=>{
+        const f=foes[kind]; const scale=1+Math.min(18,save.sector-1)*.15;
+        return {...f,max:Math.round(f.hp*scale),hp:Math.round(f.hp*scale),gun:f.gun*scale,x:788+i%2*97,y:[222,127,323,394][i],dir:Math.PI,fire:.4+i*.16};
+      });
+    }
+    function start(){
+      if(state==='battle')return;
+      team=fleet(); rivals=enemyFleet(); battle=0; losses=0; firstLoss=''; selected=-1; state='battle'; outcome='';
+    }
+    function prepare(win){
+      const bonus=win?26+Math.min(20,save.sector)*3:12;
+      save.credits=Math.min(200000,save.credits+bonus);
+      if(win){save.wins++;save.sector=Math.min(80,save.sector+1);}
+      outcome=win?`突破成功 · 星片＋${bonus}${losses?`。${firstLoss}を失った。`:'。全艦帰還。'}`:
+        `${firstLoss||'射程を保てず'}、突破できなかった。前衛や装備を見直そう · 星片＋${bonus}`;
+      state='prep'; briefing=win?9:16;
+    }
+    function select(id){
+      if(state!=='prep')return;
+      if(selected===id){selected=-1;return;}
+      if(selected<0){selected=id;return;}
+      const first=save.order.indexOf(selected), second=save.order.indexOf(id);
+      [save.order[first],save.order[second]]=[save.order[second],save.order[first]];
+      selected=-1; briefing=Math.max(briefing,5);
+      outcome=`${names[save.order[0]]}が前衛へ。最初に敵の射程に入る船が変わります。`;
+    }
+    function upgrade(id){
+      if(state!=='prep'||save.mods[id]>=3||save.credits<cost(id))return;
+      save.credits-=cost(id);save.mods[id]++;briefing=Math.max(briefing,4);
+      outcome=['耐圧盾を強化。前衛が持ちこたえる時間が延びる。','貫通鏡を強化。装甲を狙う一撃が強くなる。','広域修理を強化。離れた味方にも修理光が届く。'][id];
+    }
+    function move(unit,target,dt,forward){
+      const angle=Math.atan2(target.y-unit.y,target.x-unit.x);unit.dir=angle;
+      const d=dist(unit,target);
+      if(d>unit.range*(forward?.84:.94)) {
+        unit.x=clamp(unit.x+Math.cos(angle)*dt*unit.speed,32,928);
+        unit.y=clamp(unit.y+Math.sin(angle)*dt*unit.speed,62,415);
+      } else if(d<unit.range*.66 && unit.id===1) {
+        unit.x=clamp(unit.x-Math.cos(angle)*dt*unit.speed*.66,34,915);
+        unit.y=clamp(unit.y+Math.sin(battle*2)*dt*unit.speed*.56,64,405);
+      }
+    }
+    function combat(list,other,dt,allied){
+      for(const unit of list) {
+        if(unit.hp<=0)continue;
+        const remaining=other.filter(e=>e.hp>0);
+        if(!remaining.length)return;
+        const grade=e=>dist(unit,e)-(unit.id===1&&e.kind===2?95:0);
+        const target=remaining.reduce((a,b)=>grade(a)<=grade(b)?a:b);
+        move(unit,target,dt,unit.id===0);
+        unit.fire-=dt;
+        if(allied&&unit.id===2){
+          unit.aux-=dt;
+          const repair=list.filter(e=>e.hp>0&&e.hp<e.max-6&&dist(e,unit)<134+unit.mod*68).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+          if(unit.aux<=0&&repair){repair.hp=Math.min(repair.max,repair.hp+17+unit.mod*8);unit.aux=.77;fx.add(repair.x,repair.y,'#b1facb',23,[unit.x,unit.y]);}
+        }
+        if(unit.fire>0||dist(unit,target)>unit.range)continue;
+        unit.fire=unit.rate;
+        const armor=target.kind===2 && unit.id!==1?.63:1;
+        const shield=target.id===0&&target.mod>0?.87:1;
+        const perk=unit.id===1?unit.mod*(target.kind===2?25:12):unit.id===0?3*unit.mod:0;
+        target.hp-=(unit.gun+perk)*armor*shield;
+        fx.add(target.x,target.y,unit.color,unit.id===1?26:16,[unit.x,unit.y]);
+        if(target.hp<=0) {
+          fx.add(target.x,target.y,'#ffe2a7',52);
+          if(!allied){losses++;firstLoss||=names[target.id]+'が撃沈された';}
+        }
+      }
+    }
+    return {
+      mount(on){on('launch',start);names.forEach((_,i)=>{on(`pos-${i}`,()=>select(i));on(`kit-${i}`,()=>upgrade(i));});},
+      save:()=>save,
+      step(dt){
+        if(state==='prep'){if(selected<0){briefing-=dt;if(briefing<=0)start();} return;}
+        battle+=dt; combat(team,rivals,dt,true); combat(rivals,team,dt,false);
+        if(!rivals.some(unit=>unit.hp>0)) prepare(true);
+        else if(!team.some(unit=>unit.hp>0)||battle>45)prepare(false);
+      },
+      draw(t,dt){
+        F.sky(t,['#20235c8c','#47285876']);
+        for(let i=0;i<5;i++)F.line([[40,80+i*78],[940,80+i*78]],'#889fe321',1,[6,13]);
+        F.line([[480,39],[480,427]],'#aab6f860',2,[6,11]);
+        F.label('味方船団',111,49,'#adcaff',24);F.label('敵艦隊',840,49,'#f8a3b2',24);
+        const allies=state==='prep'?fleet():team, threats=state==='prep'?enemyFleet():rivals;
+        for(const unit of [...allies,...threats]){
+          if(unit.hp<=0)continue;
+          const allied=unit.id!==undefined;
+          if(state==='prep'&&unit.id===selected)F.circle(unit.x,unit.y,39,null,'#fff0a6',2);
+          F.ship(unit.x,unit.y,unit.dir,unit.color,allied ? [1,0,2][unit.id]:unit.kind,allied?1.36:unit.kind===1&&unit.max>165?1.7:1.24);
+          F.bar(unit.x,unit.y-35,62,unit.hp/unit.max,unit.color);
+          F.label(allied?names[unit.id]:unit.name,unit.x,unit.y+39,unit.color,21);
+          if(state==='prep'&&allied) F.label(roles[unit.slot],unit.x,unit.y+61,'#cdd2ed',17);
+        }
+        fx.draw(dt);
+        if(state==='prep')F.label(selected>=0?'配置変更中':'発進前',480,229,'#ddd9ff',28);
+      },
+      ui(){
+        const ready=state==='prep';
+        F.text('rank',`${seas[(save.sector-1)%3]} ${save.sector}`);F.text('money',save.credits);F.text('alive',`${ready?3:team.filter(unit=>unit.hp>0).length} / 3`);
+        F.text('threat',`目標 · ${titleOfFight()}`);
+        F.text('event',ready?(outcome||'前衛に護航艇を置けば砲火を引き受けます。'):(firstLoss?`${firstLoss}。残りの船は交戦中。`:`${names[save.order[0]]}が前衛。3隻はそれぞれの射程で自動戦闘。`));
+        F.text('formation',!ready?'交戦中 · 戦闘後に編成変更':selected>=0?`${names[selected]}と交代する船を選ぶ`:`配置 · ${save.order.map(id=>names[id]).join(' → ')}`);
+        F.button('launch',ready?selected>=0?'この配置で出撃':`今すぐ出撃 (${Math.ceil(briefing)}秒で自動)`:'自動戦闘中',!ready);
+        names.forEach((_,id)=>{
+          F.button(`pos-${id}`,selected===id?'交代先を選択':roles[save.order.indexOf(id)],!ready);F.$(`pos-${id}`).setAttribute('aria-pressed',String(selected===id));
+          F.button(`kit-${id}`,save.mods[id]>=3?`${gear[id]} 最大`:`${gear[id]} · ${cost(id)}星片`,!ready||save.mods[id]>=3||save.credits<cost(id));
+        });
+      },
+    };
+  });
+})();
+
+</script>
+</body>
+</html>
