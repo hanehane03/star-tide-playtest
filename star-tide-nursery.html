@@ -1,0 +1,3112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-urw1Pkgtcxf23H8GT27JYJQ4KoCnSD0lJqpBAXOXC+4='; style-src 'sha256-nTUIKeaQ8y3zAkW/bw89QYlO+/dHmWvSoNs8uHJe9js='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1822">
+  <title>星潮ゆりかご · 星潮航路</title>
+  <style>
+:root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#ecf5f6;background:#09151e;--line:#345565;--ink:#bad1d4;--mint:#a2edd5;--peach:#ffcca7;--deep:#10252e}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 35% 0%,#1a3740 0,transparent 47%),#09151e}h1,h2,h3,p{margin:0}button{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-height:42px;color:#eef7f7;background:#183742;cursor:pointer;overflow-wrap:anywhere}button:hover:not(:disabled){border-color:var(--mint)}button[aria-pressed=true]{background:#a2edd5;color:#10232a;border-color:#a2edd5}button:disabled{opacity:.58;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid #ffcca7;outline-offset:3px}a{color:var(--mint)}.deck{max-width:1220px;margin:auto;padding:0 clamp(10px,3.4vw,34px) 28px}.top{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);gap:5px}.top a{align-content:center;min-height:44px;text-decoration:none;font-weight:700}.top span,.signal{color:var(--mint);font-size:.73rem;letter-spacing:.12em;font-weight:700}.hero{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:14px 0 9px}.hero h1{font-family:Georgia,"Yu Mincho",serif;letter-spacing:.045em;font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.14}.hero>p,.hint{color:var(--ink);font-size:.84rem;line-height:1.53}.status{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}.status span{background:#15323b;border:1px solid #3b5f69;border-radius:5px;padding:5px 9px;color:var(--mint);font-size:.85rem;font-variant-numeric:tabular-nums}.banner{border-left:2px solid var(--peach);background:#224239;margin-bottom:8px;padding:6px 10px;font-size:.87rem}.workspace{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(230px,1fr);gap:10px}.viewer{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;background:#11252f}.waterframe{position:relative;background:#183747}.waterframe canvas{display:block;width:100%;height:auto;aspect-ratio:960/520;cursor:crosshair}.tank-label{position:absolute;top:7px;left:8px;color:#c3e2de;font-size:.68rem;padding:3px 6px;background:#091d28bf;border:1px solid #49717b;border-radius:3px;pointer-events:none}.mio{padding:7px 10px;border-block:1px solid var(--line);color:#d5ebe9;font-size:.86rem;min-height:37px;line-height:1.4}.mio b{color:var(--peach);margin-right:5px}.specimens{display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;align-items:flex-start}.specimens button{min-height:36px;padding:4px 8px;font-size:.78rem}.control{display:grid;gap:8px;align-content:start}.console{min-width:0;background:#102630;border:1px solid var(--line);padding:10px;border-radius:9px}.console h2{font-size:1.04rem;color:#d9f5ec;margin:0 0 6px}.console>.hint{margin:5px 0}.console details{margin-top:8px}.console summary{font-weight:650;color:var(--mint);cursor:pointer;line-height:1.6;padding:4px 0}.console .secondary{width:100%;margin-top:5px}.console fieldset{min-width:0;border:0;padding:0;margin:0 0 6px}.console legend{color:var(--ink);font-size:.78rem;padding:0 0 3px}.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.segments button{padding:3px 2px;min-height:40px;font-size:.77rem}.beds #beds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.beds #beds button{font-size:.76rem;line-height:1.3;padding:4px 3px;min-height:40px}.beds small{display:block;color:var(--mint)}.lower{margin-top:9px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.actions button,.lower #expand{min-height:41px;font-size:.8rem}.identity{display:flex;align-items:center;gap:8px;margin:0 0 4px}.identity p{color:var(--ink);font-size:.81rem}.specimen-glyph{display:grid;place-items:center;background:#214d52;color:var(--peach);font-size:1.25rem;border-radius:50%;width:39px;height:39px}.research,.events{padding:0;margin:7px 0;display:grid;gap:3px;list-style:none;font-size:.8rem}.research li,.events li{border-left:2px solid var(--line);padding:3px 6px;background:#16303b;color:var(--ink)}.research li.done{border-color:var(--mint);color:#e3fbf3}.survey{margin-top:8px}.chart{max-width:430px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:5px}.chart button{min-height:34px;padding:2px}.chart button:enabled{color:var(--mint);border-color:#70a08d}.chart button[data-kind=home]{color:var(--peach)}.chart button[data-kind=sample]{color:#e2bcff}.chart button[data-kind=ship]{background:#97dabc;color:#132c33}.legend{font-size:.83rem;color:var(--mint)}footer{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:10px;color:var(--ink);font-size:.77rem}
+@media(max-width:680px){.workspace,.lower{grid-template-columns:1fr}.control{grid-template-columns:1fr 1fr;gap:5px}.deck{padding-inline:9px}.hero{display:block;padding-top:9px}.hero>p{font-size:.79rem;margin-top:4px}.top span{font-size:.65rem;letter-spacing:.03em}.top a{font-size:.8rem}.mio{font-size:.77rem}.console{padding:7px}.console h2{font-size:.97rem}.hint{font-size:.76rem}.beds #beds{grid-template-columns:1fr}.beds #beds button{min-height:30px}.beds small{display:inline;margin-left:3px}.status span{font-size:.73rem}.specimens{gap:4px}.specimens button{min-height:40px}.tank-label{font-size:.59rem}}
+
+</style>
+</head>
+<body>
+  <main class="deck">
+    <nav class="top" aria-label="試遊サイト"><a href="index.html">← 試遊港</a><span>D / 生態系と箱庭育成</span><a href="#diary">観測図鑑</a></nav>
+    <header class="hero"><div><p class="signal">STAR TIDE · NURSERY</p><h1>星潮ゆりかご</h1></div><p>光と潮を整えると、星の海の小さな生き物が暮らす場所を変えます。</p></header>
+    <div class="status"><span id="population">水槽 3 / 6</span><span id="water">水の澄み 72</span><span id="research">観測 0 / 6</span></div>
+    <p id="return-note" class="banner" role="status" hidden></p>
+    <div class="workspace">
+      <section class="viewer" aria-label="生態観測水槽">
+        <div class="waterframe"><canvas id="tank" width="960" height="520" aria-label="生き物が泳ぐ観測水槽。個体は下の一覧からも選べます。"></canvas><div id="tank-label" class="tank-label">観測槽 01</div></div>
+        <p id="mio" class="mio"><b>ミオ</b> 左の卵がもうすぐ孵るよ。ひだまりと満潮を保って観察しよう。</p>
+        <div class="specimens" id="specimens" aria-label="水槽の生き物"></div>
+      </section>
+      <aside class="control" aria-label="観測と環境調整">
+        <section class="console">
+          <h2>光と星潮</h2>
+          <fieldset><legend>光量</legend><div class="segments" id="light"></div></fieldset>
+          <fieldset><legend>星潮</legend><div class="segments" id="tide"></div></fieldset>
+          <p id="condition" class="hint"></p>
+          <button id="next-env" class="secondary" type="button" hidden>次の観測に合う環境へ</button>
+        </section>
+        <section class="console beds"><h2>植え床</h2><div id="beds"></div><p class="hint">植え床を押すと草を替えられます。育った草が産卵や新しい旅の目印に。</p></section>
+      </aside>
+    </div>
+    <div class="lower">
+      <section class="console" aria-labelledby="specimen-title">
+        <h2 id="specimen-title">個体の観察</h2>
+        <div class="identity"><span id="specimen-glyph" class="specimen-glyph" aria-hidden="true">✦</span><div><h3 id="name">ミナモ</h3><p id="individual"></p></div></div>
+        <p id="traits" class="hint"></p><p id="gene" class="hint"></p><p id="pair" class="hint"></p>
+        <div class="actions"><button id="favorite" type="button">お気に入り</button><button id="parent" type="button">親に指定</button><button id="archive" type="button">保護槽へ</button><button id="forget-pair" type="button" hidden>自動で組む</button></div>
+        <details id="reserve"><summary>保護槽 <span id="reserve-count">0</span> 匹</summary><p class="hint">ここでは個体を保護し、成長は休止します。</p><div class="specimens" id="stored"></div></details>
+      </section>
+      <section class="console" aria-labelledby="diary">
+        <h2 id="diary">観測図鑑</h2><p id="next-note" class="hint"></p><ul class="research" id="notes"></ul>
+        <p id="lineage" class="hint"></p>
+        <button id="expand" type="button">観測槽を広げる</button>
+        <details><summary>最近の観測メモ</summary><ol class="events" id="journal"></ol></details>
+      </section>
+    </div>
+    <details class="console survey" id="survey"><summary>任意の航海・調査船</summary>
+      <p class="hint">箱庭の環境からも全種を発見できます。急いで調べたい生息地は調査船に頼むか、星潮航路の星図で遺物・信号を調べて灯台港へ帰りましょう。</p>
+      <p id="voyage-state" class="legend" role="status"></p>
+      <div class="actions"><button id="send-1" type="button">玻璃の海に調査船</button><button id="send-2" type="button">夜明けの縁に調査船</button></div>
+      <div class="actions"><button id="voyage-open" type="button">自分で航海する</button></div>
+      <section id="voyage-panel" hidden aria-label="生息地調査の星図">
+        <div class="actions"><button id="sail-1" type="button">玻璃の海へ出航</button><button id="sail-2" type="button">夜明けの縁へ出航</button><button id="wait-phase" type="button">位相待機</button><button id="reset-voyage" type="button">港へ引き返す</button></div>
+        <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
+      </section>
+    </details>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.1.0</span></footer>
+  </main>
+  <script>
+(function (root) {
+  "use strict";
+
+  const SITES = { relay: { charge: 10, tide: 0 }, observatory: { charge: 9, tide: 2 } };
+  const ROOMS = ["dock", "conduit", "hall", "archive", "lab"];
+  const MAIN = { prism: 0, needle: 1, lens: 3, specimen: 4, reversal: null };
+  const SUPPORT = { pendulum: 2, bell: 5, song: 6, compass: 7, seed: 8, thunder: 9, glass: 10, dawn: 11 };
+  const RESEARCH = { survey: 6, service: 8, signal: 6 };
+  const DISPLAY_COST = 4;
+  const REWARDS = Object.freeze({ report: 6, sample: 3, signal: 2, firstReport: 2, firstSample: 1 });
+  const ENVIRONMENT = ["pending", "sealed", "recorded", "skipped", "routed"];
+  const REVISIT_FINDINGS = ["drift-route", "drift-tide"];
+  const REVISIT_STARS = Object.freeze({"drift-route": 5, "drift-tide": 3});
+  const TOWER_RECORDS = ["coordinates", "resonance"];
+  const TOWER_MODES = ["chart", "circuit"];
+  const TOWER_STARS = Object.freeze({coordinates: 7, resonance: 9});
+  const HULL_WORKS = Object.freeze({
+    gull: {cost: 54, key: "optics", needs: null},
+    whale: {cost: 72, key: "feed", needs: "coordinates"},
+    reef: {cost: 86, key: "isolator", needs: "resonance"},
+  });
+  const CERTIFICATES = ["baseline", ...Object.keys(HULL_WORKS)];
+  const EDGES = {
+    relay: { dock: ["hall"], conduit: ["hall", "archive"], hall: ["dock", "conduit", "lab"], archive: ["conduit"], lab: ["hall"] },
+    observatory: { dock: ["hall"], conduit: ["lab", "archive"], hall: ["dock", "lab"], archive: ["conduit"], lab: ["hall", "conduit"] },
+  };
+
+  function gateState(run) {
+    if (run.anomaly === "pending") return "pending";
+    if (run.anomaly === "skipped") return "skipped";
+    if (run.rig === "signal" && ["recorded", "routed"].includes(run.anomaly)) return "routed";
+    return run.tide === SITES[run.site].tide ? "open" : "closed";
+  }
+
+  function nextTide(tide, step = 1) {
+    return (tide + step + 3) % 3;
+  }
+
+  function connections(run) {
+    const ordinary = Object.entries(EDGES[run.site]).flatMap(([from, rooms]) =>
+      rooms.filter(to => from < to).map(to => ({ from, to, kind: "ordinary" })));
+    const links = [...ordinary, { from: "hall", to: "archive", kind: "gate" }];
+    if (run.chart || run.support === "glass") links.push({ from: "archive", to: "lab", kind: "side" });
+    return links;
+  }
+
+  function visitedRooms(run) {
+    // Old saves only recorded the current room and evidence from the hall/archive.
+    return run.visited ?? [...new Set(["dock", ...(run.anomaly ? ["hall"] : []),
+      ...(run.report ? ["archive"] : []), run.room])];
+  }
+
+  function fresh() {
+    return { research: [], rig: null, support: null, archive: {}, samples: 0, display: false, revisit: [],
+      tower: towerFresh(), active: null, last: null };
+  }
+
+  const towerFresh = () => ({ records: [], modules: [], circuits: [] });
+  const docked = state => !state.run && !state.frontier.active && !state.soundings?.active && !state.undertow?.active;
+
+  function ownsSupport(state, id) {
+    return Object.hasOwn(SUPPORT, id) && state.relics.includes(SUPPORT[id]);
+  }
+
+  function unlocked(state) {
+    return state.returns > 0 || state.relics.length > 0 || state.expedition.records.length > 0;
+  }
+
+  function canVisit(state, site) {
+    return unlocked(state) && (site === "relay" || (site === "observatory" && state.frontier.archive.relay?.report === true));
+  }
+
+  function canRevisit(state) {
+    return !!state.soundings?.findings.includes("rescue") && state.frontier.archive.relay?.report === true &&
+      state.frontier.revisit.length < REVISIT_FINDINGS.length;
+  }
+
+  function towerOpen(state) {
+    return !!state.undertow?.observation?.records?.swell && canVisit(state, "observatory");
+  }
+
+  function canSurvey(state, mode) {
+    const complete = state.frontier.tower.records.length === TOWER_RECORDS.length;
+    return towerOpen(state) && docked(state) && (mode === "circuit" ? complete : mode === "chart" && !complete);
+  }
+
+  function workReady(state, hull) {
+    if (!Object.hasOwn(HULL_WORKS, hull) || !towerOpen(state)) return false;
+    const need = HULL_WORKS[hull].needs;
+    return need === null || state.frontier.tower.records.includes(need);
+  }
+
+  function canInstall(state, hull, owned) {
+    return owned && docked(state) && workReady(state, hull) && !state.frontier.tower.modules.includes(hull) &&
+      state.credits >= HULL_WORKS[hull].cost;
+  }
+
+  function install(state, hull, owned) {
+    if (!canInstall(state, hull, owned)) return false;
+    state.credits -= HULL_WORKS[hull].cost;
+    state.frontier.tower.modules.push(hull);
+    return true;
+  }
+
+  function configure(state, slot, id) {
+    if (state.run || state.frontier.active || state.soundings?.active || state.undertow?.active) return false;
+    if (slot === "rig" && (id === null || state.frontier.research.includes(id))) state.frontier.rig = id;
+    else if (slot === "support" && (id === null || ownsSupport(state, id))) state.frontier.support = id;
+    else return false;
+    return true;
+  }
+
+  function fund(state, id) {
+    const port = state.frontier;
+    const price = id === "display" ? DISPLAY_COST : RESEARCH[id];
+    if (!unlocked(state) || state.run || port.active || state.soundings?.active || state.undertow?.active || (!Object.hasOwn(RESEARCH, id) && id !== "display") ||
+        !port.samples || state.credits < price || (id === "display" ? port.display : port.research.includes(id))) return false;
+    port.samples--;
+    state.credits -= price;
+    if (id === "display") port.display = true;
+    else {
+      port.research.push(id);
+      port.rig = id;
+    }
+    return true;
+  }
+
+  function begin(state, site, revisit = false) {
+    const port = state.frontier;
+    const mode = TOWER_MODES.includes(revisit) ? revisit : null;
+    if (!docked(state) || !canVisit(state, site) ||
+        (mode ? site !== "observatory" || !canSurvey(state, mode) : revisit && (revisit !== true || site !== "relay" || !canRevisit(state)))) return false;
+    const { charge, tide } = SITES[site];
+    port.active = { site, room: "dock", charge, tide, turns: 0, visited: ["dock"], main: state.relicCore ?? (state.technique ? "reversal" : null),
+      support: port.support, rig: port.rig, anomaly: null, cache: false, report: false, sample: false, chart: false, mainUsed: false };
+    if (revisit === true) port.active.revisit = {known: [...port.revisit], found: null};
+    if (mode) {
+      const { tower } = port;
+      const reports = state.undertow.reports;
+      port.active.tower = {mode, hull: state.hull, fitted: tower.modules.includes(state.hull),
+        known: mode === "chart" ? [...tower.records] : [], picked: [], used: false,
+        signal: reports.includes("signal"), stock: reports.includes("stock")};
+    }
+    port.last = null;
+    return true;
+  }
+
+  function towerCommands(run, add, result) {
+    const { tower, room, tide, support } = run;
+    const canPick = id => !tower.known.includes(id) && !tower.picked.includes(id) &&
+      (tower.mode === "circuit" || !tower.picked.length);
+    const pick = (id, cost, finding) => {
+      add(id, cost);
+      result.at(-1).finding = finding;
+    };
+    if (canPick("coordinates")) {
+      if (room === "archive") pick("tower-axis", 1, "coordinates");
+      if (room === "hall" && tower.fitted && tower.hull === "gull" && run.anomaly === "recorded") {
+        pick("tower-optics", 1, "coordinates");
+        result.at(-1).usesFitting = true;
+      }
+      if (room === "conduit" && tower.signal) pick("tower-radio", 1, "coordinates");
+    }
+    if (room === "lab" && canPick("resonance")) {
+      pick("tower-tone", support === "song" ? 1 : 2, "resonance");
+      if (tide !== 1 && support !== "song") Object.assign(result.at(-1), {enabled: false, blocked: "towerTide"});
+    }
+    if (room === "conduit" && tower.stock) add("tower-shuttle", 1, 0, "dock");
+    if (tower.fitted && tower.hull === "reef" && !tower.used && room === "hall" && gateState(run) !== "open" && gateState(run) !== "routed") {
+      add("tower-isolator", 1, 0, "archive");
+      Object.assign(result.at(-1), {usesFitting: true, holds: true});
+    }
+  }
+
+  function commands(run) {
+    if (!run) return [];
+    const result = [];
+    const { room, charge, tide, main, mainUsed, support, rig, anomaly } = run;
+    const add = (id, cost, gain = 0, room = null, turns = 1) => result.push({ id, cost,
+      gain: Math.min(gain, SITES[run.site].charge - charge + cost), room, turns, enabled: charge >= cost });
+    if (anomaly === "pending") {
+      add("seal", support === "bell" ? 0 : 1);
+      add("record", support === "thunder" ? 1 : 2);
+      add("skip", 0);
+      if (rig === "signal") add("radio", 0);
+      add("abort", 0);
+      return result;
+    }
+
+    if (charge > 0) {
+      for (const target of EDGES[run.site][room]) add(`move.${target}`, 1, 0, target);
+      const gate = room === "hall" || room === "archive";
+      const gateOpen = ["open", "routed"].includes(gateState(run));
+      if (gate && gateOpen) {
+        const target = room === "hall" ? "archive" : "hall";
+        add(`gate.${target}`, 1, 0, target);
+      }
+      if (gate && !gateOpen && anomaly !== "skipped" && !mainUsed && main === "needle") {
+        const target = room === "hall" ? "archive" : "hall";
+        add(`needle.${target}`, 1, 0, target);
+      }
+      if (room === "archive" && (run.report || run.tower?.picked.length) && support === "compass") add("compass.dock", 2, 0, "dock", 2);
+      if (room === "conduit" && rig === "service") add("service.dock", 2, 0, "dock");
+      const side = room === "archive" || room === "lab";
+      if (side && (run.chart || support === "glass")) {
+        const target = room === "archive" ? "lab" : "archive";
+        add(`side.${target}`, 1, 0, target);
+      }
+      add("wait", 1);
+      if (!mainUsed && (main === "prism" || main === "reversal")) add(main, 0);
+      if (room === "hall" && rig === "survey" && !run.chart) add("scan", 1);
+      if (run.revisit && run.revisit.found === null) {
+        if (room === "archive" && !run.revisit.known.includes("drift-route")) add("drift-route", 1);
+        if (room === "lab" && !run.revisit.known.includes("drift-tide")) {
+          const cost = support === "song" ? 1 : 2;
+          add("drift-tide", cost);
+          if (tide !== 2 && support !== "song" && anomaly !== "recorded") {
+            result.at(-1).enabled = false;
+            result.at(-1).blocked = "tide";
+          }
+        }
+      }
+      if (run.tower) towerCommands(run, add, result);
+      if (!run.revisit && !run.tower && room === "archive" && !run.report) add("report", 1);
+      if (!run.revisit && !run.tower && !run.sample) {
+        if (room === "lab") add("sample", support === "seed" ? 0 : 1, support === "seed" ? 1 : 0);
+        if ((room === "hall" || room === "archive") && main === "lens" && !mainUsed) add("lens", 1);
+        if (room === "conduit" && support === "song" && tide === 2) add("echo", 1);
+      }
+    }
+    if (run.tower?.fitted && run.tower.hull === "whale" && !run.tower.used && ["lab", "conduit"].includes(room) && charge <= 6) {
+      add("tower-feed", 0, 3);
+      result.at(-1).usesFitting = true;
+    }
+    if (room === "conduit" && charge < SITES[run.site].charge && run.tower?.mode !== "circuit") {
+      if (!run.cache) add("charge", 0, 3);
+      else if (main === "specimen" && !mainUsed && tide === 0) add("specimen", 0, 2);
+    }
+    add(room === "dock" ? "finish" : "abort", 0);
+    return result;
+  }
+
+  function findings(run) {
+    return { report: run.report, sample: run.sample, signal: run.anomaly === "recorded",
+      memory: run.support === "dawn" && run.report && run.sample };
+  }
+
+  function rewardFor(port, run) {
+    if (run.tower) return {earned: 0, credits: run.tower.mode === "chart" ? TOWER_STARS[run.tower.picked[0]] ?? 0 : 0};
+    if (run.revisit) return {earned: 0, credits: REVISIT_STARS[run.revisit.found] ?? 0};
+    const found = findings(run);
+    const record = port.archive[run.site];
+    const earned = (found.report && !record?.report ? REWARDS.firstReport : 0) +
+      (found.sample && !record?.sample ? REWARDS.firstSample : 0);
+    const credits = (found.report ? REWARDS.report : 0) + (found.sample ? REWARDS.sample : 0) + (found.signal ? REWARDS.signal : 0);
+    return { earned, credits };
+  }
+
+  function finish(state, safe) {
+    const port = state.frontier;
+    const run = port.active;
+    const { earned, credits } = safe ? rewardFor(port, run) : { earned: 0, credits: 0 };
+    if (run.tower) {
+      const { mode, picked, hull, used } = run.tower;
+      const complete = safe && (mode === "chart" ? picked.length === 1 : circuitComplete(run));
+      const certificate = used ? hull : "baseline";
+      if (complete && mode === "chart") port.tower.records.push(picked[0]);
+      if (complete && mode === "circuit" && !port.tower.circuits.includes(certificate)) port.tower.circuits.push(certificate);
+      port.last = {site: run.site, safe, earned, credits, report: false,
+        tower: {mode, picked: safe ? [...picked] : [], complete, hull, used}};
+      state.credits = Math.min(1e9, state.credits + credits);
+      port.active = null;
+      return;
+    }
+    if (safe && run.revisit) {
+      if (run.revisit.found) port.revisit.push(run.revisit.found);
+      state.credits = Math.min(1e9, state.credits + credits);
+    } else if (safe) {
+      const record = port.archive[run.site] ??= { report: false, sample: false, signal: false, memory: false };
+      const found = findings(run);
+      for (const key of Object.keys(found)) record[key] ||= found[key];
+      port.samples += earned;
+      state.credits = Math.min(1e9, state.credits + credits);
+    }
+    port.last = { site: run.site, safe, earned, credits, report: safe && run.report };
+    if (run.revisit) port.last.revisit = safe ? run.revisit.found : null;
+    port.active = null;
+  }
+
+  const circuitComplete = run => run.tower.picked.length === TOWER_RECORDS.length && run.charge >= 1;
+
+  function act(state, id) {
+    const run = state.frontier.active;
+    const command = commands(run).find(choice => choice.id === id && choice.enabled);
+    if (!command) return false;
+    if (id === "finish" || id === "abort") {
+      finish(state, id === "finish");
+      return true;
+    }
+    applyCommand(run, command);
+    return true;
+  }
+
+  function preview(run, id) {
+    const choice = commands(run).find(command => command.id === id);
+    if (!choice?.enabled || id === "finish" || id === "abort") return null;
+    const next = { ...run };
+    applyCommand(next, choice);
+    return next;
+  }
+
+  function applyCommand(run, command) {
+    const { id } = command;
+    if (id === "skip") {
+      run.anomaly = "skipped";
+      return;
+    }
+
+    run.turns += command.turns;
+    run.charge = Math.min(SITES[run.site].charge, run.charge - command.cost + command.gain);
+    const held = (id === "seal" && run.support === "pendulum") || id.startsWith("needle.") || command.holds;
+    const step = held ? 0 : id === "reversal" ? -1 : command.turns;
+    run.tide = nextTide(run.tide, step);
+    if (command.room) {
+      run.visited = [...new Set([...visitedRooms(run), command.room])];
+      run.room = command.room;
+      if (run.room === "hall" && run.anomaly === null) run.anomaly = "pending";
+    }
+    if (id === "seal") run.anomaly = "sealed";
+    if (id === "record") run.anomaly = "recorded";
+    if (id === "radio") run.anomaly = "routed";
+    if (id === "scan") run.chart = true;
+    if (id === "charge") run.cache = true;
+    if (id === "report") run.report = true;
+    if (REVISIT_FINDINGS.includes(id)) run.revisit = {...run.revisit, found: id};
+    if (command.finding || command.usesFitting) run.tower = {...run.tower,
+      picked: command.finding ? [...run.tower.picked, command.finding] : run.tower.picked,
+      used: run.tower.used || !!command.usesFitting};
+    if (["sample", "lens", "echo"].includes(id)) run.sample = true;
+    if (Object.hasOwn(MAIN, id) || id.startsWith("needle.")) run.mainUsed = true;
+  }
+
+  function bounded(value, maximum) {
+    return Number.isInteger(value) && value >= 0 && value <= maximum;
+  }
+
+  function validRecord(record) {
+    return record && ["report", "sample", "signal", "memory"].every(key => typeof record[key] === "boolean") &&
+      (!record.memory || record.report && record.sample);
+  }
+
+  const subset = (values, allowed) => Array.isArray(values) && values.length <= allowed.length &&
+    new Set(values).size === values.length && values.every(id => allowed.includes(id));
+
+  function validTowerRun(run, state) {
+    const { tower } = run;
+    if (tower === undefined) return true;
+    const { records, modules } = state.frontier.tower;
+    const reports = state.undertow?.reports;
+    return !!tower && run.site === "observatory" && !run.revisit && !run.report && !run.sample && towerOpen(state) &&
+      TOWER_MODES.includes(tower.mode) && tower.hull === state.hull && tower.fitted === modules.includes(tower.hull) &&
+      Array.isArray(reports) && tower.signal === reports.includes("signal") && tower.stock === reports.includes("stock") &&
+      typeof tower.used === "boolean" && (!tower.used || tower.fitted) &&
+      subset(tower.known, TOWER_RECORDS) && subset(tower.picked, TOWER_RECORDS) &&
+      (tower.mode === "chart" ? records.length < TOWER_RECORDS.length && tower.picked.length <= 1 &&
+        tower.known.length === records.length && tower.known.every(id => records.includes(id)) &&
+        !tower.picked.some(id => tower.known.includes(id)) :
+        records.length === TOWER_RECORDS.length && !tower.known.length && !run.cache);
+  }
+
+  function validRun(run, state) {
+    if (!run || state.run || state.soundings?.active || state.undertow?.active || !canVisit(state, run.site) || !ROOMS.includes(run.room)) return false;
+    const main = state.relicCore ?? (state.technique ? "reversal" : null);
+    return bounded(run.charge, SITES[run.site].charge) && bounded(run.turns, 120) && bounded(run.tide, 2) &&
+      run.main === main && run.support === state.frontier.support && run.rig === state.frontier.rig &&
+      ["cache", "report", "sample", "chart", "mainUsed"].every(key => typeof run[key] === "boolean") &&
+      (run.anomaly === null || ENVIRONMENT.includes(run.anomaly)) && (run.anomaly !== "pending" || run.room === "hall") &&
+      (run.visited === undefined || (Array.isArray(run.visited) && run.visited.includes("dock") && run.visited.includes(run.room) &&
+        new Set(run.visited).size === run.visited.length && run.visited.every(room => ROOMS.includes(room)))) &&
+      (!run.chart || run.rig === "survey") && (!run.mainUsed || run.main !== null) && validTowerRun(run, state) &&
+      (run.revisit === undefined || (canRevisit(state) && run.site === "relay" && !run.report && !run.sample && run.revisit &&
+        Array.isArray(run.revisit.known) && run.revisit.known.length === state.frontier.revisit.length &&
+        run.revisit.known.every((id, index) => id === state.frontier.revisit[index]) &&
+        (run.revisit.found === null || REVISIT_FINDINGS.includes(run.revisit.found) && !run.revisit.known.includes(run.revisit.found))));
+  }
+
+  function valid(state, hulls) {
+    const port = state.frontier;
+    if (!port || !bounded(port.samples, 6) || typeof port.display !== "boolean" ||
+        !Array.isArray(port.research) || port.research.length > 3 || new Set(port.research).size !== port.research.length ||
+        !port.research.every(id => Object.hasOwn(RESEARCH, id)) || (port.rig !== null && !port.research.includes(port.rig)) ||
+        (port.support !== null && !ownsSupport(state, port.support)) || !port.archive || Array.isArray(port.archive) || typeof port.archive !== "object" ||
+        !Object.entries(port.archive).every(([site, record]) => Object.hasOwn(SITES, site) && validRecord(record))) return false;
+    if (port.archive.observatory && !port.archive.relay?.report) return false;
+    if (!Array.isArray(port.revisit) || port.revisit.length > REVISIT_FINDINGS.length || new Set(port.revisit).size !== port.revisit.length ||
+        port.revisit.some(id => !REVISIT_FINDINGS.includes(id)) || (port.revisit.length && (!state.soundings?.findings.includes("rescue") || !port.archive.relay?.report))) return false;
+    const { tower } = port;
+    if (!tower || !subset(tower.records, TOWER_RECORDS) || !subset(tower.modules, Object.keys(HULL_WORKS)) ||
+        !subset(tower.circuits, CERTIFICATES) || (tower.records.length || tower.modules.length) && !towerOpen(state) ||
+        tower.circuits.some(id => id !== "baseline" && !tower.modules.includes(id)) ||
+        tower.modules.some(hull => !hulls.includes(hull) || !workReady(state, hull)) ||
+        tower.circuits.length && tower.records.length !== TOWER_RECORDS.length) return false;
+    if (port.active !== null && !validRun(port.active, state)) return false;
+    const last = port.last;
+    if (last?.tower !== undefined) {
+      const result = last.tower;
+      return !!result && towerOpen(state) && last.site === "observatory" && typeof last.safe === "boolean" && last.report === false &&
+        last.earned === 0 && last.revisit === undefined && hulls.includes(result.hull) && TOWER_MODES.includes(result.mode) &&
+        subset(result.picked, TOWER_RECORDS) && typeof result.complete === "boolean" && typeof result.used === "boolean" &&
+        (!result.used || tower.modules.includes(result.hull)) && (last.safe || !result.complete && !result.picked.length) &&
+        (result.mode === "chart" ? result.picked.length === Number(result.complete) &&
+          last.credits === (TOWER_STARS[result.picked[0]] ?? 0) && result.picked.every(id => tower.records.includes(id)) :
+          tower.records.length === TOWER_RECORDS.length && last.credits === 0 &&
+          (!result.complete || result.picked.length === TOWER_RECORDS.length && tower.circuits.includes(result.used ? result.hull : "baseline")));
+    }
+    return last === null || (last && Object.hasOwn(SITES, last.site) && typeof last.safe === "boolean" &&
+      typeof last.report === "boolean" && bounded(last.earned, 3) && bounded(last.credits, 11) &&
+      (last.safe || !last.report && !last.earned && !last.credits) && (last.revisit === undefined ||
+        (last.site === "relay" && !last.earned && !last.report && last.credits === (REVISIT_STARS[last.revisit] ?? 0) &&
+          (last.revisit === null || last.safe && port.revisit.includes(last.revisit)))));
+  }
+
+  const api = { SITES, ROOMS, MAIN, SUPPORT, RESEARCH, DISPLAY_COST, REWARDS, REVISIT_STARS, TOWER_RECORDS, TOWER_STARS, HULL_WORKS, CERTIFICATES,
+    fresh, towerFresh, unlocked, canVisit, canRevisit, ownsSupport, towerOpen, canSurvey, workReady, canInstall, install, circuitComplete,
+    configure, fund, begin, commands, act, preview, connections, gateState, nextTide, visitedRooms, rewardFor, valid };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideFrontier = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const FRAMES = { survey: [18, 30], freight: [20, 34], tide: [22, 36] };
+  const BRANCHES = {
+    lenslink: { frame: "survey", cost: 42 }, spectral: { frame: "survey", cost: 48 },
+    recycler: { frame: "freight", cost: 44 }, catchnet: { frame: "freight", cost: 50 },
+    bracket: { frame: "tide", cost: 46 }, slip: { frame: "tide", cost: 52 },
+  };
+  const FLAGSHIPS = { survey: 68, freight: 72, tide: 76 };
+  const FLAGSHIP_WEEKS = 12;
+  const STUDIO = {
+    amber: { slot: "trail", cost: 3 }, aurora: { slot: "trail", cost: 7 },
+    brooch: { slot: "mio", cost: 6 }, window: { slot: "cabin", cost: 9 },
+    bell: { slot: "mio", cost: 2 }, prismwake: { slot: "trail", cost: 13, trials: 3 },
+    gala: { slot: "outfit", cost: 22, weeks: 8 }, starroom: { slot: "cabin", cost: 28, weeks: 12 },
+    ivory: { slot: "skin", cost: 15, proofs: 1 },
+    lantern: { slot: "skin", cost: 10, relayReport: 1 },
+    eclipse: { slot: "skin", cost: 18, constellations: 2 },
+    aurorawing: { slot: "skin", cost: 26, weeks: 12 },
+    emberstream: { slot: "trail", cost: 11, weeks: 4 },
+    tideclip: { slot: "mio", cost: 5 },
+    watchcase: { slot: "cabin", cost: 12, towerRecords: 1 },
+    spectraltrail: { slot: "trail", cost: 20, towerCircuits: 1 },
+  };
+  const SLOTS = ["trail", "mio", "cabin", "skin"];
+  const JOURNAL_COST = 6;
+  const JOURNAL_LIMIT = 36;
+  const BEACON_COST = 9;
+  const FIRST_WEEK = "2026-11-30";
+  const DAY = 86400000;
+  const FIRST = Date.parse(`${FIRST_WEEK}T00:00:00Z`);
+  const WEEK_GOALS = ["cargo", "relic", "relay"];
+
+  function fresh() {
+    return { frames: { survey: 0, freight: 0, tide: 0 }, fitted: null, trials: [], weeks: [], purchases: [],
+      decor: { trail: null, mio: null, cabin: null, skin: null }, journal: [], framed: [], exhibit: null,
+      branches: [], programs: { survey: null, freight: null, tide: null }, proofs: [], flagships: [] };
+  }
+
+  function docked(state) {
+    return !state.run && !state.frontier.active && !state.soundings?.active && !state.undertow?.active;
+  }
+
+  function missions(state) {
+    return [
+      ["outer", state.charted >= 3, 1], ["rim", state.charted >= 7, 2],
+      ["relics3", state.relics.length >= 3, 1], ["relics8", state.relics.length >= 8, 1], ["relics12", state.relics.length >= 12, 2],
+      ["relay", !!state.frontier.archive.relay?.report, 1], ["observatory", !!state.frontier.archive.observatory?.report, 1],
+      ["constellation", state.expedition.records.length >= 1, 1], ["constellations3", state.expedition.records.length >= 3, 2],
+      ["gold", state.feats.dailyGold, 2],
+      ["outerBeacon", !!state.soundings?.findings.includes("beacon"), 1],
+      ["undertowSwell", !!state.undertow?.records?.swell, 1],
+      ["observationSwell", !!state.undertow?.observation?.records.swell, 1],
+      ["towerCircuit", !!state.frontier.tower?.circuits.length, 1],
+    ];
+  }
+
+  function treasury(state) {
+    const { trials, weeks, purchases, framed, proofs } = state.economy;
+    const earned = trials.length + weeks.length + proofs.length + missions(state).reduce((sum, [, done, amount]) => sum + (done ? amount : 0), 0);
+    const spent = framed.length + purchases.reduce((sum, id) => sum + STUDIO[id].cost, 0);
+    return { earned, spent, balance: earned - spent };
+  }
+
+  function canRefit(state, id) {
+    if (!Object.hasOwn(FRAMES, id) || !docked(state) || state.returns === 0) return false;
+    const level = state.economy.frames[id];
+    return level < 2 && state.credits >= FRAMES[id][level] && (level === 0 || state.economy.trials.some(key => key.startsWith(`${id}-`)));
+  }
+
+  function refit(state, id) {
+    if (!canRefit(state, id)) return false;
+    const ship = state.economy;
+    state.credits -= FRAMES[id][ship.frames[id]];
+    ship.frames[id]++;
+    ship.fitted = id;
+    return true;
+  }
+
+  function fit(state, id) {
+    if (!docked(state) || (id !== null && (!Object.hasOwn(FRAMES, id) || !state.economy.frames[id]))) return false;
+    state.economy.fitted = id;
+    return true;
+  }
+
+  function trialCount(state, frame) {
+    return state.economy.trials.filter(key => key.startsWith(`${frame}-`)).length;
+  }
+
+  function canResearch(state, id) {
+    if (!Object.hasOwn(BRANCHES, id) || !docked(state)) return false;
+    const { frame, cost } = BRANCHES[id];
+    return state.economy.frames[frame] === 2 && trialCount(state, frame) >= 2 && state.credits >= cost &&
+      !state.economy.branches.includes(id);
+  }
+
+  function mountBranch(state, id) {
+    if (!docked(state) || !state.economy.branches.includes(id)) return false;
+    const { frame } = BRANCHES[id];
+    state.economy.programs[frame] = id;
+    state.economy.fitted = frame;
+    return true;
+  }
+
+  function research(state, id) {
+    if (!canResearch(state, id)) return false;
+    state.credits -= BRANCHES[id].cost;
+    state.economy.branches.push(id);
+    return mountBranch(state, id);
+  }
+
+  function canFlagship(state, frame) {
+    const ship = state.economy;
+    return docked(state) && Object.hasOwn(FLAGSHIPS, frame) && !ship.flagships.includes(frame) &&
+      ship.weeks.length >= FLAGSHIP_WEEKS && state.credits >= FLAGSHIPS[frame] &&
+      ship.proofs.some(id => BRANCHES[id]?.frame === frame);
+  }
+
+  function commission(state, frame) {
+    if (!canFlagship(state, frame)) return false;
+    state.credits -= FLAGSHIPS[frame];
+    state.economy.flagships.push(frame);
+    return true;
+  }
+
+  function proofKey(id, deep) {
+    return deep ? `deep-${id}` : id;
+  }
+
+  function canProve(state, id, deep) {
+    if (!Object.hasOwn(BRANCHES, id) || !docked(state) || !state.economy.branches.includes(id)) return false;
+    return !deep || (state.economy.flagships.includes(BRANCHES[id].frame) && state.economy.proofs.includes(id));
+  }
+
+  function meetsProof(run) {
+    const { program, found, extraFound, distant, used, net, storm } = run.frame;
+    const goal = { lenslink: distant, spectral: found && extraFound,
+      recycler: used === "compress" && run.cargo >= 4, catchnet: net >= 2,
+      bracket: used === "hold" && storm, slip: used === "slip" && storm };
+    return !!goal[program] && (!run.proof.deep || (run.cargo >= 7 && run.fuel >= 4));
+  }
+
+  function meetsTrial(run) {
+    const frame = run.frame;
+    if (!frame) return false;
+    if (frame.id === "survey") return frame.found && run.fuel >= run.sector + 2;
+    if (frame.id === "freight") return !!frame.used && run.cargo >= run.sector + 4;
+    return frame.storm && run.cargo >= 2;
+  }
+
+  function awardTrial(state, run) {
+    if (!meetsTrial(run)) return 0;
+    const key = `${run.frame.id}-${run.sector}`;
+    if (state.economy.trials.includes(key)) return 0;
+    state.economy.trials.push(key);
+    return [8, 12, 16][run.sector];
+  }
+
+  function unlockProgress(state, requirements) {
+    const counts = {
+      charted: () => state.charted,
+      relics: () => state.relics.length,
+      survey: () => state.contracts.survey,
+      relayReport: () => Number(!!state.frontier.archive.relay?.report),
+      reports: () => Object.values(state.frontier.archive).filter(site => site.report).length,
+      constellations: () => state.expedition.records.length,
+      deepConstellations: () => state.expedition.records.filter(record => record.slice(2).includes("1")).length,
+      flagshipRoutes: () => state.economy.proofs.filter(key => key.startsWith("deep-")).length,
+      trials: () => state.economy.trials.length,
+      weeks: () => state.economy.weeks.length,
+      proofs: () => state.economy.proofs.length,
+      towerRecords: () => state.frontier.tower?.records.length ?? 0,
+      towerCircuits: () => state.frontier.tower?.circuits.length ?? 0,
+    };
+    return Object.entries(counts).filter(([kind]) => requirements[kind])
+      .map(([kind, count]) => ({ kind, count: count(), target: requirements[kind] }));
+  }
+
+  function meetsRequirements(state, requirements) {
+    return unlockProgress(state, requirements).every(({ count, target }) => count >= target);
+  }
+
+  function studioCondition(state, id) {
+    return Object.hasOwn(STUDIO, id) && meetsRequirements(state, STUDIO[id]);
+  }
+
+  function availableDecor(state, id, slot) {
+    if (id === null) return true;
+    if (id === "silver") return slot === "trail" && state.economy.trials.length >= 3;
+    if (id === "wayfarer") return slot === "cabin" && state.economy.weeks.length >= 12;
+    return Object.hasOwn(STUDIO, id) && STUDIO[id].slot === slot && state.economy.purchases.includes(id);
+  }
+
+  function decorate(state, slot, id) {
+    if (slot === "outfit") {
+      if (!availableDecor(state, id, slot)) return false;
+      state.mioOutfit = id ?? "original";
+      return true;
+    }
+    if (!SLOTS.includes(slot) || !availableDecor(state, id, slot)) return false;
+    state.economy.decor[slot] = id;
+    return true;
+  }
+
+  function purchase(state, id) {
+    if (!Object.hasOwn(STUDIO, id) || !studioCondition(state, id) || state.economy.purchases.includes(id) || treasury(state).balance < STUDIO[id].cost) return false;
+    state.economy.purchases.push(id);
+    return decorate(state, STUDIO[id].slot, id);
+  }
+
+  function canWriteJournal(state) {
+    const { last } = state;
+    const entries = state.economy.journal;
+    return docked(state) && last?.success && last.trip > 0 && state.credits >= JOURNAL_COST &&
+      entries.length < JOURNAL_LIMIT && !entries.some(entry => entry.trip === last.trip);
+  }
+
+  function writeJournal(state) {
+    if (!canWriteJournal(state)) return false;
+    const { trip, sector, turns, payout, frame } = state.last;
+    state.credits -= JOURNAL_COST;
+    state.economy.journal.push({ trip, sector, turns, payout, frame: frame ?? null });
+    return true;
+  }
+
+  function exhibitJournal(state, trip) {
+    const e = state.economy;
+    if (!e.journal.some(entry => entry.trip === trip)) return false;
+    if (!e.framed.includes(trip)) {
+      if (treasury(state).balance < 1) return false;
+      e.framed.push(trip);
+    }
+    e.exhibit = trip;
+    return true;
+  }
+
+  function weekStart(date) {
+    const time = Date.parse(`${date}T00:00:00Z`);
+    if (!Number.isFinite(time)) return null;
+    const offset = (new Date(time).getUTCDay() + 6) % 7;
+    return new Date(time - offset * DAY).toISOString().slice(0, 10);
+  }
+
+  function isWeek(day) {
+    return typeof day === "string" && /^\d{4}-\d\d-\d\d$/.test(day) && day >= FIRST_WEEK && weekStart(day) === day;
+  }
+
+  function weekGoal(day) {
+    const index = Math.round((Date.parse(`${day}T00:00:00Z`) - FIRST) / (7 * DAY));
+    return WEEK_GOALS[index % WEEK_GOALS.length];
+  }
+
+  function meetsWeek(run, relays) {
+    const goal = weekGoal(run.day);
+    if (goal === "cargo") return run.cargo >= 5;
+    if (goal === "relic") return run.relics.length >= 1;
+    return run.cargo >= 3 && relays >= 1;
+  }
+
+  function bounded(value, limit) {
+    return Number.isInteger(value) && value >= 0 && value <= limit;
+  }
+
+  function unique(values, limit, predicate) {
+    return Array.isArray(values) && values.length <= limit && new Set(values).size === values.length && values.every(predicate);
+  }
+
+  function valid(state) {
+    const e = state.economy;
+    return e && e.frames && Object.keys(FRAMES).every(id => bounded(e.frames[id], 2)) &&
+      (e.fitted === null || (Object.hasOwn(FRAMES, e.fitted) && e.frames[e.fitted] > 0)) &&
+      unique(e.trials, 9, key => typeof key === "string" && /^(survey|freight|tide)-[0-2]$/.test(key) && e.frames[key.split("-")[0]] > 0) &&
+      unique(e.weeks, 5200, isWeek) && unique(e.purchases, Object.keys(STUDIO).length, id => Object.hasOwn(STUDIO, id)) &&
+      e.decor && SLOTS.every(slot => availableDecor(state, e.decor[slot], slot)) &&
+      Array.isArray(e.journal) && e.journal.length <= JOURNAL_LIMIT &&
+      unique(e.journal.map(entry => entry?.trip), JOURNAL_LIMIT, trip => bounded(trip, state.sorties) && trip > 0) &&
+      e.journal.every(entry => bounded(entry.sector, 2) && bounded(entry.turns, 120) && bounded(entry.payout, 210) &&
+        (entry.frame === null || Object.hasOwn(FRAMES, entry.frame))) &&
+      unique(e.framed, JOURNAL_LIMIT, trip => e.journal.some(entry => entry.trip === trip)) &&
+      (e.exhibit === null || e.framed.includes(e.exhibit)) &&
+      unique(e.branches, 6, id => Object.hasOwn(BRANCHES, id) && e.frames[BRANCHES[id].frame] === 2) &&
+      e.programs && Object.keys(FRAMES).every(frame => e.programs[frame] === null ||
+        (e.branches.includes(e.programs[frame]) && BRANCHES[e.programs[frame]].frame === frame)) &&
+      unique(e.flagships, 3, frame => Object.hasOwn(FLAGSHIPS, frame) && e.weeks.length >= FLAGSHIP_WEEKS) &&
+      unique(e.proofs, 12, key => typeof key === "string" && (e.branches.includes(key) ||
+        (key.startsWith("deep-") && e.branches.includes(key.slice(5)) && e.proofs.includes(key.slice(5)) &&
+          e.flagships.includes(BRANCHES[key.slice(5)].frame)))) &&
+      e.flagships.every(frame => e.proofs.some(id => BRANCHES[id]?.frame === frame)) && treasury(state).balance >= 0;
+  }
+
+  const api = { FRAMES, BRANCHES, FLAGSHIPS, FLAGSHIP_WEEKS, STUDIO, SLOTS, FIRST_WEEK, JOURNAL_COST, JOURNAL_LIMIT, BEACON_COST,
+    fresh, missions, treasury, canRefit, refit, fit, trialCount, canResearch, research, mountBranch, canFlagship, commission, proofKey,
+    canProve, meetsProof, meetsTrial, awardTrial, unlockProgress, meetsRequirements, studioCondition, availableDecor, decorate, purchase, canWriteJournal, writeJournal,
+    exhibitJournal, weekStart, isWeek, weekGoal, meetsWeek, valid };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideEconomy = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const PLACES = ["port", "marker", "shoal", "relay", "light", "wreck"];
+  const FINDINGS = ["bearing", "beacon", "rescue"];
+  const BASE = [["port", "marker", 2], ["marker", "shoal", 2, 2], ["marker", "relay", 3], ["shoal", "light", 3, 1], ["relay", "light", 3]];
+  const REVISION = "soundings-v1";
+  const MAX_TURNS = 90;
+  const fresh = () => ({known: ["port", "marker"], findings: [], active: null, last: null});
+  const unlocked = state => state.returns > 0 || !!state.frontier.archive.relay?.report;
+  const stage = data => FINDINGS.find(id => !data.findings.includes(id)) ?? "complete";
+  const phase = run => (run.turn + (run.hull === "twin" ? 1 : 0)) % 3;
+
+  function begin(state, performance) {
+    if (!unlocked(state) || state.run || state.frontier.active || state.soundings.active || state.undertow?.active) return false;
+    state.soundings.active = {rules: REVISION, here: "port", turn: 0, fuel: performance.maxFuel, ...performance,
+      hull: state.hull, core: state.relicCore, frame: state.economy.fitted, report: !!state.frontier.archive.relay?.report,
+      known: [...state.soundings.known], finding: null, charged: false, coreUsed: false, hullUsed: false, traced: false, towing: false};
+    state.soundings.last = null;
+    return true;
+  }
+
+  function edges(data, run) {
+    const routes = [...BASE];
+    if (data.findings.includes("beacon") || run.finding === "beacon") routes.push(["light", "port", 4]);
+    if (data.findings.includes("beacon")) {
+      routes.push(["light", "wreck", 3, 1]);
+      if (run.traced || run.report) routes.push(["relay", "wreck", 2]);
+    }
+    return routes;
+  }
+
+  function actions(data) {
+    const run = data.active;
+    if (!run) return [];
+    const result = [];
+    const next = (phase(run) + 1) % 3;
+    const objective = stage(data);
+    const add = (id, cost, details = {}) => {
+      const enabled = details.enabled !== false && run.fuel >= cost;
+      result.push({id, cost, next, ...details, enabled,
+        danger: enabled && run.fuel === cost && (details.to ?? run.here) !== "port"});
+    };
+    if (run.turn >= MAX_TURNS) {
+      add(run.here === "port" ? "return" : "abort", 0);
+      return result;
+    }
+    for (const [a, b, base, storm] of edges(data, run)) {
+      const to = run.here === a ? b : run.here === b ? a : null;
+      if (!to) continue;
+      const rough = next === storm;
+      const cost = base + (rough ? Math.max(0, 2 - run.protection - Number(run.hull === "reef")) : 0) + Number(run.towing);
+      add(`move:${to}`, cost, {to, rough});
+    }
+    if (run.here === "marker" && objective === "bearing" && !run.finding) add("bearing", 1);
+    if (run.here === "relay" && !run.charged) add("charge", 0, {gain: Math.min(run.relayGain + 2, run.maxFuel - run.fuel)});
+    if (run.here === "relay" && objective === "rescue" && !run.traced && !run.report) {
+      const lens = run.core === "lens" && !run.coreUsed;
+      add(lens ? "lens" : "trace", lens ? 0 : 1);
+    }
+    if (run.here === "light" && objective === "beacon" && !run.finding) {
+      add("beacon", 1, {enabled: phase(run) === 2});
+      if (run.report) add("relay-beacon", 2);
+    }
+    if (run.here === "wreck" && objective === "rescue" && !run.finding) {
+      add("guide", 1, {enabled: phase(run) === 0 || run.frame === "survey"});
+      if (run.hull === "whale") add("tow", 2);
+    }
+    const freeWait = run.hull === "gull" && !run.hullUsed;
+    add("wait", freeWait ? 0 : 1, {freeWait});
+    if (run.core === "prism" && !run.coreUsed) add("prism", 0);
+    if (run.here === "port" && run.turn) add("return", 0);
+    if (run.here !== "port") add("abort", 0);
+    return result;
+  }
+
+  function finish(state, safe) {
+    const data = state.soundings;
+    const run = data.active;
+    const id = safe ? run.finding : null;
+    const credits = id === "bearing" ? 4 : id === "beacon" ? 7 : 0;
+    if (safe) data.known = run.known;
+    if (id) data.findings.push(id);
+    state.credits = Math.min(1e9, state.credits + credits);
+    data.last = {safe, id, fuel: run.fuel, credits};
+    data.active = null;
+  }
+
+  function act(state, id) {
+    const data = state.soundings;
+    const run = data.active;
+    const action = actions(data).find(choice => choice.id === id && choice.enabled);
+    if (!action) return false;
+    if (id === "abort" || id === "return") {
+      finish(state, id === "return");
+      return true;
+    }
+    run.fuel -= action.cost;
+    run.turn++;
+    if (action.to) {
+      run.here = action.to;
+      if (!run.known.includes(run.here)) run.known.push(run.here);
+    }
+    if (action.freeWait) run.hullUsed = true;
+    if (id === "prism" || id === "lens") run.coreUsed = true;
+    if (id === "lens" || id === "trace") run.traced = true;
+    if (id === "charge") {run.fuel += action.gain; run.charged = true;}
+    if (id === "bearing") run.finding = "bearing";
+    if (id === "beacon" || id === "relay-beacon") run.finding = "beacon";
+    if (id === "guide" || id === "tow") run.finding = "rescue";
+    if (id === "tow") run.towing = true;
+    if (!run.fuel && run.here !== "port") finish(state, false);
+    return true;
+  }
+
+  const whole = (value, low, high) => Number.isSafeInteger(value) && value >= low && value <= high;
+  const subset = (items, allowed) => Array.isArray(items) && items.length <= allowed.length && new Set(items).size === items.length && items.every(id => allowed.includes(id));
+  const discoverable = findings => findings.includes("beacon") ? PLACES : PLACES.slice(0, -1);
+  function valid(state, performance) {
+    const data = state.soundings;
+    if (!data || !subset(data.findings, FINDINGS) || data.findings.some((id, i) => id !== FINDINGS[i]) ||
+        !subset(data.known, discoverable(data.findings)) || !["port", "marker"].every(id => data.known.includes(id))) return false;
+    const last = data.last;
+    if (last !== null && (!last || typeof last.safe !== "boolean" || !whole(last.fuel, 0, 27) ||
+        (last.id !== null && (!last.safe || !data.findings.includes(last.id))) || last.credits !== (({bearing: 4, beacon: 7})[last.id] ?? 0))) return false;
+    const run = data.active;
+    if (run === null) return true;
+    return !!run && unlocked(state) && !state.run && !state.frontier.active && last === null && run.rules === REVISION &&
+      run.hull === state.hull && run.core === state.relicCore && run.frame === state.economy.fitted && run.report === !!state.frontier.archive.relay?.report &&
+      ["maxFuel", "relayGain", "protection"].every(key => run[key] === performance[key]) &&
+      subset(run.known, discoverable(data.findings)) && data.known.every(id => run.known.includes(id)) && run.known.includes(run.here) &&
+      whole(run.fuel, run.here === "port" ? 0 : 1, run.maxFuel) && whole(run.turn, 0, MAX_TURNS) &&
+      (run.finding === null || FINDINGS.includes(run.finding) && run.finding === stage(data)) &&
+      ["charged", "coreUsed", "hullUsed", "traced", "towing"].every(key => typeof run[key] === "boolean") &&
+      (!run.coreUsed || ["prism", "lens"].includes(run.core)) && (!run.hullUsed || run.hull === "gull") &&
+      (!run.towing || run.hull === "whale" && run.finding === "rescue");
+  }
+
+  const api = {PLACES, FINDINGS, fresh, unlocked, stage, phase, begin, edges, actions, act, valid};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideSoundings = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const RULES = "undertow-v1";
+  const WEATHERS = ["quiet", "swell"];
+  const TOOLS = ["meter", "line"];
+  const METHODS = ["decode", "haul"];
+  const REPORTS = ["signal", "stock"];
+  const PAY = {quiet: 4, swell: 7};
+  const OBSERVATION_PAY = {quiet: 6, swell: 10};
+  const RECEIVER = Object.freeze({stars: 24, fragments: 3});
+  const observationFresh = () => ({next: "quiet", records: {quiet: null, swell: null}, receiver: false});
+  const fresh = () => ({next: "quiet", records: {quiet: null, swell: null}, reports: [], active: null, last: null,
+    observation: observationFresh()});
+  const unlocked = state => state.frontier.revisit.length > 0;
+  const observationUnlocked = state => !!state.undertow.records.quiet;
+  const observationComplete = run => run.leg === 3 && run.marks === 2 && run.load <= 2;
+  const reserve = (leg, load) => 4 + leg * 2 + (load >= 3 ? 2 : 0);
+  const reportFor = hull => hull === "gull" || hull === "twin" ? "signal" : "stock";
+
+  function dispatchChoices(state, hulls) {
+    if (!state.undertow.records.quiet && !state.undertow.records.swell) return [];
+    return hulls.filter(hull => hull !== state.hull && !state.undertow.reports.includes(reportFor(hull)));
+  }
+
+  function begin(state, performance, hulls, dispatch, observation = false) {
+    const data = state.undertow;
+    if (!unlocked(state) || data.active || state.run || state.frontier.active || state.soundings.active ||
+        (observation && (!observationUnlocked(state) || dispatch !== null)) ||
+        (dispatch !== null && !dispatchChoices(state, hulls).includes(dispatch))) return false;
+    const agenda = observation ? data.observation : data;
+    data.active = {rules: RULES, weather: agenda.next, ...performance, fuel: performance.maxFuel,
+      hull: state.hull, core: state.relicCore, frame: state.economy.fitted, dispatch,
+      leg: 0, load: 0, method: null, tool: null, signal: false};
+    if (observation) Object.assign(data.active, {kind: "observation", marks: 0, support: state.frontier.support});
+    data.last = null;
+    return true;
+  }
+
+  function canResearch(state) {
+    const data = state.undertow;
+    return !!data.observation.records.quiet && !data.observation.receiver && !data.active &&
+      !state.run && !state.frontier.active && !state.soundings.active &&
+      state.credits >= RECEIVER.stars && state.fragments >= RECEIVER.fragments;
+  }
+
+  function research(state) {
+    if (!canResearch(state)) return false;
+    state.credits -= RECEIVER.stars;
+    state.fragments -= RECEIVER.fragments;
+    state.undertow.observation.receiver = true;
+    return true;
+  }
+
+  function observe(run, data, add) {
+    const storm = run.weather === "swell";
+    const signal = data.reports.includes("signal");
+    const stock = data.reports.includes("stock");
+    if (run.leg === 0) {
+      add("trace", run.hull === "gull" || run.frame === "survey" ? 2 : 3, {mark: 1});
+      add("skim", 1, {mark: 1, load: storm ? 3 : 2});
+    } else if (run.leg === 1) {
+      add("sweep", 3, {mark: 1, load: storm ? 2 : 1});
+      if (run.support === "song") add("listen", 2, {mark: 1});
+      if (run.hull === "gull" && run.load === 0) add("glint", 2, {mark: 1});
+      if (signal || run.tool === "meter") add("filter", signal ? 2 : 4, {mark: 1, load: -1});
+      add("forego", 1);
+    } else if (run.leg === 2) {
+      add("shield", Math.max(1, (storm ? 4 : 3) - run.protection - Number(run.hull === "reef")),
+        {load: run.tool === "line" ? -2 : -1});
+      add("transmit", 1, {load: storm ? 2 : 1});
+      if (run.hull === "reef" && run.load >= 2) add("ground", 1, {load: -3});
+      if (stock) add("buoy", 2, {gain: 2, load: -Number(run.tool === "line")});
+      if (data.observation.receiver && run.marks === 2) add("calibrate", 2, {load: -3});
+    }
+  }
+
+  function actions(state) {
+    const run = state.undertow.active;
+    if (!run) return [];
+    const results = [];
+    const readings = state.frontier.revisit;
+    const reports = state.undertow.reports;
+    const rough = run.weather === "swell";
+    const tow = run.hull === "whale" || run.tool === "line";
+    const canDecode = readings.includes("drift-route") || reports.includes("signal") || run.signal || run.tool === "meter" || run.core === "lens";
+    const add = (id, cost, extra = {}) => {
+      const leg = run.leg + 1;
+      const fuel = Math.min(run.maxFuel, run.fuel - cost + (extra.gain ?? 0));
+      const load = Math.max(0, run.load + (extra.load ?? 0));
+      const needed = reserve(leg, load);
+      results.push({...extra, id, cost, fuel, load, needed, leg, enabled: extra.available !== false && cost <= run.fuel,
+        ...(run.kind === "observation" && {marks: run.marks + (extra.mark ?? 0)}),
+        danger: load >= 5 ? "load" : fuel < needed ? "fuel" : null});
+    };
+    if (run.kind === "observation" && (run.leg !== 1 || run.tool !== null)) {
+      observe(run, state.undertow, add);
+    } else if (run.leg === 0) {
+      const gain = run.relayGain + Number(readings.includes("drift-tide")) + Number(reports.includes("stock"));
+      const observedSignal = reports.includes("signal");
+      add("receive", 3, {gain, load: rough ? 2 : 1});
+      add("bypass", 2);
+      if (readings.includes("drift-route") || observedSignal) add("chart", 1, {signal: true, load: rough && !observedSignal ? 1 : 0});
+    } else if (run.leg === 1 && run.tool === null) {
+      for (const tool of TOOLS) results.push({id: tool, tool, enabled: true});
+    } else if (run.leg === 1) {
+      add("decode", 4, {available: canDecode, method: "decode"});
+      add("haul", 2, {load: tow ? 1 : 3, method: "haul"});
+      add("miss", 1);
+    } else if (run.leg === 2) {
+      const protection = run.protection + Number(run.hull === "reef");
+      add("shelter", Math.max(2, (rough ? 5 : 3) - protection));
+      add("sail", 1, {load: rough ? (tow ? 1 : 2) : 1});
+      if (readings.includes("drift-tide") || run.frame === "tide") add("tune", 2);
+      if (reports.includes("stock")) add("cache", 3, {gain: 2});
+    }
+    if (run.leg > 0) results.push({id: "return", cost: reserve(run.leg, run.load), enabled: run.fuel >= reserve(run.leg, run.load)});
+    else results.push({id: "abort", enabled: true});
+    return results;
+  }
+
+  function finish(state, safe) {
+    const data = state.undertow, run = data.active;
+    const observation = run.kind === "observation";
+    const agenda = observation ? data.observation : data;
+    const completed = safe && (observation ? observationComplete(run) : run.leg === 3 && run.method !== null);
+    const prior = agenda.records[run.weather];
+    const first = completed && prior === null;
+    const payout = first ? (observation ? OBSERVATION_PAY : PAY)[run.weather] : 0;
+    if (completed) {
+      if (!prior || run.fuel > prior.fuel || run.fuel === prior.fuel && run.load < prior.load) {
+        agenda.records[run.weather] = {fuel: run.fuel, load: run.load, ...(observation ? {} : {method: run.method})};
+      }
+      agenda.next = run.weather === "quiet" ? "swell" : "quiet";
+    }
+    const report = safe && run.leg >= 2 && run.dispatch ? reportFor(run.dispatch) : null;
+    if (report) data.reports.push(report);
+    data.last = {safe, completed, first, payout, report, weather: run.weather, fuel: run.fuel};
+    if (observation) Object.assign(data.last, {kind: "observation", marks: run.marks, load: run.load});
+    state.credits = Math.min(1e9, state.credits + payout);
+    data.active = null;
+  }
+
+  function act(state, id) {
+    const run = state.undertow.active;
+    const action = actions(state).find(entry => entry.id === id && entry.enabled);
+    if (!action) return false;
+    if (id === "abort") finish(state, false);
+    else if (id === "return") {
+      run.fuel -= action.cost;
+      finish(state, true);
+    } else if (action.tool) run.tool = action.tool;
+    else {
+      run.leg = action.leg;
+      run.fuel = action.fuel;
+      run.load = action.load;
+      if (action.signal) run.signal = true;
+      if (action.method) run.method = action.method;
+      if (action.marks !== undefined) run.marks = action.marks;
+      if (action.danger) finish(state, false);
+    }
+    return true;
+  }
+
+  const bounded = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+  function valid(state, performance, hulls) {
+    const data = state.undertow;
+    if (!data || !WEATHERS.includes(data.next) || !data.records || !Array.isArray(data.reports) ||
+        data.reports.length > REPORTS.length || new Set(data.reports).size !== data.reports.length ||
+        data.reports.some(report => !REPORTS.includes(report))) return false;
+    if (!WEATHERS.every(id => {
+      const record = data.records[id];
+      return record === null || (record && bounded(record.fuel, 27) && bounded(record.load, 4) && METHODS.includes(record.method));
+    }) || (data.records.swell || data.reports.length || data.next === "swell") && !data.records.quiet) return false;
+    const chart = data.observation;
+    if (!chart || !WEATHERS.includes(chart.next) || !chart.records || typeof chart.receiver !== "boolean" ||
+        !WEATHERS.every(id => {
+          const record = chart.records[id];
+          return record === null || observationUnlocked(state) && record && bounded(record.fuel, 27) && bounded(record.load, 2);
+        }) || (chart.next === "swell" || chart.records.swell || chart.receiver) && !chart.records.quiet) return false;
+    if ((data.records.quiet || data.last || data.active) && !unlocked(state)) return false;
+    const last = data.last;
+    if (last !== null && (!last || !WEATHERS.includes(last.weather) || !bounded(last.fuel, 27) ||
+        !["safe", "completed", "first"].every(key => typeof last[key] === "boolean") ||
+        (last.first && !last.completed) ||
+        (last.kind === "observation" ? !observationUnlocked(state) || !bounded(last.marks, 2) || !bounded(last.load, 6) ||
+          last.report !== null || last.completed && (!last.safe || !chart.records[last.weather] || last.marks !== 2 || last.load > 2) ||
+          last.payout !== (last.first ? OBSERVATION_PAY[last.weather] : 0) :
+          last.kind !== undefined || last.completed && (!last.safe || !data.records[last.weather]) ||
+          last.payout !== (last.first ? PAY[last.weather] : 0) ||
+          last.report !== null && (!last.safe || !data.reports.includes(last.report))))) return false;
+    const run = data.active;
+    if (run === null) return true;
+    const observation = run?.kind === "observation";
+    return !!run && last === null && run.rules === RULES && run.weather === (observation ? chart : data).next &&
+      !state.run && !state.frontier.active && !state.soundings.active &&
+      run.hull === state.hull && run.core === state.relicCore && run.frame === state.economy.fitted &&
+      ["maxFuel", "relayGain", "protection"].every(key => run[key] === performance[key]) &&
+      bounded(run.fuel, run.maxFuel) && bounded(run.leg, 3) && bounded(run.load, 4) && run.fuel >= reserve(run.leg, run.load) &&
+      (run.tool === null ? run.leg <= 1 : run.leg >= 1 && TOOLS.includes(run.tool)) &&
+      typeof run.signal === "boolean" &&
+      (observation ? observationUnlocked(state) && run.method === null && run.dispatch === null && !run.signal &&
+        run.support === state.frontier.support && bounded(run.marks, Math.min(run.leg, 2)) && (!run.leg || run.marks >= 1) :
+        run.kind === undefined && (run.method === null || run.leg >= 2 && METHODS.includes(run.method)) &&
+        (run.dispatch === null || dispatchChoices(state, hulls).includes(run.dispatch)));
+  }
+
+  const api = {WEATHERS, RECEIVER, OBSERVATION_PAY, fresh, observationFresh, unlocked, observationUnlocked, observationComplete, reserve, reportFor, dispatchChoices,
+    begin, canResearch, research, actions, act, valid};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTideUndertow = api;
+})(globalThis);
+
+;
+(function (root) {
+  "use strict";
+
+  const F = typeof module === "object" && module.exports ? require("./frontier") : root.StarTideFrontier;
+  const E = typeof module === "object" && module.exports ? require("./economy") : root.StarTideEconomy;
+  const C = typeof module === "object" && module.exports ? require("./soundings") : root.StarTideSoundings;
+  const U = typeof module === "object" && module.exports ? require("./undertow") : root.StarTideUndertow;
+  const VERSION = "0.22.0";
+  const SCHEMA = 20;
+  const AUDIO_DEFAULTS = Object.freeze({ music: 55, effects: 100, voice: 80 });
+  const COLS = 8;
+  const ROWS = 6;
+  const HOME = 33;
+  const STORAGE = "star-tide-save";
+  const SAVE_LIMIT = 256000;
+  const DAILY_RULESET = "daily-v1";
+  const DAILY_ACTION_LIMIT = 26;
+  const SIGNALS = [[27, 14], [10, 39], [44, 5]];
+  const FOLDED_SIGNALS = [SIGNALS[0], [19, 47], [28, 6]];
+  const FOLDS = [
+    null,
+    { clear: [7, 38, 45], storms: [[26, 1], [29, 2]] },
+    { clear: [2, 20, 45], storms: [[19, 0], [37, 1]] },
+  ];
+  const RESERVED_SIGNALS = new Set([...SIGNALS.flat(), ...FOLDED_SIGNALS.flat()]);
+  const CONSTELLATIONS = ["灯のゆりかご", "暁のしずく", "星を曳く舟", "双針の幻灯",
+    "遠雷を抱く鯨", "流星の手紙", "夜明けの羅針", "双灯の環"];
+  const PHASES = ["凪", "満潮", "引潮"];
+  const DAILY_TIERS = [25, 45, 65];
+  const dayFormat = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  const SECTORS = [
+    { name: "薄明の礁", unlock: 0, storms: 7, rule: "" },
+    { name: "玻璃の海", unlock: 3, storms: 10, rule: "凪に中継点へ入ると充電量＋3" },
+    { name: "夜明けの縁", unlock: 7, storms: 14, rule: "逆潮 · 凪、引潮、満潮の順に進行" },
+  ];
+  const UPGRADES = [
+    { id: "tank", name: "燃料タンク", info: "最大燃料が2増加", costs: [14, 30, 56] },
+    { id: "relay", name: "中継受電器", info: "中継点の充電量が1増加", costs: [16, 34, 60] },
+    { id: "hull", name: "位相装甲", info: "星嵐の追加消費が1減少", costs: [26, 58] },
+  ];
+  const CONTRACTS = {
+    gather: { name: "採集便", reward: 7, detail: "星片を7個集めて帰港" },
+    survey: { name: "測候便", reward: 8, detail: "中継点を2か所利用し、星片を3個集めて帰港" },
+    recover: { name: "遺物回収便", reward: 9, detail: "遺物を回収し、燃料を3残して帰港" },
+  };
+  const RELICS = [
+    ["凪のプリズム", "光を浴びると、星潮の止まった一瞬を映す。"],
+    ["古い航路針", "針の先は、もう存在しないはずの港を指している。"],
+    ["珊瑠の振子", "外から力を加えなくても、三拍子で揺れ続ける。"],
+    ["眠りのレンズ", "覗いた人にだけ、昔の星図が見えるという。"],
+    ["群青の標本", "深い青の内部に、小さな発光体が浮いている。"],
+    ["薄明の鐘", "鳴らしても無音だが、周囲の粒子が輪を描く。"],
+    ["星鯨の譜面", "紙片に刻まれた点列は、潮の満ち引きと同じ周期を持つ。"],
+    ["空の羅針盤", "三本の針が、別々の星潮の位相を追っている。"],
+    ["白環の種子", "殻の白い帯は、光を当てると少しずつ開く。"],
+    ["遠雷のレコード", "針を落とすたび、異なる雷鳴が記録される。"],
+    ["終端の硝子", "裏側から見ると、船が通る前の航路が残っている。"],
+    ["黎明の余韻", "持ち帰った夜にだけ、窓辺が淡く明るくなった。"],
+  ];
+  const RELIC_CORES = Object.freeze({ prism: 0, needle: 1, lens: 3, specimen: 4 });
+  const CORE_ACTION = -3;
+  const CORE_MOVE_BASE = -4;
+  const FRAME_BURN = -53;
+  const FRAME_REPACK = -54;
+  const FRAME_SKIP = -55;
+  const FRAME_COMPRESS = -56;
+  const FRAME_MOVE_BASE = -60;
+  const FRAME_SLIP_BASE = -110;
+  const RELAY_ACTION = -160;
+  const MIO_OUTFITS = {
+    original: () => true,
+    mechanic: state => state.relics.length >= 3,
+    observer: state => pinUnlocked(state),
+    gala: state => E.availableDecor(state, "gala", "outfit"),
+  };
+  const CABIN_LAMP_COST = 2;
+  const FIRST_MAP = [
+    ".2.aR.1c", "1b.+.c.R", "..2a.2+.", "c2..3b.2",
+    ".H2b+.cR", "1..2.2..",
+  ].join("");
+  const PROOF_MAPS = {
+    survey: ["....R...", "..+..b..", ".2.a..3.", "..c...a.", ".H23.+..", "..1...c."],
+    freight: ["....R...", "..+...b.", ".2.a..3.", "..3.a...", ".H223+..", "..2.b..."],
+    tide: ["..a...+.", "..+..c..", ".2.a..3.", "..2...R.", ".H2b.+..", "..3.b..."],
+  };
+  const DEEP_TERRAIN = {
+    survey: { 27: "a", 35: "b", 37: "a", 42: "3" },
+    freight: { 18: "3", 25: "2", 27: "3", 35: "c", 42: "b" },
+    tide: { 25: "b", 27: "c", 41: "a" },
+  };
+  const BADGES = [
+    { name: "初航の灯", detail: "探査を1回完了する", earned: state => state.charted >= 1 },
+    { name: "礁の向こう", detail: "探査を3回完了する", earned: state => state.charted >= 3 },
+    { name: "外縁の地図師", detail: "探査を7回完了する", earned: state => state.charted >= 7 },
+    { name: "積荷の名匠", detail: "一航海で星片を20個獲得する", earned: state => state.best >= 20 },
+    { name: "最後の一滴", detail: "星片か遺物を積み、燃料0で帰港する", earned: state => state.feats.lastDrop },
+    { name: "双星の回収", detail: "一航海で遺物を2点持ち帰る", earned: state => state.feats.doubleRelic },
+    { name: "星潮の蒐集家", detail: "遺物図鑑の12種をすべて集める", earned: state => state.relics.length === RELICS.length },
+    { name: "黎明のメダル", detail: "日替わりで65点以上を記録する", earned: state => state.feats.dailyGold },
+  ];
+  const HULLS = {
+    standard: { fuel: 18, relay: 4 },
+    gull: { fuel: 16, relay: 4, price: 24, charted: 1 },
+    crab: { fuel: 17, relay: 3, price: 40, relics: 3 },
+    whale: { fuel: 21, relay: 2, relayReport: 1 },
+    reef: { fuel: 16, relay: 3, price: 62, charted: 7 },
+    twin: { fuel: 17, relay: 4, deepConstellations: 1, flagshipRoutes: 1 },
+  };
+  const LIVERIES = {
+    standard: {},
+    amber: { charted: 1 },
+    violet: { relics: 3 },
+    nautilus: { survey: 3 },
+    caravan: { relics: 8 },
+    comet: { constellations: 3 },
+    reefguard: { reports: 2 },
+    starweave: { flagshipRoutes: 3 },
+  };
+
+  function hash(value) {
+    let result = 2166136261;
+    for (const char of String(value)) result = Math.imul(result ^ char.charCodeAt(0), 16777619);
+    return result >>> 0;
+  }
+
+  function random(seed) {
+    let state = seed;
+    return max => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return Math.floor(state / 4294967296 * max);
+    };
+  }
+
+  function mapFor(run) {
+    const cells = baseMap(run);
+    if (run.cache !== undefined) cells[run.cache] = { kind: "echo", value: 4 };
+    return cells;
+  }
+
+  function baseMap(run) {
+    if (run.seed === "first" || run.proof) {
+      let relic = 0;
+      const frame = run.proof && E.BRANCHES[run.proof.id].frame;
+      const layout = frame ? PROOF_MAPS[frame].join("") : FIRST_MAP;
+      return [...layout].map((symbol, index) => {
+        const char = (run.proof?.deep && DEEP_TERRAIN[frame][index]) || symbol;
+        if (char === "H") return { kind: "home" };
+        if (char === "+") return { kind: "relay" };
+        if (char === "R") return { kind: "relic", value: run.proof ? run.sector * 4 : relic++ };
+        if ("abc".includes(char)) return { kind: "storm", value: "abc".indexOf(char) };
+        if ("123".includes(char)) return { kind: "shard", value: Number(char) };
+        return { kind: "empty" };
+      });
+    }
+    const roll = random(hash(run.seed));
+    const cells = Array.from({ length: COLS * ROWS }, () => ({ kind: "empty" }));
+    cells[HOME] = { kind: "home" };
+    const nearby = [HOME - COLS, HOME + 1, HOME + COLS, HOME - 1];
+    cells[nearby.splice(roll(nearby.length), 1)[0]] = { kind: "shard", value: 2 };
+    cells[nearby.splice(roll(nearby.length), 1)[0]] = { kind: "shard", value: 1 };
+    const far = cells.map((_, index) => index).filter(index => distance(index, HOME) >= 3);
+    const relicIds = Array.from({ length: 4 }, (_, index) => run.sector * 4 + index);
+    for (let index = 0; index < 3; index++) {
+      cells[far.splice(roll(far.length), 1)[0]] = { kind: "relic", value: relicIds.splice(roll(relicIds.length), 1)[0] };
+    }
+    const middle = far.filter(index => distance(index, HOME) <= 5);
+    cells[middle.splice(roll(middle.length), 1)[0]] = { kind: "relay" };
+    const available = far.filter(index => cells[index].kind === "empty");
+    cells[available.splice(roll(available.length), 1)[0]] = { kind: "relay" };
+    const open = cells.map((_, index) => index).filter(index => cells[index].kind === "empty");
+    for (let index = 0; index < SECTORS[run.sector].storms; index++) {
+      const eligible = open.filter(position => distance(position, HOME) >= 2);
+      const position = eligible[roll(eligible.length)];
+      open.splice(open.indexOf(position), 1);
+      cells[position] = { kind: "storm", value: roll(3) };
+    }
+    for (let index = 0; index < 10; index++) {
+      cells[open.splice(roll(open.length), 1)[0]] = { kind: "shard", value: 1 + roll(3) };
+    }
+    if (run.expedition) {
+      const { leg, folded, echo } = run.expedition;
+      for (const index of SIGNALS.flat()) cells[index] = { kind: "empty" };
+      if (folded) {
+        const change = FOLDS[leg];
+        for (const index of change.clear) if (cells[index].kind === "storm") cells[index] = { kind: "empty" };
+        for (const [index, value] of change.storms) {
+          if (["empty", "shard"].includes(cells[index].kind)) cells[index] = { kind: "storm", value };
+        }
+      }
+      for (const [value, index] of expeditionSignals(run.expedition).entries()) cells[index] = { kind: "signal", value };
+      if (echo) cells[echo.index] = { kind: "echo", value: echo.fuel };
+    }
+    return cells;
+  }
+
+  function distance(a, b) {
+    return Math.abs(a % COLS - b % COLS) + Math.abs(Math.floor(a / COLS) - Math.floor(b / COLS));
+  }
+
+  function coordinate(index) {
+    return String.fromCharCode(65 + Math.floor(index / COLS)) + (index % COLS + 1);
+  }
+
+  function neighbor(index, dx, dy) {
+    const x = index % COLS + dx;
+    const y = Math.floor(index / COLS) + dy;
+    return x < 0 || x >= COLS || y < 0 || y >= ROWS ? -1 : y * COLS + x;
+  }
+
+  function fresh() {
+    return {
+      schema: SCHEMA, credits: 0, relics: [], sorties: 0, returns: 0, best: 0,
+      charted: 0, contracts: { gather: 0, survey: 0, recover: 0 }, daily: {},
+      feats: { lastDrop: false, doubleRelic: false, dailyGold: false },
+      livery: "standard", hull: "standard", hullPurchases: [],
+      expedition: freshExpedition(), navigator: "full", mioPin: false,
+      technique: false, music: false, voiceEnabled: false, audioLevels: { ...AUDIO_DEFAULTS },
+      relicCore: null, fragments: 0, mioOutfit: "original", cabinLamp: false, frontier: F.fresh(), economy: E.fresh(), soundings: C.fresh(), undertow: U.fresh(),
+      upgrades: { tank: 0, relay: 0, hull: 0 }, sound: true, run: null, last: null,
+    };
+  }
+
+  function freshExpedition() {
+    return { sector: 0, choices: [], echo: null, records: [], revision: 2 };
+  }
+
+  function expeditionSignals({ leg, folded }) {
+    return (folded ? FOLDED_SIGNALS : SIGNALS)[leg];
+  }
+
+  function isFolded(revision, signal) {
+    return revision === 2 && signal === 1;
+  }
+
+  function echoFor(expedition, signal) {
+    return { index: expedition.anchor ?? expeditionSignals(expedition)[signal], fuel: signal === 0 ? 2 : 6 };
+  }
+
+  function expeditionForecast(run, candidate = 0) {
+    const current = run?.expedition;
+    if (!current || current.leg === 2 || !integer(candidate, 0, 1)) return null;
+    const signal = current.signal ?? candidate;
+    const leg = current.leg + 1;
+    const folded = isFolded(current.revision, signal);
+    const echo = echoFor(current, signal);
+    const expedition = { leg, folded, echo };
+    const storms = folded ? FOLDS[leg].storms.map(([index]) => index)
+      .filter(index => !FOLDS[leg].clear.includes(index) && index !== echo.index) : [];
+    const map = storms.length ? mapFor({ ...run, expedition }) : [];
+    return { signal, folded, echo, signals: expeditionSignals(expedition), storms: storms.filter(index => map[index].kind === "storm") };
+  }
+
+  function pinUnlocked(state) {
+    return state.expedition.records.some(record => record.slice(2).includes("1"));
+  }
+
+  function beginExpedition(state, sector = state.expedition.sector) {
+    const journey = state.expedition;
+    const leg = journey.choices.length;
+    if (atSea(state) || !integer(sector, 0, Math.min(2, journey.records.length)) || (leg > 0 && sector !== journey.sector)) return false;
+    journey.sector = sector;
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `expedition-v1-${sector}`, sector, null);
+    state.run.expedition = { leg, revision: journey.revision, folded: isFolded(journey.revision, journey.choices.at(-1)),
+      echo: journey.echo, anchor: null, signal: null };
+    state.last = null;
+    return true;
+  }
+
+  function constellation(choices) {
+    return CONSTELLATIONS[Number.parseInt(choices, 2)];
+  }
+
+  function markEcho(state) {
+    const run = state.run;
+    if (!run?.expedition || run.expedition.leg === 2 || !canMarkEcho(run)) {
+      return { ok: false, message: "港から2マス以上離れた空域・星片マスに刻めます。" };
+    }
+    const index = run.position;
+    run.expedition.anchor = index;
+    append(run, `${coordinate(index)}に航跡を刻みました。`);
+    return { ok: true, kind: "mark" };
+  }
+
+  function canMarkEcho(run) {
+    if (!run.expedition || run.expedition.leg === 2 || distance(run.position, HOME) < 2 ||
+        run.expedition.anchor === run.position || reservedForExpedition(run.expedition.revision, run.position)) return false;
+    return ["empty", "shard"].includes(mapFor(run)[run.position].kind);
+  }
+
+  function reservedForExpedition(revision, index) {
+    return revision === 2 ? RESERVED_SIGNALS.has(index) : SIGNALS.some(pair => pair.includes(index));
+  }
+
+  function isContract(value) {
+    return value === null || (typeof value === "string" && Object.hasOwn(CONTRACTS, value));
+  }
+
+  function begin(state, sector = 0, contract = null) {
+    if (atSea(state) || !SECTORS[sector] || state.charted < SECTORS[sector].unlock || !isContract(contract)) return false;
+    const seed = state.sorties === 0 ? "first" : `voyage-${state.sorties}-${sector}`;
+    state.run = makeRun(state.upgrades, seed, sector, contract, null, state.hull);
+    if (seed !== "first") state.run.rules = 2;
+    equipForLaunch(state);
+    state.sorties++;
+    state.last = null;
+    return true;
+  }
+
+  function equipForLaunch(state) {
+    const run = state.run;
+    if (state.relicCore) run.core = { id: state.relicCore, used: false };
+    else if (state.technique && state.expedition.records.length) run.reversal = true;
+    const id = state.economy.fitted;
+    if (!id) return;
+    const program = state.economy.programs[id];
+    run.frame = { id, level: state.economy.frames[id], used: null, found: false, storm: false,
+      index: id === "survey" ? beaconFor(run) : null };
+    if (program) Object.assign(run.frame, { program, extra: program === "spectral" ? secondBeacon(run) : null,
+      extraFound: false, distant: false, net: 0 });
+  }
+
+  function beginProof(state, id, deep = false) {
+    if (!E.canProve(state, id, deep) || !E.mountBranch(state, id)) return false;
+    const sector = Object.keys(E.FRAMES).indexOf(E.BRANCHES[id].frame);
+    state.run = makeRun(state.upgrades, `proof-${E.proofKey(id, deep)}`, sector, null);
+    state.run.proof = { id, deep };
+    equipForLaunch(state);
+    state.sorties++;
+    state.last = null;
+    return true;
+  }
+
+  function shipPerformance(upgrades, hull = "standard") {
+    const base = HULLS[hull];
+    return { maxFuel: base.fuel + 2 * upgrades.tank, relayGain: base.relay + upgrades.relay, protection: upgrades.hull };
+  }
+
+  function atSea(state) { return !!(state.run || state.frontier.active || state.soundings?.active || state.undertow?.active); }
+
+  function beginSoundings(state) { return C.begin(state, shipPerformance(state.upgrades, state.hull)); }
+
+  function ownedHulls(state) { return Object.keys(HULLS).filter(id => ownsHull(state, id)); }
+
+  function beginUndertow(state, dispatch = null) {
+    return U.begin(state, shipPerformance(state.upgrades, state.hull), ownedHulls(state), dispatch);
+  }
+
+  function beginObservation(state) {
+    return U.begin(state, shipPerformance(state.upgrades, state.hull), ownedHulls(state), null, true);
+  }
+
+  function makeRun(upgrades, seed, sector, contract, day = null, hull = "standard") {
+    const { maxFuel, relayGain, protection } = shipPerformance(upgrades, hull);
+    return {
+      seed, sector, contract, day, actions: day ? [] : null, rules: day ? 0 : 1,
+      ...(hull !== "standard" && { hull }),
+      position: HOME, fuel: maxFuel, maxFuel, turn: 0, cargo: 0,
+      relics: [], used: [], trail: [HOME], relayGain,
+      protection, logs: [{ text: "灯台港から出航しました。", kind: "info" }],
+    };
+  }
+
+  function dailyDate(date = new Date()) {
+    const parts = Object.fromEntries(dayFormat.formatToParts(date).map(part => [part.type, part.value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+
+  function isDay(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const at = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(at.valueOf()) && at.toISOString().slice(0, 10) === value;
+  }
+
+  function dailySector(day) {
+    return hash(day) % SECTORS.length;
+  }
+
+  function beginDaily(state, day = dailyDate()) {
+    if (atSea(state) || !isDay(day)) return false;
+    const sector = dailySector(day);
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `daily-${day}`, sector, null, day);
+    const record = state.daily[day] ?? { attempts: 0, finishes: 0, score: 0, turns: null, replay: null };
+    record.attempts++;
+    state.daily[day] = record;
+    const history = Object.keys(state.daily).sort().filter(key => key !== day);
+    if (history.length >= 365) for (const key of history.slice(0, history.length - 364)) delete state.daily[key];
+    state.last = null;
+    return true;
+  }
+
+  function beginWeekly(state, day, today = dailyDate()) {
+    if (atSea(state) || !E.isWeek(day) || !isDay(today) || day > today) return false;
+    state.run = makeRun({ tank: 0, relay: 0, hull: 0 }, `daily-${day}`, dailySector(day), null, day);
+    state.run.weekly = true;
+    state.run.actions = null;
+    state.last = null;
+    return true;
+  }
+
+  function dailyScore(run) {
+    if (!run.cargo && !run.relics.length) return 0;
+    return Math.max(0, 3 * run.cargo + 12 * run.relics.length + run.fuel - run.turn);
+  }
+
+  function dailyTier(score) {
+    return DAILY_TIERS.filter(threshold => score >= threshold).length;
+  }
+
+  function equipLivery(state, id) {
+    if (!hasLivery(state, id)) return false;
+    state.livery = id;
+    return true;
+  }
+
+  function hasLivery(state, id) {
+    return typeof id === "string" && Object.hasOwn(LIVERIES, id) && E.meetsRequirements(state, LIVERIES[id]);
+  }
+
+  function ownsHull(state, id) {
+    return Object.hasOwn(HULLS, id) && (HULLS[id].price ? state.hullPurchases.includes(id) : E.meetsRequirements(state, HULLS[id]));
+  }
+
+  function equipHull(state, id) {
+    if (atSea(state) || !ownsHull(state, id)) return false;
+    state.hull = id;
+    return true;
+  }
+
+  function canInstallHullWork(state, id) { return F.canInstall(state, id, ownsHull(state, id)); }
+  function installHullWork(state, id) { return F.install(state, id, ownsHull(state, id)); }
+
+  function buyHull(state, id) {
+    if (atSea(state) || !Object.hasOwn(HULLS, id)) return false;
+    const hull = HULLS[id];
+    if (!hull.price || ownsHull(state, id) || state.credits < hull.price || !E.meetsRequirements(state, hull)) return false;
+    state.credits -= hull.price;
+    state.hullPurchases.push(id);
+    state.hull = id;
+    return true;
+  }
+
+  function equipCore(state, id) {
+    if (atSea(state)) return false;
+    if (id === "reversal" && !state.expedition.records.length) return false;
+    if (id !== null && id !== "reversal" && !hasCore(state, id)) return false;
+    state.technique = id === "reversal";
+    state.relicCore = state.technique ? null : id;
+    return true;
+  }
+
+  function hasCore(state, id) {
+    return typeof id === "string" && Object.hasOwn(RELIC_CORES, id) && state.relics.includes(RELIC_CORES[id]);
+  }
+
+  function equipOutfit(state, id) {
+    if (!Object.hasOwn(MIO_OUTFITS, id) || !MIO_OUTFITS[id](state)) return false;
+    state.mioOutfit = id;
+    return true;
+  }
+
+  function buildCabinLamp(state) {
+    if (atSea(state) || state.cabinLamp || state.fragments < CABIN_LAMP_COST) return false;
+    state.fragments -= CABIN_LAMP_COST;
+    state.cabinLamp = true;
+    return true;
+  }
+
+  function earnedBadges(state) {
+    return BADGES.flatMap((badge, index) => badge.earned(state) ? [index] : []);
+  }
+
+  function append(run, text, kind = "info") {
+    run.logs.unshift({ text, kind });
+    run.logs.length = Math.min(8, run.logs.length);
+  }
+
+  function phaseStep(run) {
+    return run.rules >= 1 && run.sector === 2 ? 2 : 1;
+  }
+
+  function phase(run) {
+    const step = phaseStep(run);
+    const held = run.core?.id === "needle" && run.core.used ? step : 0;
+    const frame = run.frame?.used === "hold" ? -step : ["skip", "slip"].includes(run.frame?.used) ? step : 0;
+    return (run.turn * step + (run.expedition?.leg ?? 0) + (run.hull === "twin" ? 1 : 0) +
+      (run.reversal === false ? step : 0) - held + frame) % PHASES.length;
+  }
+
+  function nextPhase(run, current = phase(run)) {
+    return (current + phaseStep(run)) % PHASES.length;
+  }
+
+  function cost(run, cell, arrival = nextPhase(run)) {
+    if (cell.kind !== "storm") return 1;
+    if (run.hull === "reef") return cell.value === arrival ? 2 - run.protection : 2;
+    return cell.value === arrival ? 3 - run.protection : 1;
+  }
+
+  function waitCost(run) {
+    return run.hull === "gull" && !run.hullUsed ? 0 : 1;
+  }
+
+  function recharge(run, arrival) {
+    return run.relayGain + (run.rules >= 1 && run.sector === 1 && arrival === 0 ? 3 : 0);
+  }
+
+  function supply(run, cell, arrival) {
+    return cell.kind === "echo" ? cell.value : recharge(run, arrival);
+  }
+
+  function relayPreview(run) {
+    if (run?.rules !== 2 || run.used.includes(run.position) || mapFor(run)[run.position].kind !== "relay") return null;
+    const current = phase(run);
+    return {gain: Math.min(recharge(run, current), run.maxFuel - run.fuel), next: nextPhase(run, current)};
+  }
+
+  function chargeRelay(state) {
+    const run = state.run;
+    const forecast = relayPreview(run);
+    if (!forecast?.gain) return {ok: false, message: "未使用の中継点で、燃料に空きがあるときに受電できます。"};
+    run.used.push(run.position);
+    run.fuel += forecast.gain;
+    run.turn++;
+    append(run, `中継点から燃料を ${forecast.gain} 受電し、位相を「${PHASES[forecast.next]}」に進めました。`, "relay");
+    return {ok: true, kind: "relay"};
+  }
+
+  function canGuard(from, to, terrain, arrival) {
+    return distance(to, HOME) < distance(from, HOME) && terrain.kind === "storm" && terrain.value === arrival;
+  }
+
+  function coreTargets(run) {
+    const id = run?.core?.used === false && run.core.id;
+    if (id !== "needle" && id !== "lens") return [];
+    return mapFor(run).flatMap((cell, index) => {
+      if (distance(run.position, index) !== 1) return [];
+      if (id === "needle") return canGuard(run.position, index, cell, nextPhase(run)) ? [index] : [];
+      return run.fuel > 1 && cell.kind === "shard" && !run.used.includes(index) ? [index] : [];
+    });
+  }
+
+  function canDrawReserve(cell, used, fuel, maxFuel, tide) {
+    return cell.kind === "relay" && used && fuel <= maxFuel - 2 && tide === 0;
+  }
+
+  function coreAvailable(run) {
+    if (run?.core?.used !== false) return false;
+    if (run.core.id === "prism") return true;
+    if (run.core.id === "specimen") {
+      return canDrawReserve(mapFor(run)[run.position], run.used.includes(run.position), run.fuel, run.maxFuel, phase(run));
+    }
+    return coreTargets(run).length > 0;
+  }
+
+  function beaconFor(run) {
+    if (run.proof) return 28;
+    const map = mapFor(run);
+    const pick = map.flatMap((cell, index) => cell.kind === "empty" && distance(index, HOME) >= 3 && distance(index, HOME) <= 5 ? [index] : []);
+    return pick.length ? pick[hash(`${run.seed}-beacon`) % pick.length] : map.findIndex(cell => cell.kind === "shard");
+  }
+
+  function secondBeacon(run) {
+    if (run.proof) return 43;
+    const first = beaconFor(run);
+    const map = baseMap(run);
+    const pick = map.flatMap((cell, index) => cell.kind === "empty" && index !== first && distance(index, HOME) >= 3 ? [index] : []);
+    return pick.length ? pick[hash(`${run.seed}-spectral`) % pick.length] : null;
+  }
+
+  function visibleBeacons(run) {
+    const frame = run?.frame;
+    if (frame?.used !== "survey") return [];
+    return [!frame.found ? frame.index : null, !frame.extraFound ? frame.extra : null].filter(Number.isInteger);
+  }
+
+  function remoteBeacon(run) {
+    const limit = run.frame.program === "lenslink" ? 2 : 1;
+    return visibleBeacons(run).find(index => distance(run.position, index) <= limit);
+  }
+
+  function neighboringShards(run) {
+    return mapFor(run).flatMap((cell, index) => cell.kind === "shard" && !run.used.includes(index) &&
+      distance(run.position, index) === 1 ? [{ index, value: cell.value }] : []);
+  }
+
+  function holdFuel(run, cell, current, arrival) {
+    if (run.frame?.program === "bracket" && run.core?.id === "prism" && cell.kind === "storm" && cell.value === arrival) return 0;
+    return cost(run, cell, current);
+  }
+
+  function frameMoveCost(run, cell, id) {
+    const arrival = nextPhase(run);
+    return id === "hold" ? holdFuel(run, cell, phase(run), arrival) : cost(run, cell, nextPhase(run, arrival));
+  }
+
+  function compressedFuel(run) {
+    return run.core?.id === "specimen" ? 4 : 3;
+  }
+
+  function freightOptions(run, fuel) {
+    if (fuel >= run.maxFuel) return [];
+    return [...(run.cargo >= 3 ? ["burn"] : []), ...(run.frame.level === 2 && run.cargo >= 2 ? ["repack"] : []),
+      ...(run.frame.program === "recycler" && run.cargo >= 4 ? ["compress"] : [])];
+  }
+
+  function frameOptions(run) {
+    if (!run?.frame) return [];
+    const { id, level, used, program } = run.frame;
+    if (id === "survey") {
+      if (!used) return run.fuel > 1 ? ["survey"] : [];
+      const free = program === "lenslink" && run.core?.id === "lens";
+      return level === 2 && (free || run.fuel > 1) && remoteBeacon(run) !== undefined ? ["remote"] : [];
+    }
+    if (used) return [];
+    if (id === "freight") return [...(run.position !== HOME ? freightOptions(run, run.fuel) : []),
+      ...(program === "catchnet" && run.fuel > 1 && neighboringShards(run).length ? ["net"] : [])];
+    return ["hold", ...(level === 2 && run.fuel > 1 ? ["skip"] : []), ...(program === "slip" ? ["slip"] : [])];
+  }
+
+  function collectBeacon(run, index) {
+    if (run.frame.index === index) run.frame.found = true;
+    else run.frame.extraFound = true;
+    run.cargo += 3;
+    append(run, "漂流標識を回収。星片を3個積み込みました。", "shard");
+  }
+
+  function canDeployCache(state) {
+    const run = state.run;
+    return !!run && !run.day && !run.expedition && state.economy.trials.length > 0 && run.cache === undefined &&
+      run.fuel > 1 && distance(run.position, HOME) >= 2 && state.credits >= E.BEACON_COST &&
+      mapFor(run)[run.position].kind === "empty" && run.frame?.index !== run.position && run.frame?.extra !== run.position;
+  }
+
+  function deployCache(state) {
+    if (!canDeployCache(state)) return { ok: false, message: "補給標は灯台港から2マス以上離れた空域に設置できます。" };
+    const run = state.run;
+    state.credits -= E.BEACON_COST;
+    run.cache = run.position;
+    run.turn++;
+    run.fuel--;
+    append(run, "補給標を設置しました。戻って踏むと一度だけ燃料を4補給できます。", "relay");
+    return { ok: true, kind: "relay" };
+  }
+
+  function contractProgress(run) {
+    if (!run.contract) return null;
+    if (run.contract === "gather") return { done: run.cargo >= 7, summary: `星片 ${run.cargo} / 7` };
+    if (run.contract === "recover") {
+      return { done: run.relics.length > 0 && run.fuel >= 3, summary: `遺物 ${run.relics.length} / 1 · 帰港時に燃料3` };
+    }
+    const map = mapFor(run);
+    const relays = run.used.filter(index => map[index].kind === "relay").length;
+    return { done: relays >= 2 && run.cargo >= 3, summary: `中継点 ${relays} / 2 · 星片 ${run.cargo} / 3` };
+  }
+
+  function recoveryTarget(run) {
+    if (run.contract !== "recover" || run.relics.length > 0) return null;
+    let target = null;
+    let bestDistance = Infinity;
+    for (const [index, cell] of mapFor(run).entries()) {
+      if (cell.kind !== "relic" || run.used.includes(index)) continue;
+      const totalDistance = distance(run.position, index) + distance(index, HOME);
+      if (totalDistance >= bestDistance) continue;
+      bestDistance = totalDistance;
+      target = index;
+    }
+    return target;
+  }
+
+  function returnRoute(run, minimumFuel = 0) {
+    if (run.position === HOME) {
+      return run.fuel >= minimumFuel ? { steps: [HOME], fuel: run.fuel, relays: 0 } : null;
+    }
+    const map = mapFor(run);
+    const relays = map.flatMap((cell, index) => ["relay", "echo"].includes(cell.kind) && !run.used.includes(index) ? [index] : []);
+    const abilityBit = 1 << relays.length;
+    const frameBit = abilityBit << 1;
+    const hullBit = frameBit << 1;
+    const core = run.core?.used === false ? run.core.id : null;
+    const frame = run.frame?.used === null ? run.frame : null;
+    const point = { index: run.position, phase: phase(run), fuel: run.fuel, mask: 0, previous: null, depth: 0 };
+    const keyOf = point => (point.mask * PHASES.length + point.phase) * map.length + point.index;
+    const richest = new Map([[keyOf(point), point.fuel]]);
+    const queue = [point];
+    let best = null;
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const current = queue[cursor];
+      if (best && current.depth > best.depth) break;
+      if (current.index === HOME) {
+        if (current.fuel >= minimumFuel && (!best || current.fuel > best.fuel)) best = current;
+        continue;
+      }
+      if (best) continue;
+      const arrival = nextPhase(run, current.phase);
+      const targets = [neighbor(current.index, 0, -1), neighbor(current.index, -1, 0),
+        neighbor(current.index, 1, 0), neighbor(current.index, 0, 1), current.index];
+      const moored = relays.indexOf(current.index);
+      if (frame && !(current.mask & frameBit)) {
+        if (frame.id === "freight") {
+          targets.push(...freightOptions(run, current.fuel).map(id => id === "burn" ? FRAME_BURN : id === "repack" ? FRAME_REPACK : FRAME_COMPRESS));
+        }
+        if (frame.id === "tide") {
+          const near = targets.filter(index => index >= 0 && index !== current.index);
+          targets.push(...near.map(index => FRAME_MOVE_BASE - index));
+          if (frame.program === "slip") targets.push(...near.map(index => FRAME_SLIP_BASE - index));
+          if (frame.level === 2) targets.push(FRAME_SKIP);
+        }
+      }
+      if (!(current.mask & abilityBit)) {
+        if (run.reversal === true) targets.push(-2);
+        const relay = relays.indexOf(current.index);
+        const spentRelay = run.used.includes(current.index) || (relay >= 0 && !!(current.mask & (1 << relay)));
+        if (core === "prism" || (core === "specimen" && canDrawReserve(map[current.index],
+          spentRelay, current.fuel, run.maxFuel, current.phase))) {
+          targets.push(CORE_ACTION);
+        }
+        if (core === "needle") {
+          targets.push(...targets.filter(index => index >= 0 && canGuard(current.index, index, map[index], arrival))
+            .map(index => CORE_MOVE_BASE - index));
+        }
+      }
+      if (run.rules === 2 && moored >= 0 && map[current.index].kind === "relay" &&
+          !(current.mask & (1 << moored)) && current.fuel < run.maxFuel) targets.push(RELAY_ACTION);
+      for (const target of targets) {
+        if (target === -1) continue;
+        const charging = target === RELAY_ACTION;
+        const slipping = target <= FRAME_SLIP_BASE && !charging;
+        const holding = target <= FRAME_MOVE_BASE && !slipping && !charging;
+        const guard = target <= CORE_MOVE_BASE && target >= CORE_MOVE_BASE - (COLS * ROWS - 1);
+        const reverse = target === -2;
+        const activate = target === CORE_ACTION;
+        const burn = target === FRAME_BURN || target === FRAME_REPACK || target === FRAME_COMPRESS;
+        const skip = target === FRAME_SKIP;
+        const index = slipping ? FRAME_SLIP_BASE - target : holding ? FRAME_MOVE_BASE - target : guard ? CORE_MOVE_BASE - target :
+          reverse || activate || burn || skip || charging ? current.index : target;
+        const waiting = index === current.index;
+        const movePhase = slipping ? nextPhase(run, arrival) : holding || guard ? current.phase : arrival;
+        const freeWait = target === current.index && waitCost(run) === 0 && !(current.mask & hullBit);
+        const required = charging ? -recharge(run, current.phase) :
+          burn ? (target === FRAME_COMPRESS ? -compressedFuel(run) : target === FRAME_BURN ? -2 : -1) :
+          activate ? (core === "specimen" ? -2 : 0) : reverse || freeWait ? 0 : waiting || guard ? 1 :
+            holding ? holdFuel(run, map[index], current.phase, arrival) : cost(run, map[index], movePhase);
+        if (required > current.fuel) continue;
+        let fuel = Math.min(run.maxFuel, current.fuel - required);
+        let mask = current.mask;
+        if (guard || reverse || activate) mask |= abilityBit;
+        if (holding || slipping || burn || skip) mask |= frameBit;
+        if (freeWait) mask |= hullBit;
+        if (charging) mask |= 1 << moored;
+        const relay = waiting ? -1 : relays.indexOf(index);
+        if (relay >= 0 && !(mask & (1 << relay)) && (run.rules !== 2 || map[index].kind === "echo" || !fuel)) {
+          mask |= 1 << relay;
+          fuel = Math.min(run.maxFuel, fuel + supply(run, map[index], movePhase));
+        }
+        if (!fuel && index !== HOME) continue;
+        const targetPhase = skip ? nextPhase(run, arrival) : reverse ? (current.phase + PHASES.length - phaseStep(run)) % PHASES.length : movePhase;
+        const action = target <= -2 ? target : waiting ? -1 : index;
+        const next = { index, phase: targetPhase, fuel, mask, previous: current, depth: current.depth + 1, action };
+        const key = keyOf(next);
+        if (richest.has(key) && richest.get(key) >= fuel) continue;
+        richest.set(key, fuel);
+        queue.push(next);
+      }
+    }
+    if (!best) return null;
+    const steps = [];
+    const actions = [];
+    for (let next = best; next; next = next.previous) {
+      steps.push(next.index);
+      if (next.previous) actions.push(next.action);
+    }
+    const relayCount = relays.filter((_, index) => best.mask & (1 << index)).length;
+    const route = { steps: steps.reverse(), fuel: best.fuel, relays: relayCount };
+    if (actions.some(action => action <= -2)) route.actions = actions.reverse();
+    return route;
+  }
+
+  function closeDaily(state, success) {
+    const run = state.run;
+    const prior = earnedBadges(state);
+    const score = success ? dailyScore(run) : 0;
+    const record = state.daily[run.day];
+    if (success) {
+      record.finishes++;
+      if (dailyTier(score) === DAILY_TIERS.length) state.feats.dailyGold = true;
+      const tied = score === record.score && run.turn === record.turns;
+      if (record.turns === null || score > record.score || (score === record.score && run.turn < record.turns) ||
+          (tied && record.replay === null && run.actions)) {
+        record.score = score;
+        record.turns = run.turn;
+        record.replay = run.actions ? { rules: DAILY_RULESET, day: run.day, actions: run.actions.slice() } : null;
+      }
+    }
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout: 0, newRelics: [],
+      sector: run.sector, contract: null, bonus: 0, day: run.day, score, qualified: null,
+      badges: earnedBadges(state).filter(id => !prior.includes(id)) };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function closeRun(state, success) {
+    const run = state.run;
+    if (run.proof) {
+      const met = success && E.meetsProof(run);
+      const key = E.proofKey(run.proof.id, run.proof.deep);
+      const first = met && !state.economy.proofs.includes(key);
+      if (first) state.economy.proofs.push(key);
+      const payout = first ? (run.proof.deep ? 26 : 16) : 0;
+      state.credits = Math.min(1e9, state.credits + payout);
+      state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics: [], sector: run.sector, contract: null, bonus: 0,
+        day: null, score: 0, qualified: null, badges: [], proof: { ...run.proof, met, first } };
+      state.run = null;
+      return { ok: true, ended: true, kind: success ? "home" : "loss" };
+    }
+    if (run.weekly) {
+      const met = success && E.meetsWeek(run, run.used.filter(index => mapFor(run)[index].kind === "relay").length);
+      const first = met && state.economy.weeks.length < 5200 && !state.economy.weeks.includes(run.day);
+      if (first) state.economy.weeks.push(run.day);
+      state.last = { success, turns: run.turn, cargo: run.cargo, payout: 0, newRelics: [], sector: run.sector,
+        contract: null, bonus: 0, day: run.day, score: success ? dailyScore(run) : 0, qualified: null,
+        badges: [], weekly: { met, first } };
+      state.run = null;
+      return { ok: true, ended: true, kind: success ? "home" : "loss" };
+    }
+    if (run.day) return closeDaily(state, success);
+    if (run.expedition) return closeExpedition(state, success);
+    const prior = earnedBadges(state);
+    const newRelics = success ? run.relics.filter(id => !state.relics.includes(id)) : [];
+    const duplicates = success ? run.relics.length - newRelics.length : 0;
+    const bonus = success && contractProgress(run)?.done ? CONTRACTS[run.contract].reward : 0;
+    const trial = success ? E.awardTrial(state, run) : 0;
+    const payout = success ? run.cargo + 4 * duplicates + bonus + trial : 0;
+    const qualified = success && (run.cargo >= 6 || run.relics.length > 0 || bonus > 0);
+    if (success) {
+      state.returns++;
+      if (qualified) state.charted++;
+      if (bonus) state.contracts[run.contract]++;
+      state.credits = Math.min(1e9, state.credits + payout);
+      state.fragments = Math.min(999, state.fragments + duplicates);
+      state.relics.push(...newRelics);
+      state.best = Math.max(state.best, payout);
+      if (!run.fuel && (run.cargo || run.relics.length)) state.feats.lastDrop = true;
+      if (run.relics.length >= 2) state.feats.doubleRelic = true;
+    }
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics, sector: run.sector,
+      contract: run.contract, bonus, day: null, score: 0, qualified, fragments: duplicates, trial, trip: state.sorties, frame: run.frame?.id ?? null,
+      badges: earnedBadges(state).filter(id => !prior.includes(id)) };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function closeExpedition(state, success) {
+    const run = state.run;
+    const { leg, signal, anchor } = run.expedition;
+    const journey = state.expedition;
+    const delivered = success && signal !== null;
+    const newRelics = success ? run.relics.filter(id => !state.relics.includes(id)) : [];
+    const duplicates = success ? run.relics.length - newRelics.length : 0;
+    const payout = success ? run.cargo + 4 * duplicates : 0;
+    let discovery = null;
+    if (delivered) {
+      journey.choices.push(signal);
+      if (leg === 2) {
+        const pattern = journey.choices.join("");
+        const id = `${run.sector}-${pattern}`;
+        if (!journey.records.includes(id)) journey.records.push(id);
+        discovery = constellation(pattern);
+        journey.choices = [];
+        journey.echo = null;
+        journey.revision = 2;
+      } else {
+        journey.echo = echoFor(run.expedition, signal);
+      }
+    }
+    state.credits += payout;
+    state.fragments = Math.min(999, state.fragments + duplicates);
+    state.relics.push(...newRelics);
+    state.last = { success, turns: run.turn, cargo: run.cargo, payout, newRelics, sector: run.sector,
+      contract: null, bonus: 0, day: null, score: 0, qualified: null, badges: [], fragments: duplicates,
+      expedition: { leg, delivered, signal, discovery } };
+    state.run = null;
+    return { ok: true, ended: true, kind: success ? "home" : "loss" };
+  }
+
+  function move(state, index, guard = false, maneuver = null) {
+    const run = state.run;
+    if (!run || !Number.isInteger(index) || index < 0 || index >= COLS * ROWS || distance(run.position, index) !== 1) {
+      return { ok: false, message: "上下左右のマスを選んでください。" };
+    }
+    const cell = mapFor(run)[index];
+    const arrival = nextPhase(run);
+    if (guard && (run.core?.id !== "needle" || run.core.used || !canGuard(run.position, index, cell, arrival))) {
+      return { ok: false, message: "港に近づく方向の、次の位相で荒れる星嵐を選んでください。" };
+    }
+    if (maneuver && !["hold", "slip"].some(id => id === maneuver && frameOptions(run).includes(id))) {
+      return { ok: false, message: "この航海では改装航法を使えません。" };
+    }
+    const required = guard ? 1 : maneuver ? frameMoveCost(run, cell, maneuver) : cost(run, cell, arrival);
+    if (required > run.fuel) return { ok: false, message: "このマスに進む燃料が足りません。" };
+    if (guard) {
+      run.core.used = true;
+      append(run, "古い航路針に沿って星嵐を通過。燃料1、位相はそのまま。", "info");
+    }
+    if (maneuver) {
+      run.frame.used = maneuver;
+      run.frame.storm = cell.kind === "storm" && cell.value === arrival;
+      append(run, maneuver === "hold" ? "操潮船で今の位相を保ったまま進みました。" : "転潮航法で位相を二つ進めて移動しました。");
+    }
+    run.fuel -= required;
+    run.turn++;
+    run.position = index;
+    run.trail.push(index);
+    run.actions?.push(index);
+    let kind = "move";
+    if (!run.used.includes(index)) {
+      if (cell.kind === "shard") {
+        const amount = collectShards(run, cell.value);
+        append(run, `星片を ${amount} 個回収しました。`, "shard");
+        kind = "shard";
+      }
+      if (cell.kind === "relic") {
+        run.relics.push(cell.value);
+        append(run, `「${RELICS[cell.value][0]}」を発見しました。`, "relic");
+        kind = "relic";
+      }
+      if (cell.kind === "relay" && run.rules === 2 && run.fuel) {
+        append(run, "未使用の中継点。ここで受電するか、帰りのために残せます。");
+      } else if (cell.kind === "relay" || cell.kind === "echo") {
+        const available = supply(run, cell, phase(run));
+        const regained = Math.min(available, run.maxFuel - run.fuel);
+        run.fuel += regained;
+        const event = cell.kind === "echo" ? (run.cache === index ? "補給標" : "前の航跡") :
+          run.rules === 2 ? "中継点の緊急受電" : available > run.relayGain ? "凪に共鳴した中継点" : "中継点";
+        append(run, `${event}で燃料が ${regained} 回復しました。`, "relay");
+        kind = "relay";
+      }
+      if (cell.kind === "signal" && run.expedition.signal === null) {
+        run.expedition.signal = cell.value;
+        append(run, cell.value ? "深層信号を受信。港へ持ち帰ってください。" : "近傍信号を受信。港へ持ち帰ってください。", "relic");
+        kind = "signal";
+      }
+      if (kind !== "move") run.used.push(index);
+    }
+    if (visibleBeacons(run).includes(index)) {
+      collectBeacon(run, index);
+      kind = "shard";
+    }
+    if (required > 1) {
+      append(run, `星嵐を通過。燃料を ${required} 消費しました。`, "storm");
+      kind = "storm";
+    }
+    if (index === HOME) return closeRun(state, true);
+    if (run.fuel === 0) return closeRun(state, false);
+    return { ok: true, kind: (guard || maneuver) && kind === "move" ? "core" : kind };
+  }
+
+  function collectShards(run, amount) {
+    if (run.hull === "crab" && !run.hullUsed) {
+      run.hullUsed = true;
+      amount += 2;
+      append(run, "蟹爪の補助回収で、初回の星片が2個増えました。", "shard");
+    }
+    run.cargo += amount;
+    return amount;
+  }
+
+  function activateFrame(state, id, target) {
+    const run = state.run;
+    if (!frameOptions(run).includes(id)) return { ok: false, message: "この場所では改装の操作を使えません。" };
+    if (id === "hold" || id === "slip") return move(state, target, false, id);
+    if (id !== "remote") run.frame.used = id;
+    run.turn++;
+    if (["burn", "repack", "compress"].includes(id)) {
+      run.cargo -= id === "compress" ? 4 : id === "burn" ? 3 : 2;
+      run.fuel = Math.min(run.maxFuel, run.fuel + (id === "compress" ? compressedFuel(run) : id === "burn" ? 2 : 1));
+      append(run, "積荷の星片を燃料に変換しました。", "relay");
+    } else if (id === "net") {
+      const cells = neighboringShards(run);
+      run.fuel--;
+      run.frame.net = cells.length;
+      collectShards(run, cells.reduce((sum, cell) => sum + cell.value, 0));
+      run.used.push(...cells.map(cell => cell.index));
+      append(run, `回収網で隣接する ${cells.length} マスの星片を引き寄せました。`, "shard");
+    } else {
+      if (id !== "remote" || run.frame.program !== "lenslink" || run.core?.id !== "lens") run.fuel--;
+      if (id === "remote") {
+        const index = remoteBeacon(run);
+        if (run.frame.program === "lenslink" && distance(run.position, index) === 2) run.frame.distant = true;
+        collectBeacon(run, index);
+      } else if (id === "survey") append(run, `漂流標識の座標は ${visibleBeacons(run).map(coordinate).join("、")}。回収して港へ持ち帰れます。`);
+      else append(run, `二つ送りで位相を「${PHASES[phase(run)]}」へ進めました。`);
+    }
+    return { ok: true, kind: "core" };
+  }
+
+  function followRouteAction(state, action) {
+    if (action === -1) return wait(state);
+    if (action === -2) return reverseTide(state);
+    if (action === CORE_ACTION) return activateCore(state);
+    if (action === FRAME_BURN) return activateFrame(state, "burn");
+    if (action === FRAME_REPACK) return activateFrame(state, "repack");
+    if (action === FRAME_COMPRESS) return activateFrame(state, "compress");
+    if (action === FRAME_SKIP) return activateFrame(state, "skip");
+    if (action === RELAY_ACTION) return chargeRelay(state);
+    if (action <= FRAME_SLIP_BASE) return activateFrame(state, "slip", FRAME_SLIP_BASE - action);
+    if (action <= FRAME_MOVE_BASE) return activateFrame(state, "hold", FRAME_MOVE_BASE - action);
+    if (action <= CORE_MOVE_BASE) return activateCore(state, CORE_MOVE_BASE - action);
+    return move(state, action);
+  }
+
+  function wait(state) {
+    const run = state.run;
+    if (!run || run.fuel <= waitCost(run)) return { ok: false, message: "待機には燃料が2以上必要です。" };
+    const required = waitCost(run);
+    run.turn++;
+    run.fuel -= required;
+    if (!required) {
+      run.hullUsed = true;
+      append(run, "測候帆で、燃料を使わずに位相を待ちました。");
+    }
+    run.actions?.push(-1);
+    append(run, `待機して位相を「${PHASES[phase(run)]}」へ送りました。`);
+    return { ok: true, kind: "wait" };
+  }
+
+  function reverseTide(state) {
+    const run = state.run;
+    if (run?.reversal !== true) return { ok: false, message: "この航海では逆響を使えません。" };
+    run.reversal = false;
+    run.turn++;
+    append(run, `逆響で位相を「${PHASES[phase(run)]}」へ戻しました。`);
+    return { ok: true, kind: "reverse" };
+  }
+
+  function activateCore(state, target) {
+    const run = state.run;
+    if (!coreAvailable(run)) return { ok: false, message: "この位置や位相では遺物を使えません。" };
+    const id = run.core.id;
+    if (id === "needle") return move(state, target, true);
+    if (id === "lens" && !coreTargets(run).includes(target)) return { ok: false, message: "隣の未回収の星片を選んでください。" };
+    run.core.used = true;
+    run.turn++;
+    if (id === "prism") {
+      append(run, `凪のプリズムで燃料を使わず、位相を「${PHASES[phase(run)]}」へ送りました。`);
+    } else if (id === "specimen") {
+      run.fuel += 2;
+      append(run, "群青の標本で、使用済み中継点から燃料を2回収しました。", "relay");
+    } else {
+      run.fuel--;
+      const amount = collectShards(run, mapFor(run)[target].value);
+      run.used.push(target);
+      append(run, `眠りのレンズで ${coordinate(target)} の星片を ${amount} 個回収しました。`, "shard");
+    }
+    return { ok: true, kind: "core" };
+  }
+
+  function rescue(state) {
+    if (!state.run || returnRoute(state.run)) return { ok: false, message: "帰港できる航路があります。" };
+    return closeRun(state, false);
+  }
+
+  function buy(state, id) {
+    const upgrade = UPGRADES.find(entry => entry.id === id);
+    if (!upgrade || atSea(state)) return false;
+    const next = upgrade.costs[state.upgrades[id]];
+    if (next === undefined || next > state.credits) return false;
+    state.credits -= next;
+    state.upgrades[id]++;
+    return true;
+  }
+
+  function integer(value, min, max) {
+    return Number.isSafeInteger(value) && value >= min && value <= max;
+  }
+
+  function validActions(actions, min = 0) {
+    return Array.isArray(actions) && integer(actions.length, min, DAILY_ACTION_LIMIT) &&
+      Array.from(actions).every(action => integer(action, -1, COLS * ROWS - 1));
+  }
+
+  function validReplay(proof, day) {
+    return proof && proof.rules === DAILY_RULESET && proof.day === day && validActions(proof.actions, 2);
+  }
+
+  function replayDaily(proof, expectedDay) {
+    if (!isDay(expectedDay) || !validReplay(proof, expectedDay)) return null;
+    const state = fresh();
+    if (!beginDaily(state, expectedDay)) return null;
+    for (const action of proof.actions) {
+      if (!state.run) return null;
+      const result = action === -1 ? wait(state) : move(state, action);
+      if (!result.ok) return null;
+    }
+    return state.last?.success ? { score: state.last.score, turns: state.last.turns } : null;
+  }
+
+  function uniqueList(values, max) {
+    return Array.isArray(values) && values.length <= max + 1 &&
+      values.every(value => integer(value, 0, max)) && new Set(values).size === values.length;
+  }
+
+  function validRun(run) {
+    const end = COLS * ROWS - 1;
+    const base = HULLS[run?.hull ?? "standard"];
+    return run && typeof run.seed === "string" && /^[\w-]{1,64}$/.test(run.seed) &&
+      integer(run.sector, 0, SECTORS.length - 1) && isContract(run.contract) && integer(run.position, 0, end) &&
+      integer(run.rules, 0, 2) &&
+      (run.rules !== 2 || run.day === null && !run.proof && !run.expedition) &&
+      (run.proof === undefined || (run.proof && validProof(run.proof) && run.frame?.program === run.proof.id &&
+        run.day === null && run.expedition === undefined && run.contract === null && run.seed === `proof-${E.proofKey(run.proof.id, run.proof.deep)}` &&
+        run.rules === 1 && run.sector === Object.keys(E.FRAMES).indexOf(E.BRANCHES[run.proof.id].frame))) &&
+      (run.weekly === undefined || (run.weekly === true && E.isWeek(run.day))) &&
+      (run.cache === undefined || (run.day === null && run.expedition === undefined && integer(run.cache, 0, end) &&
+        distance(run.cache, HOME) >= 2 && baseMap(run)[run.cache].kind === "empty" && run.trail?.includes(run.cache))) &&
+      (run.frame === undefined || (run.day === null && run.expedition === undefined && validFrame(run))) &&
+      (run.expedition === undefined || validExpeditionRun(run)) &&
+      (run.reversal === undefined || (typeof run.reversal === "boolean" && run.day === null && run.expedition === undefined)) &&
+      (run.core === undefined || (run.core && Object.hasOwn(RELIC_CORES, run.core.id) && typeof run.core.used === "boolean" &&
+        (!run.core.used || run.turn > 0) &&
+        run.day === null && run.expedition === undefined && run.reversal === undefined)) &&
+      (run.actions === null || (run.day !== null && validActions(run.actions) && run.actions.length === run.turn)) &&
+      (run.day === null || (isDay(run.day) && run.contract === null && run.seed === `daily-${run.day}` &&
+        run.rules === 0 && run.sector === dailySector(run.day) && run.maxFuel === 18 && run.relayGain === 4 && run.protection === 0)) &&
+      (run.hull === undefined || (Object.hasOwn(HULLS, run.hull) && run.hull !== "standard" &&
+        run.day === null && !run.expedition && !run.proof)) &&
+      (run.hullUsed === undefined || (run.hullUsed === true && run.turn > 0 && ["gull", "crab"].includes(run.hull))) &&
+      integer(run.maxFuel, base.fuel, base.fuel + 6) && integer(run.fuel, 1, run.maxFuel) &&
+      integer(run.turn, 0, 120) && integer(run.cargo, 0, 150) &&
+      integer(run.relayGain, base.relay, base.relay + 3) && integer(run.protection, 0, 2) &&
+      uniqueList(run.relics, RELICS.length - 1) && uniqueList(run.used, end) &&
+      Array.isArray(run.trail) && run.trail.length > 0 && run.trail.length <= run.turn + 1 &&
+      run.trail[0] === HOME && run.trail.at(-1) === run.position &&
+      run.trail.every((index, step) => integer(index, 0, end) && (!step || distance(index, run.trail[step - 1]) === 1)) &&
+      Array.isArray(run.logs) && run.logs.length <= 8 && run.logs.every(log =>
+        log && typeof log.text === "string" && log.text.length <= 110 &&
+        ["info", "shard", "relic", "relay", "storm"].includes(log.kind));
+  }
+
+  function validProof(proof) {
+    return Object.hasOwn(E.BRANCHES, proof.id) && typeof proof.deep === "boolean";
+  }
+
+  function validFrame(run) {
+    const frame = run.frame;
+    if (!frame || !Object.hasOwn(E.FRAMES, frame.id) || !integer(frame.level, 1, 2) ||
+        typeof frame.found !== "boolean" || typeof frame.storm !== "boolean") return false;
+    if (frame.program !== undefined && (!Object.hasOwn(E.BRANCHES, frame.program) || E.BRANCHES[frame.program].frame !== frame.id ||
+        frame.level !== 2 || typeof frame.extraFound !== "boolean" || typeof frame.distant !== "boolean" || !integer(frame.net, 0, 4) ||
+        (frame.distant && (frame.program !== "lenslink" || !frame.found)) || (frame.net && frame.used !== "net") ||
+        frame.extra !== (frame.program === "spectral" ? secondBeacon({ ...run, cache: undefined }) : null) ||
+        (frame.extraFound && (frame.extra === null || frame.used !== "survey")))) return false;
+    if (frame.id === "survey") return frame.index === beaconFor({ ...run, cache: undefined }) && run.cache !== frame.index &&
+      [null, "survey"].includes(frame.used) && (!frame.found || frame.used === "survey") && !frame.storm;
+    const modes = (frame.id === "freight" ? ["burn", "repack"] : ["hold", "skip"]).slice(0, frame.level);
+    if (frame.program === "recycler") modes.push("compress");
+    if (frame.program === "catchnet") modes.push("net");
+    if (frame.program === "slip") modes.push("slip");
+    return frame.index === null && !frame.found && (frame.used === null || modes.includes(frame.used)) &&
+      (!frame.storm || frame.id === "tide" && ["hold", "slip"].includes(frame.used));
+  }
+
+  function validEcho(echo) {
+    return echo && integer(echo.index, 0, COLS * ROWS - 1) && distance(echo.index, HOME) >= 2 && [2, 6].includes(echo.fuel);
+  }
+
+  function validJourney(journey) {
+    return journey && integer(journey.sector, 0, 2) && Array.isArray(journey.choices) &&
+      integer(journey.revision, 1, 2) &&
+      journey.choices.length <= 2 && journey.choices.every(value => integer(value, 0, 1)) &&
+      (journey.choices.length ? validEcho(journey.echo) : journey.echo === null) &&
+      Array.isArray(journey.records) && journey.records.length <= 24 &&
+      journey.records.every(value => typeof value === "string" && /^[0-2]-[01]{3}$/.test(value)) &&
+      new Set(journey.records).size === journey.records.length;
+  }
+
+  function validExpeditionRun(run) {
+    const data = run.expedition;
+    return data && run.day === null && run.contract === null && run.seed === `expedition-v1-${run.sector}` &&
+      run.maxFuel === 18 && run.relayGain === 4 && run.protection === 0 && run.rules === 1 &&
+      integer(data.revision, 1, 2) && typeof data.folded === "boolean" && (!data.folded || (data.leg > 0 && data.revision === 2)) &&
+      integer(data.leg, 0, 2) && (data.leg === 0 ? data.echo === null : validEcho(data.echo)) &&
+      (!data.echo || !expeditionSignals(data).includes(data.echo.index)) &&
+      (data.anchor === null || (data.leg < 2 && integer(data.anchor, 0, COLS * ROWS - 1) &&
+        distance(data.anchor, HOME) >= 2 && run.trail?.includes(data.anchor) && !reservedForExpedition(data.revision, data.anchor))) &&
+      (data.signal === null || (integer(data.signal, 0, 1) && run.used?.includes(expeditionSignals(data)[data.signal])));
+  }
+
+  function validExpeditionResult(result) {
+    return result && integer(result.leg, 0, 2) && typeof result.delivered === "boolean" &&
+      (result.signal === null || integer(result.signal, 0, 1)) &&
+      (!result.delivered || result.signal !== null) &&
+      (result.discovery === null || (result.leg === 2 && result.delivered && CONSTELLATIONS.includes(result.discovery)));
+  }
+
+  function decode(raw) {
+    if (typeof raw !== "string" || raw.length > SAVE_LIMIT || new TextEncoder().encode(raw).length > SAVE_LIMIT) throw new Error("セーブファイルの形式が違います。");
+    const data = JSON.parse(raw);
+    if (data?.schema === 1) {
+      data.schema = 2;
+      data.charted = data.returns;
+      data.contracts = { gather: 0, survey: 0, recover: 0 };
+      if (data.run && typeof data.run === "object") data.run.contract = null;
+      if (data.last && typeof data.last === "object") Object.assign(data.last, { contract: null, bonus: 0 });
+    }
+    if (data?.schema === 2) {
+      data.schema = 3;
+      data.daily = {};
+      if (data.run && typeof data.run === "object") data.run.day = null;
+      if (data.last && typeof data.last === "object") Object.assign(data.last, { day: null, score: 0 });
+    }
+    if (data?.schema === 3) {
+      data.schema = 4;
+      data.feats = { lastDrop: false, doubleRelic: false,
+        dailyGold: Object.values(data.daily ?? {}).some(entry => entry?.score >= DAILY_TIERS.at(-1)) };
+      if (data.last && typeof data.last === "object") data.last.badges = [];
+    }
+    if (data?.schema === 4) {
+      data.schema = 5;
+      if (data.run && typeof data.run === "object") data.run.rules = 0;
+      if (data.last && typeof data.last === "object") data.last.qualified = null;
+    }
+    if (data?.schema === 5) {
+      data.schema = 6;
+      data.livery = "standard";
+      if (data.run && typeof data.run === "object") data.run.actions = null;
+      if (data.daily && typeof data.daily === "object") {
+        for (const entry of Object.values(data.daily)) {
+          if (entry && typeof entry === "object") entry.replay = null;
+        }
+      }
+    }
+    if (data?.schema === 6) {
+      data.schema = 7;
+      data.expedition = freshExpedition();
+      data.navigator = "full";
+    }
+    if (data?.schema === 7) {
+      data.schema = 8;
+      data.technique = false;
+      data.music = false;
+    }
+    if (data?.schema === 8) {
+      data.schema = 9;
+      data.mioPin = false;
+      if (data.expedition) data.expedition.revision = data.run?.expedition || data.expedition.choices?.length ? 1 : 2;
+      if (data.run?.expedition) Object.assign(data.run.expedition, { revision: 1, folded: false });
+    }
+    if (data?.schema === 9) {
+      data.schema = 10;
+      data.voiceEnabled = false;
+      data.audioLevels = { ...AUDIO_DEFAULTS };
+    }
+    if (data?.schema === 10) {
+      data.schema = 11;
+      data.relicCore = null;
+      data.fragments = 0;
+      data.mioOutfit = "original";
+      data.cabinLamp = false;
+    }
+    if (data?.schema === 11) {
+      data.schema = 12;
+      data.frontier = F.fresh();
+    }
+    if (data?.schema === 12) {
+      data.schema = 13;
+      data.economy = E.fresh();
+    }
+    if (data?.schema === 13) {
+      data.schema = 14;
+      if (data.economy?.decor) Object.assign(data.economy.decor, { skin: null });
+      if (data.economy) Object.assign(data.economy, { branches: [], programs: { survey: null, freight: null, tide: null }, proofs: [], flagships: [] });
+    }
+    if (data?.schema === 14) {
+      data.schema = 15;
+      data.hull = "standard";
+      data.hullPurchases = [];
+    }
+    if (data?.schema === 15) {
+      data.schema = 16;
+      data.soundings = C.fresh();
+    }
+    if (data?.schema === 16) {
+      data.schema = 17;
+      if (data.frontier) data.frontier.revisit = [];
+      data.undertow = U.fresh();
+    }
+    if (data?.schema === 17) {
+      data.schema = 18;
+      if (data.undertow && typeof data.undertow === "object") data.undertow.observation = U.observationFresh();
+    }
+    if (data?.schema === 18) {
+      data.schema = 19;
+      if (data.frontier && typeof data.frontier === "object") data.frontier.tower = F.towerFresh();
+    }
+    if (data?.schema === 19) data.schema = 20;
+    const validDaily = data?.daily && typeof data.daily === "object" && !Array.isArray(data.daily) &&
+      Object.keys(data.daily).length <= 365 && Object.entries(data.daily).every(([day, entry]) =>
+        isDay(day) && entry && integer(entry.attempts, 1, 1e9) && integer(entry.finishes, 0, entry.attempts) &&
+        integer(entry.score, 0, 700) && (entry.finishes ? integer(entry.turns, 2, 120) : entry.turns === null) &&
+        (entry.replay === null || (validReplay(entry.replay, day) && entry.replay.actions.length === entry.turns)));
+    const fields = ["credits", "sorties", "returns", "best"];
+    const baseValid = data && data.schema === SCHEMA &&
+      fields.every(key => integer(data[key], 0, 1e9)) && data.returns <= data.sorties &&
+      integer(data.charted, 0, data.returns) &&
+      validDaily &&
+      validJourney(data.expedition) && ["full", "brief", "off"].includes(data.navigator) &&
+      typeof data.mioPin === "boolean" && (!data.mioPin || pinUnlocked(data)) &&
+      typeof data.music === "boolean" && typeof data.technique === "boolean" && (!data.technique || data.expedition.records.length > 0) &&
+      typeof data.voiceEnabled === "boolean" && data.audioLevels &&
+      Object.keys(AUDIO_DEFAULTS).every(key => integer(data.audioLevels[key], 0, 100)) &&
+      data.contracts && Object.keys(CONTRACTS).every(key => integer(data.contracts[key], 0, data.returns)) &&
+      data.feats && ["lastDrop", "doubleRelic", "dailyGold"].every(key => typeof data.feats[key] === "boolean") &&
+      typeof data.sound === "boolean" && uniqueList(data.relics, RELICS.length - 1) &&
+      (data.relicCore === null || (!data.technique && hasCore(data, data.relicCore))) &&
+      integer(data.fragments, 0, 999) && typeof data.cabinLamp === "boolean" &&
+      F.valid(data, Object.keys(HULLS)) &&
+      E.valid(data) &&
+      hasLivery(data, data.livery) &&
+      Array.isArray(data.hullPurchases) && new Set(data.hullPurchases).size === data.hullPurchases.length &&
+      data.hullPurchases.every(id => Object.hasOwn(HULLS, id) && HULLS[id].price && E.meetsRequirements(data, HULLS[id])) &&
+      typeof data.hull === "string" && ownsHull(data, data.hull) &&
+      data.frontier.tower.modules.every(id => ownsHull(data, id)) &&
+      (!data.frontier.last?.tower || ownsHull(data, data.frontier.last.tower.hull)) &&
+      typeof data.mioOutfit === "string" && Object.hasOwn(MIO_OUTFITS, data.mioOutfit) && MIO_OUTFITS[data.mioOutfit](data) &&
+      data.upgrades && UPGRADES.every(item => integer(data.upgrades[item.id], 0, item.costs.length)) &&
+      C.valid(data, shipPerformance(data.upgrades, data.hull)) &&
+      U.valid(data, shipPerformance(data.upgrades, data.hull), ownedHulls(data)) &&
+      (data.run === null || (validRun(data.run) && (data.run.core === undefined || data.run.core.id === data.relicCore) &&
+      (!data.run.hull || (data.run.hull === data.hull &&
+        Object.entries(shipPerformance(data.upgrades, data.hull)).every(([key, value]) => data.run[key] === value))) &&
+      (!data.run.frame || (data.run.frame.id === data.economy.fitted && data.run.frame.level === data.economy.frames[data.economy.fitted] &&
+        (data.run.frame.program ?? null) === data.economy.programs[data.economy.fitted])) &&
+        (!data.run.proof || (data.economy.branches.includes(data.run.proof.id) &&
+          (!data.run.proof.deep || (data.economy.flagships.includes(data.run.frame.id) && data.economy.proofs.includes(data.run.proof.id))))) &&
+        (data.run.day === null || data.run.weekly ||
+        data.daily[data.run.day]?.attempts > data.daily[data.run.day]?.finishes) &&
+        (!data.run.expedition || (data.run.sector === data.expedition.sector &&
+          data.run.expedition.leg === data.expedition.choices.length &&
+          data.run.expedition.revision === data.expedition.revision &&
+          data.run.expedition.folded === isFolded(data.expedition.revision, data.expedition.choices.at(-1)) &&
+          JSON.stringify(data.run.expedition.echo) === JSON.stringify(data.expedition.echo)))));
+    if (!baseValid) throw new Error("セーブデータを読み込めません。");
+    const last = data.last;
+    const validLast = last && typeof last.success === "boolean" && integer(last.turns, 0, 120) &&
+      integer(last.cargo, 0, 150) && integer(last.payout, 0, 210) && integer(last.sector, 0, SECTORS.length - 1) &&
+      isContract(last.contract) && integer(last.bonus, 0, 9) &&
+      (last.day === null || isDay(last.day)) && integer(last.score, 0, 700) &&
+      (last.qualified === null || typeof last.qualified === "boolean") &&
+      (last.expedition === undefined || validExpeditionResult(last.expedition)) &&
+      (last.fragments === undefined || integer(last.fragments, 0, RELICS.length)) &&
+      (last.frame === undefined || last.frame === null || Object.hasOwn(E.FRAMES, last.frame)) &&
+      (last.proof === undefined || (last.proof && validProof(last.proof) && typeof last.proof.met === "boolean" &&
+        typeof last.proof.first === "boolean" && (!last.proof.met || last.success) &&
+        (!last.proof.first || (last.proof.met && data.economy.proofs.includes(E.proofKey(last.proof.id, last.proof.deep)))))) &&
+      (last.trip === undefined || integer(last.trip, 1, data.sorties)) && (last.trial === undefined || [0, 8, 12, 16].includes(last.trial)) &&
+      (last.weekly === undefined || (last.weekly && E.isWeek(last.day) && typeof last.weekly.met === "boolean" &&
+        typeof last.weekly.first === "boolean" && (!last.weekly.met || last.success) && (!last.weekly.first || (last.weekly.met && data.economy.weeks.includes(last.day))))) &&
+      uniqueList(last.newRelics, RELICS.length - 1) && uniqueList(last.badges, BADGES.length - 1);
+    return {
+      schema: SCHEMA, credits: data.credits, sorties: data.sorties, returns: data.returns,
+      best: data.best, relics: data.relics, upgrades: data.upgrades, sound: data.sound,
+      charted: data.charted, contracts: data.contracts, daily: data.daily, feats: data.feats, livery: data.livery,
+      hull: data.hull, hullPurchases: data.hullPurchases,
+      expedition: data.expedition, navigator: data.navigator, mioPin: data.mioPin,
+      technique: data.technique, music: data.music, voiceEnabled: data.voiceEnabled,
+      relicCore: data.relicCore, fragments: data.fragments, mioOutfit: data.mioOutfit, cabinLamp: data.cabinLamp, frontier: data.frontier,
+      economy: data.economy, soundings: data.soundings, undertow: data.undertow,
+      audioLevels: Object.fromEntries(Object.keys(AUDIO_DEFAULTS).map(key => [key, data.audioLevels[key]])),
+      run: data.run, last: validLast ? last : null,
+    };
+  }
+
+  const api = { VERSION, SCHEMA, AUDIO_DEFAULTS, COLS, ROWS, HOME, STORAGE, SAVE_LIMIT, PHASES, SECTORS, UPGRADES, CONTRACTS, RELICS,
+    mapFor, distance, coordinate, neighbor, fresh, begin, phase, nextPhase, cost, recharge, move, wait, waitCost, buy, decode, shipPerformance, atSea, beginSoundings,
+    contractProgress, recoveryTarget,
+    beginUndertow, beginObservation, researchObservation: U.research, ownedHulls, canInstallHullWork, installHullWork,
+    DAILY_TIERS, DAILY_RULESET, dailyDate, dailySector, beginDaily, dailyTier, replayDaily, returnRoute,
+    rescue, reverseTide, BADGES, earnedBadges, HULLS, ownsHull, equipHull, buyHull, LIVERIES, hasLivery, equipLivery,
+    SIGNALS, constellation, beginExpedition, markEcho, canMarkEcho,
+    expeditionSignals, expeditionForecast, pinUnlocked,
+    RELIC_CORES, CORE_ACTION, CORE_MOVE_BASE, equipCore, coreAvailable, coreTargets, activateCore,
+    MIO_OUTFITS, equipOutfit, CABIN_LAMP_COST, buildCabinLamp,
+    beginWeekly, beginProof, activateFrame, frameOptions, frameMoveCost, visibleBeacons, canDeployCache, deployCache,
+    relayPreview, chargeRelay, RELAY_ACTION, followRouteAction,
+    FRAME_BURN, FRAME_REPACK, FRAME_SKIP, FRAME_COMPRESS, FRAME_MOVE_BASE, FRAME_SLIP_BASE };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.StarTide = api;
+})(globalThis);
+
+;
+window.NurseryWords={
+  lights:['薄明','やわ光','ひだまり'], tides:['凪','満潮','流れ潮'],
+  names:['ミナモ','セオ','ホノカ','ノア','ルリ','ユラ','コハク','ミオリ','ユキ','ヒバリ','オリ','アサ','ナギ','ユノ','トワ','スイ'],
+  habitats:['薄明の礁','玻璃の海','夜明けの縁'],
+  hints:{hatch:'左の卵がもうすぐ孵るよ。ひだまりと満潮を保って観察しよう。',
+    bell:'やわ光・流れ潮で揺れ藻を育てよう。星鈴クラゲが卵を届けるかも。',
+    pollinate:'星鈴クラゲは泳ぎながら受粉を助けるよ。水槽が満員ならお気に入り以外を保護槽へ。',
+    shell:'次は薄明と凪。眠り珊瑚のそばに灯守り貝がやって来るよ。',
+    crown:'貝が水を澄ませてくれる。薄明・凪で若い世代の帆ひれ星を観察してみよう。',
+    family:'両親から模様を一つずつ引き継ぐよ。星紋の子を探したり、好きな個体の家系を育てよう。'},
+};
+
+;
+((root) => {
+  'use strict';
+  const KEY = 'star-tide-nursery-v1';
+  const AWAY_LIMIT = 8 * 60 * 60;
+  const kinds = [
+    { name: '帆ひれ星', short: '帆ひれ', habitat: 0, light: 2, tide: 1, grow: 42, hatch: 25 },
+    { name: '星鈴クラゲ', short: '星鈴', habitat: 1, light: 1, tide: 2, grow: 48, hatch: 31 },
+    { name: '灯守り貝', short: '灯貝', habitat: 2, light: 0, tide: 0, grow: 52, hatch: 33 },
+  ];
+  const plants = ['帆灯草', '揺れ藻', '眠り珊瑚'];
+  const colors = ['青緑', '珊瑚', '葡萄', '蜜色'];
+  const marks = ['尾帯', '粒紋', '星紋'];
+  const notes = ['初めての孵化', '孫世代の誕生', 'クラゲの受粉', '貝の澄んだ水', '星紋の発見', '潮冠への変化'];
+  const between = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  const attr = (n, max, initial = 0) => between(n, 0, max) ? n : initial;
+  function random(state) {
+    state.seed = (Math.imul(1664525, state.seed) + 1013904223) >>> 0;
+    return state.seed / 4294967296;
+  }
+  function add(state, species, gene, app = {}) {
+    const unit = { id: state.sequence++, species, gene, generation: 0, parents: [], egg: -1, age: 0, favorite: false, crown: false, archived: false, ...app };
+    state.units.push(unit);
+    return unit;
+  }
+  function fresh(clock, seed = 14991) {
+    const s = { version: 1, clock, tick: 0, seed, sequence: 1, light: 2, tide: 1, bed: [0, 1, 2], bloom: [28, 38, 26], water: 72,
+      units: [], pair: [], nextEgg: 14, expansion: 0, notes: [], log: [], habitats: [], passage: null, away: null, eggsLaid: 0, ledgers: [] };
+    const a = add(s, 0, [0, 2, 0, 1], { age: 65 });
+    const b = add(s, 0, [1, 0, 1, 0], { age: 65 });
+    add(s, 0, [0, 1, 0, 1], { generation: 1, parents: [a.id, b.id], egg: 19 });
+    return s;
+  }
+  const active = s => s.units.filter(u => !u.archived);
+  const capacity = s => 6 + s.expansion * 3;
+  const mature = u => u.egg < 0 && u.age >= kinds[u.species].grow;
+  const pattern = u => u.gene[2] + u.gene[3];
+  const suited = (s, i) => s.bed.includes(i) && s.light === kinds[i].light && s.tide === kinds[i].tide;
+  const bestBed = (s, i) => s.bed.reduce((best, kind, index) => kind === i && (best < 0 || s.bloom[index] > s.bloom[best]) ? index : best, -1);
+  function event(s, code, species = 0, unit = 0) {
+    s.log.unshift({ code, species, unit, tick:s.tick });
+    if(s.log.length > 10)s.log.length=10;
+  }
+  function observe(s, id) {
+    if(s.notes.includes(id))return;
+    s.notes.push(id);
+    event(s, 'note', 0, id);
+  }
+  function find(s, species, source = 'visitor') {
+    if(!between(species,0,2) || s.habitats.includes(species) || s.units.length > 78)return false;
+    s.habitats.push(species);
+    for(let i=0;i<2;i++){
+      const archived=active(s).length>=capacity(s);
+      add(s,species,[species===2?3:2,(species+i+1)%4,i,1],{egg:16+i*12,archived});
+    }
+    event(s,source,species);
+    return true;
+  }
+  function parents(s, residents) {
+    if(s.pair.length===1)return null;
+    if(s.pair.length===2) {
+      const selected=s.pair.map(id=>residents.find(u=>u.id===id));
+      if(selected.every(Boolean))return selected[0].species===selected[1].species&&suited(s,selected[0].species)?selected:null;
+    }
+    for(const [i] of kinds.entries()) {
+      if(!suited(s,i))continue;
+      const choices=residents.filter(u=>u.species===i).sort((a,b)=>b.generation-a.generation||a.id-b.id);
+      if(choices.length>=2)return choices.slice(0,2);
+    }
+    return null;
+  }
+  function layEgg(s, a, b) {
+    const gene=[a.gene[+ (random(s)>.5)],b.gene[+ (random(s)>.5)],a.gene[2+(random(s)>.5)],b.gene[2+(random(s)>.5)]];
+    s.eggsLaid++;
+    const bed=bestBed(s,a.species);
+    const gleam=s.water>=84&&s.bloom[bed]>=65&&(s.eggsLaid%4===0||random(s)<.085);
+    if(gleam) { gene[0]=(a.gene[0]+2)%4; gene[2]=1; }
+    const u=add(s,a.species,gene,{generation:Math.min(999,Math.max(a.generation,b.generation)+1),parents:[a.id,b.id],egg:kinds[a.species].hatch,gleam});
+    event(s,'egg',u.species,u.id);
+  }
+  function step(s) {
+    s.tick++;
+    const live=active(s), swimmers=live.filter(u=>u.egg===-1);
+    const bells=swimmers.filter(u=>u.species===1).length, shells=swimmers.filter(u=>u.species===2).length;
+    const clear=72+Math.min(24,shells*10)+s.bed.filter(x=>x===2).length*4;
+    s.water=clamp(s.water+Math.sign(clear-s.water)*.1,0,100);
+    for(const [i,plant] of s.bed.entries()) {
+      const rightLight=s.light===kinds[plant].light;
+      s.bloom[i]=clamp(s.bloom[i]+(rightLight?.66:.12)+(bells?.24:0),0,100);
+    }
+    if(bells&&s.bloom.some(v=>v>=78)&&s.tick%8===0)observe(s,2);
+    if(shells&&s.water>=90)observe(s,3);
+    for(const u of s.units){
+      if(u.archived)continue;
+      if(u.egg>=0){
+        const bed=bestBed(s,u.species);
+        const good=bed>=0&&suited(s,u.species)&&s.bloom[bed]>=35;
+        u.egg-=good?1.25:.45;
+        if(u.egg<=0){
+          u.egg=-1; event(s,'hatch',u.species,u.id); observe(s,0);
+          if(u.generation>=2)observe(s,1);
+          if(pattern(u)===2)observe(s,4);
+        }
+      } else {
+        u.age=Math.min(100000,u.age+1);
+        if(!u.crown&&u.species===0&&u.generation>=1&&u.age>=82&&s.water>=84&&s.light===0&&s.tide===0&&s.bed.includes(2)) {
+          u.crown=true;event(s,'crown',0,u.id);observe(s,5);
+        }
+      }
+    }
+    // A full viewing pool delays breeding. No animal is removed or dies.
+    if(s.tick>=s.nextEgg&&live.length<capacity(s)&&s.units.length<80) {
+      const pair=parents(s,swimmers.filter(mature));
+      const index=pair?bestBed(s,pair[0].species):-1;
+      if(pair&&s.bloom[index]>=44) {
+        s.bloom[index]-=24;layEgg(s,...pair);s.nextEgg=s.tick+47;
+      }
+    }
+    if(s.notes.includes(0)&&s.light===1&&s.tide===2&&bestBed(s,1)>=0&&s.bloom[bestBed(s,1)]>=60)find(s,1);
+    if(s.notes.includes(2)&&s.light===0&&s.tide===0&&bestBed(s,2)>=0&&s.bloom[bestBed(s,2)]>=65)find(s,2);
+    if(s.away&&s.tick>=s.away.ends) {
+      const {species}=s.away;s.away=null;
+      if(!find(s,species,'discovery'))event(s,'known',species);
+    }
+  }
+  function advance(s, now) {
+    if(!Number.isFinite(now)||now<s.clock)return 0;
+    const available=Math.floor((now-s.clock)/1000), seconds=Math.min(AWAY_LIMIT,available);
+    if(seconds===0)return 0;
+    s.clock=available>AWAY_LIMIT?now:s.clock+seconds*1000;
+    for(let i=0;i<seconds;i++)step(s);
+    return seconds;
+  }
+  function move(s, id) {
+    const u=s.units.find(u=>u.id===id);
+    if(!u||u.archived&&active(s).length>=capacity(s))return false;
+    u.archived=!u.archived;
+    if(u.archived)s.pair=s.pair.filter(id=>id!==u.id);
+    return true;
+  }
+  function chooseParent(s,id) {
+    const u=active(s).find(u=>u.id===id);
+    if(!u||!mature(u))return false;
+    if(s.pair.includes(id))s.pair=s.pair.filter(i=>i!==id);
+    else {
+      const first=s.units.find(u=>u.id===s.pair[0]);
+      if(first&&first.species!==u.species)return false;
+      s.pair=[...s.pair.slice(-1),id];
+    }
+    return true;
+  }
+  function expand(s) {
+    if(s.expansion>=2||s.notes.length<(s.expansion===0?2:4))return false;
+    s.expansion++;return true;
+  }
+  function dispatch(s,species) {
+    if(s.away||!s.notes.includes(0)||![1,2].includes(species)||s.habitats.includes(species))return false;
+    s.away={species,ends:s.tick+(species===1?70:112)};return true;
+  }
+  function restore(raw, now) {
+    if(!raw||raw.version!==1||!Array.isArray(raw.units)||raw.units.length>80||!Array.isArray(raw.bed)||raw.bed.length!==3)return null;
+    const s=fresh(between(raw.clock,0,Number.MAX_SAFE_INTEGER)?raw.clock:now);
+    s.units=[];
+    const ids=new Set();
+    for(const u of raw.units){
+      if(!u||!between(u.id,1,10000)||ids.has(u.id)||!between(u.species,0,2)||!Array.isArray(u.gene)||u.gene.length!==4||!u.gene.every((v,i)=>between(v,0,i<2?3:1)))return null;
+      ids.add(u.id);
+      const egg=Number.isFinite(u.egg)?clamp(u.egg,-1,60):-1;
+      s.units.push({id:u.id,species:u.species,gene:u.gene.slice(),generation:attr(u.generation,999),parents:Array.isArray(u.parents)?u.parents.filter(v=>between(v,1,10000)).slice(0,2):[],egg,
+        age:attr(u.age,100000),favorite:u.favorite===true,crown:u.crown===true,archived:u.archived===true,gleam:u.gleam===true});
+    }
+    s.sequence=Math.max(0,...ids)+1;
+    for(const id of ['light','tide','expansion'])s[id]=attr(raw[id],2,s[id]);
+    for(const id of ['tick','nextEgg','eggsLaid'])s[id]=attr(raw[id],1e9,s[id]);
+    s.seed=attr(raw.seed,0xffffffff,s.seed);
+    s.bed=raw.bed.map((v,i)=>attr(v,2,i));
+    s.bloom=s.bed.map((_,i)=>Number.isFinite(raw.bloom?.[i])?clamp(raw.bloom[i],0,100):28);
+    s.water=Number.isFinite(raw.water)?clamp(raw.water,0,100):72;
+    const unique=(list,max)=>Array.isArray(list)?[...new Set(list.filter(v=>between(v,0,max)))].slice(0,max+1):[];
+    s.notes=unique(raw.notes,notes.length-1);s.habitats=unique(raw.habitats,2);s.ledgers=unique(raw.ledgers,2);
+    if(Array.isArray(raw.pair))s.pair=[...new Set(raw.pair.filter(id=>s.units.some(u=>u.id===id&&!u.archived&&mature(u))))].slice(0,2);
+    if(raw.away&&[1,2].includes(raw.away.species)&&between(raw.away.ends,0,1e9))s.away={species:raw.away.species,ends:Math.max(s.tick,raw.away.ends)};
+    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown'].includes(e.code)&&between(e.species,0,2)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
+    s.passage=raw.passage??null;
+    return s;
+  }
+  const api={KEY,AWAY_LIMIT,kinds,plants,colors,marks,notes,fresh,advance,step,restore,capacity,active,mature,pattern,suited,bestBed,move,chooseParent,expand,dispatch,find};
+  if(typeof module==='object'&&module.exports)module.exports=api;else root.Nursery=api;
+})(globalThis);
+
+;
+(() => {
+  'use strict';
+  const hue=[163,14,272,48];
+  const beds=[208,484,754];
+  const tint=(gene,light=70,sat=72)=>`hsl(${hue[gene]} ${sat}% ${light}%)`;
+  function makeTank(canvas, get, select) {
+    const g=canvas.getContext('2d'), W=canvas.width,H=canvas.height, spots=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const particles=Array.from({length:68},(_,i)=>[(i*397.761)%W,(i*197.117)%H,i%11]);
+    let t=0,last=0;
+    function oval(x,y,rx,ry,fill,stroke,width=1) {
+      g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+      if(fill){g.fillStyle=fill;g.fill();}
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+    }
+    function trace(fill,stroke,width,shape) {
+      g.beginPath();shape(g);
+      if(fill){g.fillStyle=fill;g.fill();}
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+    }
+    function soft(x,y,r,color) {
+      const flare=g.createRadialGradient(x,y,0,x,y,r);
+      flare.addColorStop(0,color);flare.addColorStop(1,'transparent');oval(x,y,r,r,flare);
+    }
+    function twinkle(x,y,r,color) {
+      trace(color,null,0,p=>{p.moveTo(x-r,y);p.quadraticCurveTo(x-1,y-1,x,y-r);p.quadraticCurveTo(x+1,y-1,x+r,y);p.quadraticCurveTo(x+1,y+1,x,y+r);p.quadraticCurveTo(x-1,y+1,x-r,y);});
+    }
+    function label(text,x,y,color='#e5ffef',size=18) {
+      g.font=`600 ${size}px system-ui, sans-serif`;g.textAlign='center';g.fillStyle=color;g.fillText(text,x,y);
+    }
+    function plant(i,type,bloom){
+      const x=beds[i],y=440, extent=27+bloom*.77, colors=['#8de3b0','#75d0d0','#bb9adb'],color=colors[type];
+      soft(x,y-40,104,`${color}26`);
+      oval(x,y+6,81,28,'#183a42','#4b7779',2);oval(x,y-1,69,19,'#22474b','#648d88',1);
+      for(let n=-3;n<=3;n++) {
+        const start=x+n*11, tip=start+n*10+Math.sin(t*(.7+type*.12)+n)*9;
+        const h=extent*(1-Math.abs(n)*.15), end=y-h, wide=type===2?12:8;
+        trace(null,color,type===2?6:2.8,p=>{p.moveTo(start,y);p.quadraticCurveTo(start-n*17,y-h*.49,tip,end);});
+        if(type===2)for(let j=0;j<3;j++)oval(tip+j*5-5,end-j*4,4,7,color);
+        else for(let j=1;j<=3;j++){
+          const a=j%2?1:-1, py=y-j*h*.23, px=start+(tip-start)*j*.25;
+          trace(color,null,0,p=>{p.moveTo(px,py);p.quadraticCurveTo(px+a*(wide+8),py-21,px+a*(wide+13),py-17);p.quadraticCurveTo(px+a*wide,py-2,px,py);});
+        }
+        if(bloom>68)twinkle(tip,end,5+Math.sin(t*2+n)*2, '#edffbe');
+      }
+      label(Nursery.plants[type],x,y+35,'#c7e3dd',21);
+    }
+    function eyes(shape,blink,color){
+      const [x,y]=shape;
+      oval(x,y+1,3.5,blink?1.1:3.8,'#142637');
+      if(!blink)oval(x+1.1,y-1,1.05,1.2,'#faffff');
+      oval(x-6,y+5,2.7,1.6,color);
+    }
+    function drawBody(unit,stamp,home) {
+      const core=tint(unit.gene[0],67),fin=tint(unit.gene[1],81),shadow=tint(unit.gene[0],26,49),edge='#e8fff2';
+      const shading=g.createLinearGradient(0,-20,0,20);shading.addColorStop(0,fin);shading.addColorStop(.51,core);shading.addColorStop(1,shadow);
+      const blink=(t+unit.id*1.43)%7>.0&&(t+unit.id*1.43)%7<.17;
+      if(unit.egg>=0){
+        g.rotate(.12*Math.sin(stamp)); soft(0,0,31,`${fin.replace('%)','% / .24)')}`);
+        oval(0,0,12,16,shading,fin,1.8);oval(-3,-5,3.7,5.5,'#f4ffe2c0');
+        if(unit.egg<5)trace(null,shadow,1.8,p=>{p.moveTo(-7,4);p.lineTo(-1,-2);p.lineTo(1,4);p.lineTo(6,1);});
+        return;
+      }
+      if(unit.species===0){
+        const tail=5*Math.sin(stamp);
+        trace(fin,shadow,1.6,p=>{p.moveTo(-17,0);p.quadraticCurveTo(-29,-15+tail,-39,-11+tail);p.quadraticCurveTo(-32,-1+tail,-37,13+tail);p.quadraticCurveTo(-28,11,-17,2);p.closePath();});
+        trace(fin,shadow,1.7,p=>{p.moveTo(-10,0);p.quadraticCurveTo(-19,-24,-5,-34);p.quadraticCurveTo(11,-27,15,-2);p.closePath();});
+        trace(shading,edge,1.4,p=>{p.moveTo(-22,0);p.bezierCurveTo(-14,-14,9,-20,22,-7);p.quadraticCurveTo(31,1,19,10);p.quadraticCurveTo(2,18,-22,0);p.closePath();});
+        trace(fin,null,0,p=>{p.moveTo(-1,7);p.quadraticCurveTo(-4,14,-15,17);p.quadraticCurveTo(-2,19,5,9);});
+        eyes([17,-2],blink,fin);
+      } else if(unit.species===1) {
+        const wiggle=Math.sin(stamp)*3;
+        for(let i=-2;i<=2;i++)trace(null,fin,i===0?2.2:1.1,p=>{p.moveTo(i*7,8);p.quadraticCurveTo(i*8+wiggle,20,i*10-wiggle,29+(i%2)*4);});
+        trace(shading,fin,2,p=>{p.moveTo(-25,8);p.bezierCurveTo(-19,-28,18,-26,25,7);p.quadraticCurveTo(0,17,-25,8);p.closePath();});
+        oval(-8,-8,7,3,'#f8fff37c');
+        eyes([10,3],blink,fin);
+      } else {
+        trace(shadow,fin,2.2,p=>{p.moveTo(-23,9);p.quadraticCurveTo(-23,-15,3,-20);p.quadraticCurveTo(27,-12,21,8);p.closePath();});
+        trace(shading,edge,1.3,p=>{p.moveTo(-25,8);p.bezierCurveTo(-23,-8,17,-12,27,6);p.quadraticCurveTo(22,15,-25,8);p.closePath();});
+        trace(null,fin,1.6,p=>{p.moveTo(-6,-14);p.lineTo(-14,3);p.moveTo(4,-14);p.lineTo(7,2);p.moveTo(11,-11);p.lineTo(16,2);});
+        eyes([16,6],blink,fin);
+      }
+      if(Nursery.pattern(unit)===2){twinkle(-7,1,8,'#fff4c0');twinkle(-14,5,3,'#fff4c0');}
+      else if(Nursery.pattern(unit)===1){for(let i=0;i<4;i++)oval(-14+i*4,3+(i%2)*2,1.8,2.1,fin);}
+      else trace(null,fin,2,p=>{p.moveTo(-14,-2);p.lineTo(-10,6);});
+      if(unit.crown){twinkle(-1,-23,11,'#fff2be');twinkle(11,-17,5,'#fff2be');}
+      if(unit.gleam){twinkle(-27,-9,5,'#fff4c9');twinkle(-31,8,4,'#fff4c9');}
+      if(home==='休息')label('z',19,-19,'#d6d8ff',10);
+    }
+    function layout(s,selected,dt) {
+      const live=Nursery.active(s), counts=[0,0,0], visible=new Set(live.map(u=>u.id));
+      for(const id of spots.keys())if(!visible.has(id))spots.delete(id);
+      for(const unit of live){
+        const index=counts[unit.species]++, phase=unit.id*2.017;
+        const zone=Nursery.bestBed(s,unit.species), tuned=Nursery.suited(s,unit.species);
+        const group=live.filter(other=>other.species===0&&other.egg===-1).length>=2;
+        const resting=!tuned&&(unit.species!==1||s.light===2)&&(Math.sin(t*.28+phase)>.08||reduced);
+        let x,y,behavior;
+        if(unit.egg>=0){x=beds[Math.max(0,zone)]-52+index*31;y=432+(index%2)*12;behavior='卵';}
+        else if(unit.species===2){x=beds[Math.max(0,zone)]-62+index*34+Math.sin(t*.4+phase)*7;y=378+(index%2)*23;behavior='水をろ過';}
+        else if(resting){x=beds[Math.max(0,zone)]-43+index*33+Math.sin(t*.27+phase)*8;y=310+(index%2)*24;behavior='休息';}
+        else if(unit.species===1){x=beds[Math.max(0,zone)]+Math.sin(t*.83+phase)*113;y=241+Math.sin(t*.57+phase)*83;behavior='花粉を運ぶ';}
+        else {
+          const pace=.39+s.tide*.12;
+          x=398+Math.cos(t*pace+index*.22)*233+index*15;
+          y=203+Math.sin(t*pace+index*.24)*80+Math.sin(phase)*35;
+          behavior=group?'群泳':'回遊';
+        }
+        const current=spots.get(unit.id)??{x,y,flip:1};
+        const oldX=current.x, movement=Math.min(1,dt*(resting?1.1:2.4));
+        current.x+=(x-current.x)*movement;current.y+=(y-current.y)*movement;
+        if(Math.abs(current.x-oldX)>.12)current.flip=current.x>=oldX?1:-1;
+        current.behavior=behavior;spots.set(unit.id,current);
+        const growth=unit.egg>=0?1:Math.min(1.34,.63+unit.age/Nursery.kinds[unit.species].grow*.71);
+        if(unit.id===selected){oval(current.x,current.y,41*growth,29*growth,null,'#fff6cc',2);}
+        if(unit.gleam||unit.species===1||unit.egg>=0)soft(current.x,current.y,44, '#d8eef32e');
+        g.save();g.translate(current.x,current.y);g.scale(growth*current.flip,growth); drawBody(unit,t*4+phase,behavior);g.restore();
+        if(unit.favorite)twinkle(current.x+20,current.y-23,7,'#ffdb95');
+        if(unit.id===selected)label(behavior,current.x,current.y+48,'#f4f9df',21);
+      }
+    }
+    function draw(now){
+      const dt=last?Math.min(.07,(now-last)/1000):.04;
+      if(!document.hidden&&(!last||now-last>=29)){
+        t+=dt*(reduced?.35:1);last=now;
+        const {state:s,selected}=get();
+        const colors=[['#1a355a','#122e49','#142a34'],['#284961','#144656','#142c33'],['#527a79','#17505a','#1a3037']][s.light];
+        const water=g.createLinearGradient(0,0,0,H);colors.forEach((color,i)=>water.addColorStop(i/2,color));
+        g.fillStyle=water;g.fillRect(0,0,W,H);
+        for(let i=0;i<5;i++){
+          const x=100+i*181+Math.sin(t*.31+i)*30;
+          trace(s.light===2?'#ecffd514':'#c5e4ff0e',null,0,p=>{p.moveTo(x,0);p.lineTo(x+61,0);p.lineTo(x+184,470);p.closePath();});
+        }
+        for(const [x0,y0,i] of particles){
+          const x=(x0+t*(s.tide===0?12:s.tide===1?21:30))%W, y=(y0+t*(i%2===0?6:13))%H;
+          oval(x,y,1+i*.17,1+i*.17,i===0?'#f5ffd68a':'#a6efdb50');
+        }
+        trace('#132c34','#58a19735',2,p=>{p.moveTo(0,455);p.quadraticCurveTo(184,385,320,448);p.quadraticCurveTo(500,484,649,442);p.quadraticCurveTo(810,394,960,443);p.lineTo(960,520);p.lineTo(0,520);p.closePath();});
+        for(let i=0;i<27;i++)oval((i*137.03)%960,477+(i*37)%29,6+(i%6)*2,1.6,'#46706d67');
+        s.bed.forEach((kind,i)=>plant(i,kind,s.bloom[i]));
+        for(let j=0;j<s.expansion;j++){
+          oval(66+j*821,329,32,49,'#8cebc23b','#9bf3b896',3);oval(66+j*821,329,23,39,'#204c53','#83c5c5',2);
+        }
+        layout(s,selected,dt);
+      }
+      requestAnimationFrame(draw);
+    }
+    canvas.addEventListener('pointerup',event=>{
+      const rect=canvas.getBoundingClientRect(), x=(event.clientX-rect.left)*W/rect.width,y=(event.clientY-rect.top)*H/rect.height;
+      const near=[...spots].map(([id,p])=>({id,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];
+      if(near&&near.d<68)select(near.id);
+    });
+    requestAnimationFrame(draw);
+    return {behavior:id=>spots.get(id)?.behavior??'観測中'};
+  }
+  window.makeNurseryTank=makeTank;
+})();
+
+;
+(() => {
+  'use strict';
+  const N=window.Nursery,S=window.StarTide,W=window.NurseryWords,$=id=>document.getElementById(id);
+  const set=(id,value)=>{if($(id).textContent!==String(value))$(id).textContent=value;};
+  const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
+  let snapshot=null, exists=true, conflict=false, damaged=false;
+  let state=N.fresh(Date.now()), picked=1, voyageMessage='', lastTheme='';
+  try {
+    snapshot=localStorage.getItem(N.KEY);
+    if(snapshot!==null){
+      const restored=snapshot.length<=750000?N.restore(JSON.parse(snapshot),Date.now()):null;
+      if(restored)state=restored;else damaged=true;
+    }
+  } catch { if(snapshot!==null)damaged=true;else exists=false; }
+  function freshVoyage(){const p=S.fresh();p.charted=7;return p;}
+  function transit(){
+    try { if(snapshot&&state.passage)return S.decode(JSON.stringify(state.passage)); } catch { /* discard only invalid trial voyage */ }
+    return freshVoyage();
+  }
+  state.passage=transit();
+  const definition=(row,key)=>W[row][key];
+  const button=(id,label,disabled=false)=>{set(id,label);$(id).disabled=disabled;};
+  function persist(){
+    if(!exists||damaged||conflict)return;
+    try {
+      const raw=JSON.stringify(state);
+      if(raw===snapshot)return;
+      if(localStorage.getItem(N.KEY)!==snapshot){pause();return;}
+      localStorage.setItem(N.KEY,raw);snapshot=raw;
+    } catch {exists=false;set('storage','一時試遊 · 保存できません');}
+  }
+  function pause(){conflict=true;set('storage','別のタブに観測記録が保存されました。再読込すると再開します。');}
+  addEventListener('storage',e=>{if(e.key===N.KEY&&e.newValue!==snapshot)pause();});
+  addEventListener('pagehide',persist);
+  if(!exists||damaged)set('storage',damaged?'記録が読めません。元の記録を保存したまま一時試遊します。':'このブラウザでは保存できません');
+
+  function banner(message){$('return-note').hidden=false;set('return-note',message);}
+  function refresh(returned=false){
+    if(conflict)return;
+    const prior=state.tick;
+    const ids=new Set(state.units.filter(u=>u.egg===-1).map(u=>u.id));
+    const time=N.advance(state,Date.now());
+    if(returned&&time>=60){
+      const emerged=state.units.filter(u=>u.egg===-1&&!ids.has(u.id)).length;
+      banner(`留守のあいだ ${Math.floor(time/60)}分 · ${emerged?`${emerged}匹が孵化`:'生き物と植え床を観測しました'}`);
+    }
+    if(time>0||prior===0)persist();
+  }
+  const name=u=>u?W.names[(u.id-1)%W.names.length]+(u.id>W.names.length?` ${u.id}`:''):'未確認の個体';
+  const byId=id=>state.units.find(u=>u.id===id);
+  function select(id){if(!byId(id))return; picked=id;paint();}
+  const tank=window.makeNurseryTank($('tank'),()=>({state,selected:picked}),select);
+  const icons=['◐','◒','◈'];
+  const labels={light:W.lights,tide:W.tides};
+  const steps=[...Object.entries(labels)].map(([axis,words])=>{
+    const toggles=words.map((word,i)=>{
+      const control=el('button',word);control.type='button';control.id=`${axis}-${i}`;
+      control.onclick=()=>apply(()=>{state[axis]=i;});$(axis).append(control);return control;
+    });
+    return [axis,toggles];
+  });
+  function apply(fn){ if(conflict)return; refresh();fn();persist();paint(); }
+  const bind=(id,fn)=>{$(id).onclick=()=>apply(fn);};
+  const beds=state.bed.map((_,i)=>{
+    const bed=el('button','');bed.type='button';bed.id=`bed-${i}`;
+    const title=el('span',''),bloom=el('small','');bed.append(title,bloom);
+    bed.onclick=()=>apply(()=>{state.bed[i]=(state.bed[i]+1)%3;state.bloom[i]=22;});
+    $('beds').append(bed);return [title,bloom];
+  });
+  const listMemo=new Map();
+  function choices(id,units){
+    const signature=units.map(u=>`${u.id}/${u.egg<0}/${u.favorite}/${u.crown}`).join();
+    if(listMemo.get(id)!==signature){
+      $(id).replaceChildren(...units.map(u=>{
+        const mark=u.egg>=0?'卵':u.favorite?'★':icons[u.species];
+        const node=el('button',`${mark} ${name(u)}`);node.type='button';node.dataset.animal=String(u.id);
+        node.setAttribute('aria-label',`${name(u)} ${N.kinds[u.species].name}${u.egg>=0?'の卵':''}`);node.onclick=()=>select(u.id);return node;
+      }));
+      listMemo.set(id,signature);
+    }
+    for(const node of $(id).children)node.setAttribute('aria-pressed',String(Number(node.dataset.animal)===picked));
+  }
+  function goal(){
+    if(!state.notes.includes(0))return ['hatch',0];
+    if(!state.habitats.includes(1))return ['bell',1];
+    if(!state.notes.includes(2))return ['pollinate',1];
+    if(!state.habitats.includes(2))return ['shell',2];
+    if(!state.notes.includes(5))return ['crown',2];
+    return ['family',0];
+  }
+  bind('next-env',()=>{
+    const [,species]=goal(), k=N.kinds[species];state.light=k.light;state.tide=k.tide;
+    if(!state.bed.includes(species)){state.bed[species]=species;state.bloom[species]=22;}
+  });
+  bind('favorite',()=>{const u=byId(picked);if(u)u.favorite=!u.favorite;});
+  bind('parent',()=>{
+    if(!N.chooseParent(state,picked)){banner('親を選ぶときは、水槽にいる同じ種の成体を2匹選びます。');return;}
+    $('return-note').hidden=true;
+  });
+  bind('forget-pair',()=>{state.pair=[];});
+  bind('archive',()=>{
+    if(!N.move(state,picked)){banner('水槽がいっぱいです。先に水槽の個体を保護槽へ移しましょう。');return;}
+    if(byId(picked)?.archived)$('reserve').open=true;
+  });
+  bind('expand',()=>N.expand(state));
+  for(const id of [1,2])bind(`send-${id}`,()=>{if(N.dispatch(state,id))voyageMessage=`${W.habitats[id]}へ調査船を送りました。`;});
+
+  function describeEvent(item){
+    const unit=byId(item.unit), kind=N.kinds[item.species].name;
+    if(item.code==='note')return `図鑑に記録 · ${N.notes[item.unit]??'観測'}`;
+    if(item.code==='hatch')return `${name(unit)}が孵化 · ${kind}`;
+    if(item.code==='egg')return `${kind}の卵が産まれた`;
+    if(item.code==='crown')return `${name(unit)}に潮冠が現れた`;
+    if(item.code==='known')return `調査船が帰還 · ${kind}の生息を再確認`;
+    return `${item.code==='discovery'?'航海から':'植え床に'}${kind}の卵が届いた`;
+  }
+  function paint(){
+    const live=N.active(state), reserved=state.units.filter(u=>u.archived);
+    set('population',`水槽 ${live.length} / ${N.capacity(state)}`);set('water',`水の澄み ${Math.round(state.water)}`);set('research',`観測 ${state.notes.length} / ${N.notes.length}`);
+    set('tank-label',`植え床 ${state.bed.length} · ${definition('lights',state.light)} / ${definition('tides',state.tide)}`);
+    const [hint,species]=goal();
+    if(hint!==lastTheme){const mio=$('mio');mio.replaceChildren(el('b','ミオ'),document.createTextNode(W.hints[hint]));lastTheme=hint;}
+    set('condition',`${N.kinds[species].name}の観測 · ${W.lights[N.kinds[species].light]}＋${W.tides[N.kinds[species].tide]}`);
+    $('next-env').hidden=hint==='hatch'||N.suited(state,species);
+    for(const [axis,toggles] of steps)toggles.forEach((node,i)=>node.setAttribute('aria-pressed',String(state[axis]===i)));
+    beds.forEach(([title,bloom],i)=>{title.textContent=N.plants[state.bed[i]];bloom.textContent=`${Math.round(state.bloom[i])}%`;});
+    choices('specimens',live);choices('stored',reserved);set('reserve-count',reserved.length);
+    const unit=byId(picked);
+    if(unit){
+      set('name',name(unit));set('specimen-glyph',icons[unit.species]);
+      const age=unit.archived?'保護槽で休止':unit.egg>=0?`孵化まで ${Math.ceil(unit.egg)}目盛り`:N.mature(unit)?tank.behavior(unit.id):'幼体・成長中';
+      set('individual',`${N.kinds[unit.species].name}${unit.crown?'・潮冠':''} ／ 第${unit.generation+1}世代 ／ ${age}`);
+      set('traits',`${N.colors[unit.gene[0]]}の体・${N.colors[unit.gene[1]]}の${unit.species===0?'ひれ':'縁'} ／ ${N.marks[N.pattern(unit)]}${unit.gleam?' ／ 月光変異':''}`);
+      set('gene',`模様因子 ${unit.gene[2]}＋${unit.gene[3]}${unit.parents.length?` ／ 親 ${unit.parents.map(id=>byId(id)?name(byId(id)):'—').join('・')}`:''}`);
+      button('favorite',unit.favorite?'★ お気に入り解除':'☆ お気に入り');
+      button('parent',state.pair.includes(unit.id)?'親の指定を外す':'繁殖する親に指定',unit.archived||!N.mature(unit));
+      button('archive',unit.archived?'水槽へ戻す':'保護槽へ移す',unit.archived&&live.length>=N.capacity(state));
+    }
+    $('forget-pair').hidden=!state.pair.length;
+    const paired=state.pair.length?`指定親 ${state.pair.map(id=>name(byId(id))).join('・')}${state.pair.length===1?' ／ 同種の成体をもう1匹':''}`:'適した環境で同種の成体が自動で繁殖します。';
+    set('pair',live.length>=N.capacity(state)?`${paired} 水槽が満員のため産卵待ち。保護槽に移すと空きができます。`:paired);
+    const progress=state.notes.length;
+    set('next-note',progress===N.notes.length?'全観測を記録済み。別の家系や月光変異を育ててみよう。':'暮らしの変化を見つけると記録が埋まります。');
+    const listKey=state.notes.join(',');
+    if(listMemo.get('notes')!==listKey){
+      $('notes').replaceChildren(...N.notes.map((n,i)=>{const done=state.notes.includes(i), row=el('li',`${done?'✓':'○'} ${n}`);if(done)row.className='done';return row;}));listMemo.set('notes',listKey);
+    }
+    const lineage=Math.max(1,...state.units.map(u=>u.generation+1)), variants=state.units.filter(u=>u.gleam&&u.egg<0).length;
+    set('lineage',`最高 第${lineage}世代 · 月光変異 ${variants}匹${progress>=4&&!variants?' ／ 植え床を育て、澄んだ水で産卵を待つ':''}`);
+    button('expand',state.expansion===2?'観測槽 12枠':`観測槽を広げる ＋3枠 · 観測${state.expansion?4:2}件`,state.expansion===2||progress<(state.expansion?4:2));
+    const journalKey=JSON.stringify(state.log);
+    if(listMemo.get('journal')!==journalKey){$('journal').replaceChildren(...state.log.map(item=>el('li',describeEvent(item))));listMemo.set('journal',journalKey);}
+    paintVoyage();
+  }
+
+  const board=$('chart'), glyphs={home:'⌂',empty:'·',shard:'◇',relay:'⊕',storm:'ϟ',relic:'✦',signal:'◎'};
+  const cells=Array.from({length:S.COLS*S.ROWS},(_,i)=>{
+    const b=el('button','');b.type='button';b.dataset.index=String(i);b.onclick=()=>apply(()=>go(i));board.append(b);return b;
+  });
+  for(const sector of [1,2])bind(`sail-${sector}`,()=>{
+    if(S.begin(state.passage,sector,'recover'))voyageMessage=`${W.habitats[sector]}へ出航。遺物や信号が卵の手がかりです。`;
+  });
+  bind('wait-phase',()=>{const result=S.wait(state.passage);if(result.ended)finish();});
+  bind('reset-voyage',()=>{state.passage=freshVoyage();voyageMessage='調査船は港へ戻りました。次の航海を始められます。';});
+  $('voyage-open').onclick=()=>{$('voyage-panel').hidden=false;paintVoyage();};
+  function go(i){const result=S.move(state.passage,i);if(result.ended)finish();}
+  function finish(){
+    const last=state.passage.last;
+    if(!last?.success){voyageMessage='無事に救助されました。持ち帰った観測はありません。';return;}
+    const sector=last.sector;
+    if(last.newRelics?.length||last.qualified||last.score>=6){
+      if(!state.ledgers.includes(sector))state.ledgers.push(sector);
+      voyageMessage=N.find(state,sector,'discovery')?`帰港 · ${N.kinds[sector].name}の卵を持ち帰りました。`:'帰港 · 生息地を記録しました。既知の種はいまの水槽で繁殖できます。';
+    }else voyageMessage='帰港 · もう少し外まで調べると、卵の生息地を記録できます。';
+  }
+  function paintVoyage(){
+    const away=state.away, run=state.passage.run;
+    set('voyage-state',away?`調査船 · ${W.habitats[away.species]}からあと${Math.max(0,away.ends-state.tick)}秒`:
+      voyageMessage||`生息地 ${state.habitats.length} / 2 · 実地観測 ${state.ledgers.length} / 2`);
+    for(const id of [1,2]){
+      button(`send-${id}`,state.habitats.includes(id)?`${W.habitats[id]} · 発見済み`:`${W.habitats[id]}に調査船`,!state.notes.includes(0)||!!away||state.habitats.includes(id));
+      $(`sail-${id}`).disabled=!!run;
+    }
+    if($('voyage-panel').hidden)return;
+    $('wait-phase').disabled=!run||run.fuel<=S.waitCost(run);$('reset-voyage').disabled=!run;
+    const map=run?S.mapFor(run):null;
+    const route=run?S.returnRoute(run):null;
+    set('voyage-guide',run?`燃料 ${run.fuel} / ${run.maxFuel} · 次は${S.PHASES[S.nextPhase(run)]} · ${route?`灯台港まで${route.steps.length-1}手`:'帰路なし'}`:'航路は上下左右に進み、◆印の発見を集めて左側の灯台港に戻ります。');
+    cells.forEach((node,i)=>{
+      const terrain=map?.[i], kind=terrain?.kind??(i===S.HOME?'home':'empty');
+      const spent=run?.used.includes(i), here=run?.position===i;
+      node.textContent=here?'▲':spent?'·':glyphs[kind]??'◎';node.dataset.kind=here?'ship':kind==='relic'||kind==='signal'?'sample':kind;
+      node.setAttribute('aria-label',`${S.coordinate(i)} ${here?'現在地':kind==='home'?'灯台港':kind==='relic'?'遺物':kind==='signal'?'信号':''}`.trim());
+      node.disabled=!run||S.distance(run.position,i)!==1||S.cost(run,terrain)>run.fuel;
+    });
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh(true);paint();}else persist();});
+  refresh(true);paint();
+  setInterval(()=>{if(!document.hidden){refresh();paint();}},1000);
+})();
+
+</script>
+</body>
+</html>

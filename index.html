@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-cJ4++ygrYcdXwE/ofrqqbGDTSLTkl9pK4xhp0UsEqK4='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-LbUjW/tKFjTepgzmp8dLp2EqY2AyD321nozA97zcMpg='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1322">
@@ -25,11 +25,12 @@ p, summary { line-height: 1.65; color: #c4d2e4; }
 .current { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 26px; padding: clamp(14px, 3.2vw, 26px); border: 1px solid #71a79f; border-radius: 12px; background: #12283a; }
 .play, .trial a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 13px; border-radius: 7px; text-decoration: none; font-weight: 700; }
 .play { flex: none; background: #a0ebdd; color: #102638; }
-.trials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 26px; }
+.trials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 26px; }
 .trial { display: flex; flex-direction: column; min-width: 0; min-height: 192px; padding: 14px; border: 1px solid #465d76; border-radius: 11px; background: #142237; }
 .a { --accent: #ffd796; }
 .b { --accent: #b7cdfd; }
 .c { --accent: #a5ebcc; }
+.d { --accent: #f0c8ed; }
 .trial > p:last-of-type { flex: 1; margin-bottom: 10px; }
 .trial a { border: 1px solid var(--accent); color: var(--accent); }
 .play:hover { background: #c3fff2; }
@@ -40,6 +41,7 @@ details { margin-top: 10px; }
 summary { cursor: pointer; min-height: 44px; padding: 8px 0; color: #a0ebdd; }
 footer { border-top: 1px solid #3b506a; margin-top: 22px; padding-top: 12px; font-size: .83rem; }
 footer a { color: #a0ebdd; }
+@media (max-width: 860px) { .trials { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) {
   .hero { min-height: 224px; }
   .current { display: grid; }
@@ -54,19 +56,20 @@ footer a { color: #a0ebdd; }
     <header class="hero">
       <p class="signal">STAR TIDE</p>
       <h1>星潮航路 <small>試遊港</small></h1>
-      <p>潮を読んで星の海を渡るブラウザゲーム。<br>現行版と、港や船団を動かす3つの試作を遊べます。</p>
+      <p>潮を読んで星の海を渡るブラウザゲーム。<br>現行版と、星海を舞台にした4つの試作を遊べます。</p>
     </header>
     <section class="current" aria-labelledby="current-name">
       <div><p class="signal">現行版 · v0.22.0</p><h2 id="current-name">星潮航路</h2><p>燃料と位相を読み、星片や遺物を探して灯台港へ帰る航海。船を育てて、未知の航路や施設へ。</p></div>
       <a class="play" href="star-tide.html">現行版を遊ぶ <span aria-hidden="true">↗</span></a>
     </section>
     <section aria-labelledby="trials-title" class="trial-area">
-      <h2 id="trials-title">3つの比較試作</h2>
-      <p>灯台を守り記録に挑む、艦を集めて強敵を崩す、船を配して航路網を広げる。3案の序盤と育成を遊び比べられます。</p>
+      <h2 id="trials-title">4つの比較試作</h2>
+      <p>灯台防衛、船団戦、港経営、星海の生態観測を遊び比べられます。</p>
       <div class="trials">
         <article class="trial a"><p class="signal">A · タワーディフェンス</p><h3>灯の番</h3><p>星獣に応じて自動砲の射法を変える。固定装備の防衛試練で自己記録に挑む。</p><a href="star-tide-field-a.html">灯の番を遊ぶ <span aria-hidden="true">↗</span></a></article>
         <article class="trial b"><p class="signal">B · 船団オートバトル</p><h3>潮目の船団</h3><p>5隻から3隻を選び、装備と隊列で連携。潮殻の主の障壁を崩して突破する。</p><a href="star-tide-field-b.html">潮目の船団を遊ぶ <span aria-hidden="true">↗</span></a></article>
         <article class="trial c"><p class="signal">C · 港経営・海域開拓</p><h3>星渡りの港</h3><p>快速艇と重輸送船を使い分ける。需給に合わせて配船し、5つの海域を結ぶ。</p><a href="star-tide-field-c.html">星渡りの港を遊ぶ <span aria-hidden="true">↗</span></a></article>
+        <article class="trial d"><p class="signal">D · 生態系と箱庭育成</p><h3>星潮ゆりかご</h3><p>光と潮で水槽の暮らしが変わる。星海の生き物を見つけ、何世代も育てる。</p><a href="star-tide-nursery.html">星潮ゆりかごを遊ぶ <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
     <section class="notes" aria-labelledby="save-title">
