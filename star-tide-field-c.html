@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ja" data-game="c">
 <head><meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L71vr8zQbL58Izzt2mIh5Xbx5zWwU3sgcOKdmLO/Mxw='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BqzKT4KIXbRunv1FJ5FQ5GP9AcJFL2trL0TS72Q63to='; style-src 'sha256-i/rIoTMnSL70mx/cqTO44dPLlJIkH+vcw7wznzZUe4M='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星渡りの港 · 星潮航路</title><style>
 :root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[hidden]{display:none!important}
 [data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
 *{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
 .deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
@@ -19,12 +20,12 @@
     <section class="screen" aria-label="輸送と開拓の星図"><canvas id="field" width="960" height="460" aria-label="灯台港と採石場、培養所、外縁を結ぶ輸送航路。三角の船が荷を運ぶ"></canvas><p id="event" class="event" role="status">一号船は鉱片を積んで帰港中。港に着くと鉱片が増えます。</p></section>
     <div class="tags" aria-label="資源の色"><span><i class="tag-dot tag-amber"></i>採石場の鉱片</span><span><i class="tag-dot tag-teal"></i>培養所の藻</span><span><i class="tag-dot"></i>外縁の結晶</span></div>
     <div class="split"><section class="station" aria-labelledby="routes-title"><h2 id="routes-title">船を配属する</h2><div class="rail">
-      <div class="slot"><h3>一号船</h3><small id="ship-0">鉱片を輸送</small><button id="route-0" type="button">航路を変更</button></div>
-      <div class="slot"><h3>二号船</h3><small id="ship-1">未建造</small><button id="route-1" type="button">未建造</button></div>
-      <div class="slot"><h3>三号船</h3><small id="ship-2">未建造</small><button id="route-2" type="button">未建造</button></div>
+      <div class="slot"><h3>一号船</h3><small id="ship-0">鉱片を輸送</small><button id="route-0" type="button">航路を変更</button><button id="rig-0" type="button" hidden>船体を変更</button></div>
+      <div class="slot"><h3>二号船</h3><small id="ship-1">未建造</small><button id="route-1" type="button">未建造</button><button id="rig-1" type="button" hidden>船体を変更</button></div>
+      <div class="slot"><h3>三号船</h3><small id="ship-2">未建造</small><button id="route-2" type="button">未建造</button><button id="rig-2" type="button" hidden>船体を変更</button></div>
     </div></section>
     <section class="station" aria-labelledby="works-title"><h2 id="works-title">設備と開拓</h2><div class="rail">
-      <div class="slot"><h3>新航路</h3><small id="expand-note">培養所へつなぐ</small><button id="expand" class="primary" type="button">鉱片12</button></div>
+      <div class="slot"><h3>新航路</h3><small id="expand-note">培養所へつなぐ</small><button id="expand" class="primary" type="button">鉱片12</button><button id="survey" type="button" hidden>調査灯</button></div>
       <div class="slot"><h3>造船所</h3><small id="fleet-note">二号船を追加</small><button id="fleet" type="button">鉱片16</button></div>
       <div class="slot"><h3 id="works-name">荷役桟橋</h3><small id="works-note">積載量を増やす</small><button id="works" type="button">鉱片14</button></div>
     </div></section></div>
@@ -33,6 +34,7 @@
       <div class="split"><div class="slot"><h3>潮見の中継灯</h3><p>引潮での減速を解消する。往復時間を短縮。</p><button id="beacon" type="button">鉱片28＋藻14＋結晶20</button></div>
       <div class="slot"><h3>外縁荷揚げ場</h3><p>外縁便だけ積載＋4。結晶が貯まってから運ぶ方針向け。</p><button id="crane" type="button">鉱片38＋藻10＋結晶18</button></div></div>
     </section>
+    <section id="logistics" class="station slot" aria-labelledby="logistics-title" hidden><h2 id="logistics-title">航路協定</h2><p id="contract"></p><p id="flow"></p><button id="dispatch" type="button">需給配船を使う</button></section>
     <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。資源・施設・配属を保存。</span></footer>
   </main>
   <script>
@@ -161,46 +163,58 @@
   const F=Field,{integer,path,clamp}=F;
   const port={x:245,y:260};
   const sites=[
-    {title:'採石場',goods:'鉱片',color:'#ffd384',x:467,y:102,supply:1.25,speed:.21,points:[[263,241],[332,177],[396,111],[467,102]]},
-    {title:'培養所',goods:'培養藻',color:'#8cfbd3',x:620,y:346,supply:1.06,speed:.15,points:[[266,274],[398,284],[511,358],[620,346]]},
-    {title:'外縁の灯',goods:'結晶',color:'#c6b9ff',x:830,y:133,supply:.79,speed:.104,points:[[263,253],[431,210],[568,174],[710,214],[830,133]]},
+    {title:'採石場',goods:'鉱片',resource:0,color:'#ffd384',x:467,y:102,supply:1.25,speed:.21,points:[[263,241],[332,177],[396,111],[467,102]]},
+    {title:'培養所',goods:'培養藻',resource:1,color:'#8cfbd3',x:620,y:346,supply:1.06,speed:.15,points:[[266,274],[398,284],[511,358],[620,346]]},
+    {title:'外縁の灯',goods:'結晶',resource:2,color:'#c6b9ff',x:830,y:133,supply:.79,speed:.104,points:[[263,253],[431,210],[568,174],[710,214],[830,133]]},
+    {title:'風除け港',goods:'培養藻',resource:1,color:'#a9efcf',x:865,y:320,supply:1.7,speed:.14,points:[[266,274],[398,284],[511,358],[620,346],[762,379],[865,320]]},
+    {title:'夜明け礁',goods:'結晶',resource:2,color:'#ffb9eb',x:696,y:73,supply:1.48,speed:.090,points:[[263,253],[431,210],[568,174],[633,113],[696,73]]},
   ];
   const config={expansions:[[12,0,0],[22,9,0]],fleet:[[16,0,0],[26,11,0]],work:[[14,0,0],[18,7,0],[24,10,8]]};
   const charters={beacon:[28,14,20],crane:[38,10,18]};
+  const permits=[[54,35,24],[70,52,42]];
+  const rigs=[{name:'標準船',speed:1,hold:0},{name:'快速艇',speed:1.48,hold:-2},{name:'重輸送船',speed:.85,hold:7}];
+  const contracts=[{name:'並行輸送',needs:[[0,24],[1,20],[2,16]],bonus:[16,10,8]},
+    {name:'風除けの補給網',needs:[[0,45],[3,38]],bonus:[24,20,18]},
+    {name:'夜明けの連絡線',needs:[[3,52],[4,45]],bonus:[35,24,32]},
+    {name:'外縁巡回',needs:[[2,48],[3,44],[4,54]],bonus:[38,25,34]},
+    {name:'浅瀬の代替便',needs:[[0,44],[1,48],[4,46]],bonus:[34,36,23]},
+    {name:'全港の連絡便',needs:[[0,28],[1,26],[2,32],[3,35],[4,36]],bonus:[35,30,32]}];
   const currency=['鉱片','藻','結晶'];
   const describe=cost=>cost.map((quantity,i)=>quantity?`${currency[i]}${quantity}`:'').filter(Boolean).join('＋');
 
   F.run('c',v=>{
-    const routes=integer(v?.routes,1,3,1), fleet=integer(v?.fleet,1,3,1);
+    const routes=integer(v?.routes,1,5,1), fleet=integer(v?.fleet,1,3,1);
     return {routes,fleet,warehouse:v?.warehouse===true,stage:integer(v?.stage,0,3),survey:integer(v?.survey,0,5000),
       beacon:v?.beacon===true,crane:v?.crane===true,
       stock:[0,1,2].map(i=>integer(v?.stock?.[i],0,20000,i===0?8:0)),
       assignment:Array.from({length:fleet},(_,i)=>integer(v?.assignment?.[i],0,routes-1,i%routes)),
-      delivered:[0,1,2].map(i=>integer(v?.delivered?.[i],0,100000))};
+      delivered:[0,1,2].map(i=>integer(v?.delivered?.[i],0,100000)),rig:Array.from({length:fleet},(_,i)=>integer(v?.rig?.[i],0,2)),
+      dispatch:v?.dispatch===true,agreement:integer(v?.agreement,0,20000),progress:sites.map((_,i)=>integer(v?.progress?.[i],0,20000))};
   },save=>{
-    const fx=F.effectList(), stores=[5,1,1];
-    const create=i=>({i,dest:save.assignment[i],pos:0,home:false,load:0,dwell:0});
+    const fx=F.effectList(), stores=[5,1,1,1,1], arrivals=[];
+    const create=i=>({i,dest:save.assignment[i],pos:0,home:false,load:0,dwell:0,rig:save.rig[i]});
     const ships=Array.from({length:save.fleet},(_,i)=>create(i));
     if(!save.delivered.some(Boolean)&&ships.length===1&&save.routes===1)Object.assign(ships[0],{pos:.36,home:true,load:4});
-    let tide=0, event='一号船の最初の貨物が帰港します。届いた鉱片で培養所を開こう。';
+    let tide=0,time=0,event=save.routes===1?'一号船の最初の貨物が帰港します。届いた鉱片で培養所を開こう。':'輸送を再開しました。航路協定と資材を確認できます。';
     const capacity=()=>4+save.stage*2;
     const can=cost=>cost&&cost.every((n,i)=>save.stock[i]>=n);
     function pay(cost) { if(!can(cost))return false;save.stock=save.stock.map((v,i)=>v-cost[i]);return true; }
+    const mayExpand=()=>save.routes<3||((save.beacon||save.crane)&&save.survey>0);
+    const expansionCost=()=>save.routes<3?config.expansions[save.routes-1]:permits[save.routes-3];
+    const surveyCost=()=>[12+Math.min(save.survey,12)*2,8,12];
     function expand(){
-      if(save.routes===3){
-        if(pay([12+Math.min(save.survey,12)*2,8,12])){
-          save.survey++;fx.add(830,133,'#e5d9ff',95);event='調査灯を増設。外縁で結晶が貯まる速度が上がった。';
-        }
-        return;
-      }
-      if(!pay(config.expansions[save.routes-1]))return;
+      if(!mayExpand()||!pay(expansionCost()))return;
       const site=sites[save.routes++];stores[save.routes-1]=4;
       fx.add(site.x,site.y,site.color,76);
       event=`${site.title}への航路を開通。船の「配属先」を押すと次の便から向かいます。`;
     }
+    function survey(){
+      if(save.routes<3||!pay(surveyCost()))return;
+      save.survey++;fx.add(830,133,'#e5d9ff',95);event='調査灯を増設。外縁で結晶が貯まる速度が上がった。';
+    }
     function buildFleet(){
       if(!pay(config.fleet[save.fleet-1]))return;
-      save.assignment.push((save.fleet)%save.routes); ships.push(create(save.fleet)); save.fleet++;
+      save.assignment.push((save.fleet)%save.routes);save.rig.push(0); ships.push(create(save.fleet)); save.fleet++;
       fx.add(port.x,port.y,'#aaf3e0',85);event='新造船が発進。複数の資源を同時に運べるようになった。';
     }
     function works(){
@@ -212,7 +226,7 @@
     function route(i){
       if(i>=save.fleet||save.routes<2)return;
       save.assignment[i]=(save.assignment[i]+1)%save.routes;
-      event=`${i+1}号船を${sites[save.assignment[i]].title}へ。いまの輸送は持ち帰ります。`;
+      event=`${i+1}号船の希望先は${sites[save.assignment[i]].title}。いまの輸送は持ち帰ります。`;
     }
     function charter(id){
       if(save.routes<3||save[id]||!pay(charters[id]))return;
@@ -220,32 +234,66 @@
       if(id==='beacon') { fx.add(710,214,'#b7f7ed',95); event='潮見の中継灯が点灯。外縁航路の船は引潮でも減速しません。'; }
       else { fx.add(830,133,'#c6b9ff',95); event='外縁荷揚げ場が完成。外縁便は結晶を4個多く積めます。'; }
     }
+    const agreement=()=>contracts[save.agreement<3?save.agreement:3+(save.agreement-3)%3];
+    function nextRoute(ship){
+      if(!save.dispatch)return save.assignment[ship.i];
+      let choice=save.assignment[ship.i], score=-Infinity;
+      const needs=agreement().needs;
+      for(let i=0;i<save.routes;i++) {
+        const needed=needs.find(([site])=>site===i)?.[1]??0;
+        const reserved=ships.filter(other=>other!==ship&&other.dest===i).length;
+        const scarcity=Math.max(0,needed-save.progress[i])/Math.max(1,needed);
+        const result=scarcity*12+Math.min(7,stores[i])*.8-reserved*7+(i===save.assignment[ship.i]?2:0);
+        if(result>score){score=result;choice=i;}
+      }
+      return choice;
+    }
+    function unload(ship,dock){
+      const cargo=dock.resource;
+      save.stock[cargo]=Math.min(20000,save.stock[cargo]+ship.load);
+      save.delivered[cargo]=Math.min(100000,save.delivered[cargo]+ship.load);
+      save.progress[ship.dest]=Math.min(20000,save.progress[ship.dest]+ship.load);
+      arrivals.push({time,quantity:ship.load});
+      event=`${ship.i+1}号船が帰港 · ${dock.goods}＋${ship.load}。`;
+      const term=agreement();
+      if(save.routes>=3&&term.needs.every(([id,amount])=>save.progress[id]>=amount)){
+        save.stock=save.stock.map((n,i)=>Math.min(20000,n+term.bonus[i]));
+        save.agreement=Math.min(20000,save.agreement+1);save.progress=sites.map(()=>0);
+        event=`協定成立 · ${term.name}。次は「${agreement().name}」。`;
+      }
+      fx.add(port.x,port.y,dock.color,75);
+    }
     function ferry(ship,dt){
       if(ship.dwell>0){ship.dwell-=dt;return;}
       const dock=sites[ship.dest];
-      const outer=ship.dest===2&&tide<.46&&!save.beacon ? .65 : 1;
-      ship.pos+=dt*dock.speed*outer*(ship.home?-1:1);
+      const outer=ship.dest>=2&&ship.dest!==3&&tide<.46&&!save.beacon ? .65 : 1;
+      const hull=rigs[ship.rig];
+      ship.pos+=dt*dock.speed*outer*hull.speed*(ship.home?-1:1);
       if(ship.pos>=1&&!ship.home){
         if(stores[ship.dest]<1){ship.pos=1;return;}
-        ship.load=Math.min(capacity()+(ship.dest===2&&save.crane?4:0),Math.floor(stores[ship.dest]));
+        ship.load=Math.min(capacity()+hull.hold+(dock.resource===2&&save.crane?4:0),Math.floor(stores[ship.dest]));
         stores[ship.dest]-=ship.load; ship.pos=1; ship.home=true; ship.dwell=save.warehouse?.12:.5;
         fx.add(dock.x,dock.y,dock.color,40);
       } else if(ship.pos<=0&&ship.home){
-        save.stock[ship.dest]=Math.min(20000,save.stock[ship.dest]+ship.load);
-        save.delivered[ship.dest]=Math.min(100000,save.delivered[ship.dest]+ship.load);
-        event=`${ship.i+1}号船が帰港 · ${dock.goods}＋${ship.load}。`;
-        fx.add(port.x,port.y,dock.color,75);
-        ship.home=false;ship.pos=0;ship.load=0;ship.dest=save.assignment[ship.i];ship.dwell=save.warehouse?.17:.69;
+        unload(ship,dock);
+        ship.home=false;ship.pos=0;ship.load=0;ship.dest=nextRoute(ship);ship.rig=save.rig[ship.i];ship.dwell=save.warehouse?.17:.69;
       }
     }
     const nextGoal=()=>save.routes===1?'目標 · 鉱片12で培養所へ':save.fleet===1?'目標 · 二号船を建造して並行輸送':
-      save.routes===2?'目標 · 鉱片と培養藻で外縁へ':save.survey===0?'目標 · 3種の資源で外縁に調査灯を設置':`外縁の調査灯 ${save.survey}基 · 三つの航路が開通`;
+      save.routes===2?'目標 · 鉱片と培養藻で外縁へ':save.survey===0?'目標 · 3種の資源で外縁に調査灯を設置':
+        !mayExpand()?'目標 · 外縁航路を整備して外へ':save.routes<5?`目標 · ${sites[save.routes].title}へ開拓`:`協定 ${save.agreement}件 · 次は${agreement().name}`;
     return {
-      mount(on){on('expand',expand);on('fleet',buildFleet);on('works',works);for(let i=0;i<3;i++)on(`route-${i}`,()=>route(i));Object.keys(charters).forEach(id=>on(id,()=>charter(id)));},
+      mount(on){on('expand',expand);on('survey',survey);on('fleet',buildFleet);on('works',works);on('dispatch',()=>{save.dispatch=!save.dispatch;});
+        for(let i=0;i<3;i++){
+          on(`route-${i}`,()=>route(i));
+          on(`rig-${i}`,()=>{if(i>=save.fleet)return;save.rig[i]=(save.rig[i]+1)%rigs.length;event=`${i+1}号船は次便から${rigs[save.rig[i]].name}。`;});
+        }
+        Object.keys(charters).forEach(id=>on(id,()=>charter(id)));},
       save:()=>save,
       step(dt){
-        tide=(tide+dt*.054)%1;
-        for(let i=0;i<save.routes;i++)stores[i]=Math.min(13+save.stage*4,stores[i]+(sites[i].supply+(i===2?Math.min(15,save.survey)*.17:0))*dt);
+        time+=dt;tide=(tide+dt*.054)%1;
+        while(arrivals.length&&arrivals[0].time<time-30)arrivals.shift();
+        for(let i=0;i<save.routes;i++)stores[i]=Math.min(13+save.stage*4,stores[i]+(sites[i].supply+(sites[i].resource===2?Math.min(15,save.survey)*.17:0))*dt);
         ships.forEach(ship=>ferry(ship,dt));
       },
       draw(t,dt){
@@ -263,7 +311,7 @@
               F.poly([[x,y-5],[x+5,y],[x,y+5],[x-5,y]],dock.color);
             }
           } else F.label('未開通',dock.x,dock.y+6,'#a5afbd',17);
-          F.label(dock.title,dock.x,dock.y+(i===1?64:-55),open?dock.color:'#a5afbd',24);
+          F.label(dock.title,dock.x,dock.y+([1,4].includes(i)?64:-55),open?dock.color:'#a5afbd',24);
         });
         const size=49+save.stage*5;
         F.circle(port.x,port.y,size+6,'#16364180','#9ddad07d',2);
@@ -280,7 +328,7 @@
         ships.forEach(ship=>{
           const dock=sites[ship.dest], p=path(dock.points,ship.pos);
           const offset=(ship.i-1)*10;
-          F.ship(p.x,p.y+offset,p.angle+(ship.home?Math.PI:0),dock.color,2,1.25);
+          F.ship(p.x,p.y+offset,p.angle+(ship.home?Math.PI:0),dock.color,[2,0,1][ship.rig],1.25);
           if(ship.load)F.label(`◆ ${ship.load}`,p.x,p.y+offset-22,dock.color,20);
         });
         fx.draw(dt);
@@ -288,9 +336,11 @@
       ui(){
         ['ore','kelp','crystal'].forEach((id,i)=>F.text(id,save.stock[i]));
         F.text('goal',nextGoal());F.text('event',event);
-        F.text('expand-note',save.routes===1?'培養所へ延伸':save.routes===2?'外縁航路へ延伸':`結晶を増産 · 調査灯 ${save.survey}基`);
-        const next=save.routes<3?config.expansions[save.routes-1]:[12+Math.min(save.survey,12)*2,8,12];
-        F.button('expand',describe(next),!can(next));
+        F.text('expand-note',save.routes===5?'全5航路を開通':mayExpand()?`${sites[save.routes].title}へ延伸`:'調査灯と外縁整備が必要');
+        const next=expansionCost();
+        F.button('expand',next?describe(next):'全航路開拓',!mayExpand()||!can(next));
+        F.$('survey').hidden=save.routes<3;
+        F.button('survey',`調査灯 ${save.survey}基 · ${describe(surveyCost())}`,!can(surveyCost()));
         F.text('fleet-note',save.fleet===3?'3隻で運航可能':'別の航路を同時に運航');
         F.button('fleet',save.fleet===3?'造船完了':describe(config.fleet[save.fleet-1]),!can(config.fleet[save.fleet-1]));
         F.text('works-name',save.stage===2||save.warehouse?'仕分け棟':'荷役桟橋');
@@ -298,9 +348,15 @@
         F.button('works',save.warehouse?'設備完成':describe(config.work[save.stage]),!can(config.work[save.stage]));
         F.$('charters').hidden=save.routes<3;
         Object.entries(charters).forEach(([id,cost])=>F.button(id,save[id]?'稼働中':describe(cost),save[id]||!can(cost)));
+        F.$('logistics').hidden=save.routes<3;
+        F.text('contract',`${agreement().name} ／ ${agreement().needs.map(([id,n])=>`${sites[id].title} ${Math.min(n,save.progress[id])}/${n}`).join(' · ')}`);
+        F.text('flow',`成立 ${save.agreement}件 · 直近30秒の納入 ${arrivals.reduce((total,arrival)=>total+arrival.quantity,0)}個`);
+        F.button('dispatch',save.dispatch?'需給配船：入 · 船が不足先へ':'需給配船：切 · 指定航路へ');
         for(let i=0;i<3;i++){
           F.button(`route-${i}`,i>=save.fleet?'未建造':save.routes===1?'採石場':`配属 · ${sites[save.assignment[i]].title}`,i>=save.fleet||save.routes===1);
           const ship=ships[i]; F.text(`ship-${i}`,ship?(ship.home?`${sites[ship.dest].goods} ${ship.load}個を運搬中`:ship.pos>=1?`${sites[ship.dest].goods}を積み込み待ち`:`${sites[ship.dest].title}へ航行`):'造船所で建造');
+          F.$(`rig-${i}`).hidden=i>=save.fleet||save.routes<3;
+          if(i<save.fleet){const hull=rigs[save.rig[i]];F.button(`rig-${i}`,`${hull.name} · ${hull.hold>0?`積載＋${hull.hold}`:hull.hold<0?'速度↑ 積載↓':'切替'}`);}
         }
       },
     };

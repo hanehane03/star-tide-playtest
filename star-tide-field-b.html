@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ja" data-game="b">
 <head><meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tu4M+sCLGYOSaYaDyks1+wSJWpqs+eoZMyt/mS/yf6E='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oBjdlquHi8cBs6AAS5p7EE9es2FD3b0vNK2pHj4R5eg='; style-src 'sha256-i/rIoTMnSL70mx/cqTO44dPLlJIkH+vcw7wznzZUe4M='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮目の船団 · 星潮航路</title><style>
 :root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[hidden]{display:none!important}
 [data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
 *{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
 .deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
@@ -19,10 +20,11 @@
     <section class="screen" aria-label="船団戦の戦況"><canvas id="field" width="960" height="460" aria-label="左から味方三隻、右から星獣の敵船が進み、距離ごとの武器で交戦する海域"></canvas><p id="event" class="event" role="status">前衛に護航艇を置けば砲火を引き受けます。</p></section>
     <div class="battle-order"><button id="launch" class="primary" type="button">戦闘開始</button><span id="formation" class="support">前衛・中衛・後衛をタップして入れ替える</span></div>
     <section class="station" aria-labelledby="ships"><h2 id="ships">配置と装備</h2><div class="rail">
-      <div class="slot"><h3 id="title-0">護航艇</h3><p>短射程の連射。前に出て敵の砲火を引き受ける。</p><button id="pos-0" type="button">前衛</button><button id="kit-0" type="button">耐圧盾</button></div>
-      <div class="slot"><h3 id="title-1">測候艇</h3><p>速い機動と長射程。重装甲の敵を測距する。</p><button id="pos-1" type="button">後衛</button><button id="kit-1" type="button">貫通鏡</button></div>
-      <div class="slot"><h3 id="title-2">補給艇</h3><p>近くの味方を修理。孤立すると支援が届きにくい。</p><button id="pos-2" type="button">中衛</button><button id="kit-2" type="button">広域修理</button></div>
+      <div class="slot"><h3 id="title-0">護航艇</h3><p id="hull-0">短射程の連射。前に出て敵の砲火を引き受ける。</p><button id="pos-0" type="button">前衛</button><button id="kit-0" type="button">改装</button><button id="gear-0" type="button" hidden>装備切替</button></div>
+      <div class="slot"><h3 id="title-1">測候艇</h3><p id="hull-1">速い機動と長射程。重装甲の敵を測距する。</p><button id="pos-1" type="button">後衛</button><button id="kit-1" type="button">改装</button><button id="gear-1" type="button" hidden>装備切替</button></div>
+      <div class="slot"><h3 id="title-2">補給艇</h3><p id="hull-2">近くの味方を修理。孤立すると支援が届きにくい。</p><button id="pos-2" type="button">中衛</button><button id="kit-2" type="button">改装</button><button id="gear-2" type="button" hidden>装備切替</button></div>
     </div></section>
+    <section class="station slot" id="hangar" aria-labelledby="hangar-title" hidden><h2 id="hangar-title">予備艦と強敵</h2><p id="hangar-note"></p><div class="split"><button id="reserve-0" type="button" hidden>護航艇</button><button id="reserve-1" type="button" hidden>測候艇</button><button id="reserve-2" type="button" hidden>補給艇</button><button id="reserve-3" type="button">破障艇</button><button id="reserve-4" type="button">狙撃艇</button></div></section>
     <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。海域の出撃前から再開。</span></footer>
   </main>
   <script>
@@ -149,48 +151,69 @@
 ;
 (() => {
   const F=Field, {clamp,dist,integer}=F;
-  const names=['護航艇','測候艇','補給艇'], roles=['前衛','中衛','後衛'];
+  const names=['護航艇','測候艇','補給艇','破障艇','狙撃艇'], roles=['前衛','中衛','後衛'];
   const seas=['薄明の海','星礁帯','冠片の海'];
   const frames=[{hp:180,range:168,speed:74,gun:24,rate:.62,color:'#a4befb'},
     {hp:98,range:340,speed:96,gun:36,rate:1.08,color:'#ffdba0'},
-    {hp:118,range:245,speed:66,gun:18,rate:.93,color:'#abf5d6'}];
+    {hp:118,range:245,speed:66,gun:18,rate:.93,color:'#abf5d6'},
+    {hp:150,range:220,speed:78,gun:22,rate:.68,color:'#fbb28b'},
+    {hp:105,range:398,speed:55,gun:58,rate:1.43,color:'#dfb4ff'}];
   const foes=[{hp:53,range:159,speed:59,gun:15,rate:.72,color:'#ff9eab',kind:0,name:'哨戒艇'},
     {hp:108,range:278,speed:38,gun:19,rate:1.04,color:'#ffb88d',kind:1,name:'砲艇'},
-    {hp:225,range:305,speed:34,gun:28,rate:.92,color:'#ec9cec',kind:1,name:'旗艦'}];
-  const gear=['耐圧盾','貫通鏡','広域修理'];
-  const orderOf = value => Array.isArray(value)&&value.length===3&&new Set(value).size===3&&value.every(i=>[0,1,2].includes(i)) ? value : [0,2,1];
+    {hp:225,range:305,speed:34,gun:28,rate:.92,color:'#ec9cec',kind:1,name:'旗艦'},
+    {hp:355,range:275,speed:40,gun:35,rate:.83,color:'#86eafc',kind:1,name:'潮殻の主'},
+    {hp:137,range:352,speed:35,gun:11,rate:1.4,color:'#f2b6df',kind:2,name:'再生支援艦'}];
+  const gear=[['耐圧盾','護衛盾'],['貫通鏡','標識弾'],['広域修理','連携充電'],['障壁破砕','近接散雷'],['照準器','協射砲']];
+  const summaries=['前に出て敵の砲火を引き受ける。','標識で仲間の狙いを揃える。','近くの味方を修理する。','潮殻や青い障壁を破砕する。','標識に合わせて長射程の一撃。'];
+  const alternate=['近くの味方への攻撃を肩代わり。','標識が長持ちし、協射の機会を増やす。','修理を連射支援に切り替える。','近くの複数艦へ散雷。障壁破壊は控えめ。','標識への一撃を強化し、敵支援艦を優先。'];
+  const profiles=['耐久と長射程砲への備え','密集した哨戒艇を攻略','標識と協射で旗艦を攻撃','青い障壁は破障艇か標識弾で崩す'];
+  const unlocked = (id,wins)=>id<3||wins>=(id===3?3:6);
+  const orderOf = (value,wins) => Array.isArray(value)&&value.length===3&&new Set(value).size===3&&value.every(i=>Number.isInteger(i)&&i>=0&&i<names.length&&unlocked(i,wins)) ? value : [0,2,1];
   const initialPosition = position=>({x:286-position*94,y:[228,312,141][position]});
 
-  F.run('b',v=>({sector:integer(v?.sector,1,80,1),credits:integer(v?.credits,0,200000,20),
-    order:orderOf(v?.order),mods:[0,1,2].map(i=>integer(v?.mods?.[i],0,3)),wins:integer(v?.wins,0,20000)}),save=>{
+  F.run('b',v=>{
+    const wins=integer(v?.wins,0,20000);
+    return {sector:integer(v?.sector,1,80,1),credits:integer(v?.credits,0,200000,20),
+      order:orderOf(v?.order,wins),mods:names.map((_,i)=>integer(v?.mods?.[i],0,3)),wins,
+      loadout:names.map((_,i)=>v?.loadout?.[i]===true),service:names.map((_,i)=>integer(v?.service?.[i],0,20))};
+  },save=>{
     const fx=F.effectList(); let team=[], rivals=[], selected=-1, briefing=8, battle=0, state='prep', outcome='';
-    let losses=0, firstLoss='';
-    const titleOfFight=()=>save.sector%3===0?'重装の旗艦を撃破':save.sector%3===2?'星礁帯の長射程砲を突破':'哨戒群を突破';
+    let losses=0, firstLoss='', supportNote='', supportClock=0, links=0;
+    const gate=()=>save.sector>=20&&save.sector%4===0;
+    const titleOfFight=()=>gate()?'星門守備隊 · 再生支援艦を断つ':save.sector%8===0?'潮殻の主 · 回復する障壁':save.sector%4===0?'潮殻の主 · 長射程砲':save.sector%3===0?'重装の旗艦を撃破':save.sector%3===2?'星礁帯の長射程砲を突破':'哨戒群を突破';
     const cost = id => 20+save.mods[id]*18;
     function fleet(){
       return save.order.map((id,slot)=>{
-        const base=frames[id]; const hp=base.hp+(id===0?55:14)*save.mods[id];
-        return {...base,...initialPosition(slot),id,slot,max:hp,hp,dir:0,fire:.3+slot*.24,aux:1,mod:save.mods[id]};
+        const base=frames[id], mastery=Math.floor(save.service[id]/4), kit=save.loadout[id];
+        const hp=base.hp+(id===0?(kit?32:55):id===3?27:14)*save.mods[id]+mastery*9;
+        return {...base,...initialPosition(slot),id,slot,max:hp,hp,dir:0,fire:.3+slot*.24,aux:1,mod:save.mods[id],kit,mark:0};
       });
     }
     function enemyFleet(){
-      const kindList=save.sector%3===0?[2,1,0]:save.sector%3===2?[1,1,0]:[0,0,1];
-      if(save.sector>=5)kindList.push(0);
+      const kindList=save.sector%4===0?[3,1,0]:save.sector%3===0?[2,1,0]:save.sector%3===2?[1,1,0]:[0,0,1];
+      if(save.sector>=5)kindList.push(gate()?4:0);
       return kindList.map((kind,i)=>{
-        const f=foes[kind]; const scale=1+Math.min(18,save.sector-1)*.15;
-        return {...f,max:Math.round(f.hp*scale),hp:Math.round(f.hp*scale),gun:f.gun*scale,x:788+i%2*97,y:[222,127,323,394][i],dir:Math.PI,fire:.4+i*.16};
+        const f=foes[kind], pressure=Math.min(18,save.sector-1), scale=1+pressure*.073;
+        const ward=kind===3?145+pressure*8:0;
+        const recharges=kind===3&&save.sector%8===0;
+        const range=kind===3&&!recharges?329:f.range;
+        return {...f,type:kind,range,max:Math.round(f.hp*scale),hp:Math.round(f.hp*scale),gun:f.gun*(1+pressure*.043),x:788+i%2*97,y:[222,127,323,394][i],dir:Math.PI,fire:.4+i*.16,aux:2,mark:0,ward,wardMax:ward,recharges};
       });
     }
     function start(){
       if(state==='battle')return;
-      team=fleet(); rivals=enemyFleet(); battle=0; losses=0; firstLoss=''; selected=-1; state='battle'; outcome='';
+      team=fleet(); rivals=enemyFleet(); battle=0; losses=0; firstLoss=''; links=0; supportNote=''; supportClock=0; selected=-1; state='battle'; outcome='';
     }
     function prepare(win){
       const bonus=win?26+Math.min(20,save.sector)*3:12;
       save.credits=Math.min(200000,save.credits+bonus);
-      if(win){save.wins++;save.sector=Math.min(80,save.sector+1);}
-      outcome=win?`突破成功 · 星片＋${bonus}${losses?`。${firstLoss}を失った。`:'。全艦帰還。'}`:
-        `${firstLoss||'射程を保てず'}、突破できなかった。前衛や装備を見直そう · 星片＋${bonus}`;
+      if(win){save.wins++;save.sector=Math.min(80,save.sector+1);for(const id of save.order)save.service[id]=Math.min(20,save.service[id]+1);}
+      const recruited=win&&(save.wins===3||save.wins===6)?` ${names[save.wins===3?3:4]}が加入。`:'';
+      const boss=rivals.find(unit=>unit.type===3&&unit.hp>0);
+      const hint=rivals.some(unit=>unit.type===4&&unit.hp>0)?'再生支援艦が残った。協射砲で先に狙おう。':
+        boss?.ward?'障壁が残った。破障艇や標識弾を試そう。':boss?'障壁は崩した。修理や協射で押し切ろう。':'前衛や装備を見直そう。';
+      outcome=win?`突破成功 · 星片＋${bonus}${links?` · 連携${links}回`:''}${losses?'。損傷あり。':'。全艦帰還。'}${recruited}`:
+        `${firstLoss||'時間切れ'}。${hint} 星片＋${bonus}`;
       state='prep'; briefing=win?9:16;
     }
     function select(id){
@@ -198,15 +221,17 @@
       if(selected===id){selected=-1;return;}
       if(selected<0){selected=id;return;}
       const first=save.order.indexOf(selected), second=save.order.indexOf(id);
-      [save.order[first],save.order[second]]=[save.order[second],save.order[first]];
+      if(first<0)save.order[second]=selected;
+      else [save.order[first],save.order[second]]=[save.order[second],save.order[first]];
       selected=-1; briefing=Math.max(briefing,5);
       outcome=`${names[save.order[0]]}が前衛へ。最初に敵の射程に入る船が変わります。`;
     }
     function upgrade(id){
       if(state!=='prep'||save.mods[id]>=3||save.credits<cost(id))return;
       save.credits-=cost(id);save.mods[id]++;briefing=Math.max(briefing,4);
-      outcome=['耐圧盾を強化。前衛が持ちこたえる時間が延びる。','貫通鏡を強化。装甲を狙う一撃が強くなる。','広域修理を強化。離れた味方にも修理光が届く。'][id];
+      outcome=`${names[id]} Lv.${save.mods[id]+1}。${gear[id][+save.loadout[id]]}の効果が上がりました。`;
     }
+    function note(text){supportNote=text;supportClock=2;links++;}
     function move(unit,target,dt,forward){
       const angle=Math.atan2(target.y-unit.y,target.x-unit.x);unit.dir=angle;
       const d=dist(unit,target);
@@ -223,21 +248,50 @@
         if(unit.hp<=0)continue;
         const remaining=other.filter(e=>e.hp>0);
         if(!remaining.length)return;
-        const grade=e=>dist(unit,e)-(unit.id===1&&e.kind===2?95:0);
+        const grade=e=>dist(unit,e)-(unit.id===1&&e.type===2?95:0)-(unit.id===4&&e.mark>0?180:0)-(unit.id===4&&unit.kit&&e.type===4?255:0);
         const target=remaining.reduce((a,b)=>grade(a)<=grade(b)?a:b);
         move(unit,target,dt,unit.id===0);
         unit.fire-=dt;
         if(allied&&unit.id===2){
           unit.aux-=dt;
           const repair=list.filter(e=>e.hp>0&&e.hp<e.max-6&&dist(e,unit)<134+unit.mod*68).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
-          if(unit.aux<=0&&repair){repair.hp=Math.min(repair.max,repair.hp+17+unit.mod*8);unit.aux=.77;fx.add(repair.x,repair.y,'#b1facb',23,[unit.x,unit.y]);}
+          if(unit.aux<=0&&unit.kit){
+            const partner=list.find(e=>e.id!==2&&e.hp>0&&dist(e,unit)<215+unit.mod*28);
+            if(partner){partner.fire=Math.max(-.01,partner.fire-.56-unit.mod*.15);unit.aux=1.25;fx.add(partner.x,partner.y,'#a5f0fb',25,[unit.x,unit.y]);note('援護 · 補給艇が味方の砲を再充電');}
+          } else if(unit.aux<=0&&repair){repair.hp=Math.min(repair.max,repair.hp+17+unit.mod*8);unit.aux=.77;fx.add(repair.x,repair.y,'#b1facb',23,[unit.x,unit.y]);}
+        }
+        if(!allied&&unit.type===4){
+          unit.aux-=dt;
+          const damaged=list.find(e=>e!==unit&&e.hp>0&&e.hp<e.max-14&&dist(e,unit)<275);
+          if(unit.aux<=0&&damaged){
+            damaged.hp=Math.min(damaged.max,damaged.hp+42);unit.aux=1.65;
+            fx.add(damaged.x,damaged.y,'#f5b7db',27,[unit.x,unit.y]);
+            supportNote='敵の再生支援艦が修理中'; supportClock=1.6;
+          }
         }
         if(unit.fire>0||dist(unit,target)>unit.range)continue;
         unit.fire=unit.rate;
-        const armor=target.kind===2 && unit.id!==1?.63:1;
+        const armor=target.type===2 && ![1,3,4].includes(unit.id) ? .63 : 1;
         const shield=target.id===0&&target.mod>0?.87:1;
-        const perk=unit.id===1?unit.mod*(target.kind===2?25:12):unit.id===0?3*unit.mod:0;
-        target.hp-=(unit.gun+perk)*armor*shield;
+        const perk=unit.id===1?unit.mod*(target.type===2?25:12):allied?5*unit.mod+Math.floor(save.service[unit.id]/4)*3:0;
+        let power=(unit.gun+perk)*armor*shield;
+        if(unit.id===1)target.mark=unit.kit?4.8:2.2;
+        else if(allied&&target.mark>0){power*=unit.id===4&&unit.kit?1.9:1.26; if(unit.id===4)note('協射 · 測候艇の標識に狙撃が命中');}
+        if(target.ward>0){
+          const piercing=unit.id===3?(unit.kit?1.7:3.25):target.mark>0?1.1:.35;
+          target.ward=Math.max(0,target.ward-power*piercing);
+          if(target.ward===0)note('障壁破壊 · 潮殻の主の船体を狙える');
+          power*=.28;
+        }
+        if(!allied&&target.id!==0){
+          const guard=other.find(e=>e.id===0&&e.kit&&e.hp>0&&dist(e,target)<165);
+          if(guard){guard.hp=Math.max(1,guard.hp-power*.44);power*=.44;fx.add(target.x,target.y,'#bbccff',34,[guard.x,guard.y]);note('護衛 · 味方への砲撃を盾が軽減');}
+        }
+        if(unit.id===3&&unit.kit)for(const neighbor of remaining){
+          if(neighbor===target||dist(neighbor,target)>112)continue;
+          neighbor.hp=Math.max(1,neighbor.hp-power*.58); fx.add(neighbor.x,neighbor.y,unit.color,15,[target.x,target.y]);
+        }
+        target.hp-=power;
         fx.add(target.x,target.y,unit.color,unit.id===1?26:16,[unit.x,unit.y]);
         if(target.hp<=0) {
           fx.add(target.x,target.y,'#ffe2a7',52);
@@ -246,11 +300,20 @@
       }
     }
     return {
-      mount(on){on('launch',start);names.forEach((_,i)=>{on(`pos-${i}`,()=>select(i));on(`kit-${i}`,()=>upgrade(i));});},
+      mount(on){on('launch',start);for(let i=0;i<3;i++){
+        on(`pos-${i}`,()=>select(save.order[[0,2,1][i]]));
+        on(`kit-${i}`,()=>upgrade(save.order[[0,2,1][i]]));
+        on(`gear-${i}`,()=>{if(state!=='prep')return;const id=save.order[[0,2,1][i]];save.loadout[id]=!save.loadout[id];briefing=Math.max(briefing,5);outcome=`${names[id]}に${gear[id][+save.loadout[id]]}を装備。`;});
+      }
+      for(const [id] of names.entries())on(`reserve-${id}`,()=>{if(state==='prep'&&unlocked(id,save.wins)&&!save.order.includes(id))selected=selected===id?-1:id;});},
       save:()=>save,
       step(dt){
         if(state==='prep'){if(selected<0){briefing-=dt;if(briefing<=0)start();} return;}
-        battle+=dt; combat(team,rivals,dt,true); combat(rivals,team,dt,false);
+        battle+=dt;supportClock-=dt;for(const rival of rivals){
+          rival.mark=Math.max(0,rival.mark-dt);
+          if(rival.recharges&&rival.ward>0&&rival.mark===0)rival.ward=Math.min(rival.wardMax,rival.ward+dt*14);
+        }
+        combat(team,rivals,dt,true); combat(rivals,team,dt,false);
         if(!rivals.some(unit=>unit.hp>0)) prepare(true);
         else if(!team.some(unit=>unit.hp>0)||battle>45)prepare(false);
       },
@@ -264,8 +327,10 @@
           if(unit.hp<=0)continue;
           const allied=unit.id!==undefined;
           if(state==='prep'&&unit.id===selected)F.circle(unit.x,unit.y,39,null,'#fff0a6',2);
-          F.ship(unit.x,unit.y,unit.dir,unit.color,allied ? [1,0,2][unit.id]:unit.kind,allied?1.36:unit.kind===1&&unit.max>165?1.7:1.24);
+          F.ship(unit.x,unit.y,unit.dir,unit.color,allied ? [1,0,2,1,0][unit.id]:unit.kind,allied?1.36:unit.kind===1&&unit.max>165?1.7:1.24);
           F.bar(unit.x,unit.y-35,62,unit.hp/unit.max,unit.color);
+          if(unit.ward>0){F.circle(unit.x,unit.y,36,null,'#8deef5',2);F.bar(unit.x,unit.y-42,62,unit.ward/unit.wardMax,'#8deef5');}
+          if(unit.mark>0)F.circle(unit.x,unit.y,31,null,'#ffe4a4',1.6);
           F.label(allied?names[unit.id]:unit.name,unit.x,unit.y+39,unit.color,21);
           if(state==='prep'&&allied) F.label(roles[unit.slot],unit.x,unit.y+61,'#cdd2ed',17);
         }
@@ -276,13 +341,24 @@
         const ready=state==='prep';
         F.text('rank',`${seas[(save.sector-1)%3]} ${save.sector}`);F.text('money',save.credits);F.text('alive',`${ready?3:team.filter(unit=>unit.hp>0).length} / 3`);
         F.text('threat',`目標 · ${titleOfFight()}`);
-        F.text('event',ready?(outcome||'前衛に護航艇を置けば砲火を引き受けます。'):(firstLoss?`${firstLoss}。残りの船は交戦中。`:`${names[save.order[0]]}が前衛。3隻はそれぞれの射程で自動戦闘。`));
+        F.text('event',ready?(outcome||'前衛に護航艇を置けば砲火を引き受けます。'):(supportClock>0?supportNote:firstLoss?`${firstLoss}。残りの船は交戦中。`:`${names[save.order[0]]}が前衛。3隻はそれぞれの射程で自動戦闘。`));
         F.text('formation',!ready?'交戦中 · 戦闘後に編成変更':selected>=0?`${names[selected]}と交代する船を選ぶ`:`配置 · ${save.order.map(id=>names[id]).join(' → ')}`);
         F.button('launch',ready?selected>=0?'この配置で出撃':`今すぐ出撃 (${Math.ceil(briefing)}秒で自動)`:'自動戦闘中',!ready);
-        names.forEach((_,id)=>{
-          F.button(`pos-${id}`,selected===id?'交代先を選択':roles[save.order.indexOf(id)],!ready);F.$(`pos-${id}`).setAttribute('aria-pressed',String(selected===id));
-          F.button(`kit-${id}`,save.mods[id]>=3?`${gear[id]} 最大`:`${gear[id]} · ${cost(id)}星片`,!ready||save.mods[id]>=3||save.credits<cost(id));
-        });
+        for(let i=0;i<3;i++){
+          const slot=[0,2,1][i],id=save.order[slot];
+          F.text(`title-${i}`,`${names[id]} Lv.${1+save.mods[id]}`);
+          F.text(`hull-${i}`,`${save.loadout[id]?alternate[id]:summaries[id]}${save.service[id]>=4?` 熟練${Math.floor(save.service[id]/4)}`:''}`);
+          F.button(`pos-${i}`,selected===id?'交代先を選択':roles[slot],!ready);F.$(`pos-${i}`).setAttribute('aria-pressed',String(selected===id));
+          F.button(`kit-${i}`,save.mods[id]>=3?'改装済み':`改装 · ${cost(id)}星片`,!ready||save.mods[id]>=3||save.credits<cost(id));
+          F.$(`gear-${i}`).hidden=save.wins<1;F.button(`gear-${i}`,`装備 · ${gear[id][+save.loadout[id]]}`,!ready);
+        }
+        F.$('hangar').hidden=save.wins<1;
+        F.text('hangar-note',`${gate()?'協射砲は敵支援艦を優先する':save.sector%8===0?'障壁は標識の間だけ回復が止まる':profiles[save.sector%4===0?3:save.sector%3===0?2:save.sector%3===2?0:1]}。予備艦を選んで、交代する枠を押す。`);
+        for(const [id] of names.entries()){
+          const inFleet=save.order.includes(id);
+          F.$(`reserve-${id}`).hidden=inFleet;
+          F.button(`reserve-${id}`,!unlocked(id,save.wins)?`${id===3?3:6}勝で${names[id]}加入`:`${names[id]} · ${selected===id?'交代枠を選択':'編成する'}`,!ready||!unlocked(id,save.wins)||inFleet);
+        }
       },
     };
   });

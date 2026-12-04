@@ -2,12 +2,13 @@
 <html lang="ja" data-game="a">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G4ZpI/1OZ6JADPPrB/0Vp8eOWT4g019qSaPfM8rpvEg='; style-src 'sha256-NChZELIoS1R9i8mx1WEI8VYUy1oHZELWlOgk4FrlK/o='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wNOshFwXzG7HR+PuzLnVJxvd7VmyOfowMmZTWCpdypY='; style-src 'sha256-i/rIoTMnSL70mx/cqTO44dPLlJIkH+vcw7wznzZUe4M='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>灯の番 · 星潮航路</title>
   <style>
 :root{color-scheme:dark;font-family:system-ui,"Yu Gothic UI",sans-serif;color:#edf3ff;background:#090e1c;--ink:#b7c7e2;--panel:#111b2e;--accent:#cca9ff;--line:#3e5270}
+[hidden]{display:none!important}
 [data-game=a]{--accent:#ffc178;--line:#595471}[data-game=b]{--accent:#b6baff;--line:#454d7d}[data-game=c]{--accent:#91e5cf;--line:#345e68}
 *{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}button{font:inherit;min-height:45px;color:inherit;background:#15253c;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.58;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#263950}button strong{display:block;color:var(--accent);font-size:.98rem}.primary{background:var(--accent);color:#141a2d;font-weight:800;border-color:var(--accent)}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid #f9e5b7;outline-offset:3px}
 .deck{width:min(1260px,100%);margin:auto;padding:0 clamp(9px,3.2vw,35px) 30px}.top{min-height:51px;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.top span,.kicker{font-size:.78rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.top button{min-height:36px;font-size:.82rem}.lead{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:12px 0 8px}.lead h1{font-size:clamp(1.6rem,6vw,2.8rem);line-height:1.15;letter-spacing:.045em}.brief{color:var(--ink);margin:6px 0;font-size:.92rem}.objective{font-size:.88rem;color:var(--accent);font-weight:700}.hud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 6px;padding:0;list-style:none}.hud li{background:#162239;border:1px solid var(--line);border-radius:7px;padding:5px 9px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;justify-content:space-between}.hud strong{font-variant-numeric:tabular-nums;font-size:clamp(.86rem,2.6vw,1.15rem);color:var(--accent)}.hud small{color:var(--ink)}
@@ -23,10 +24,11 @@
     <ul class="hud"><li><small>防衛</small><strong id="wave">第1波</strong></li><li><small>灯台耐久</small><strong id="integrity">100 / 100</strong></li><li><small>星片</small><strong id="money">22</strong></li></ul>
     <section class="screen" aria-label="灯台防衛の戦況"><canvas width="960" height="460" id="field" aria-label="右から星獣が進み、左の灯台を二基の砲で守る戦場"></canvas><p class="event" id="event" role="status">右から接近中。灯台の耐久がなくなるまでに撃ち落とそう。</p></section>
     <section class="station" aria-labelledby="guns"><h2 id="guns">砲台強化</h2><div class="rail">
-      <div class="slot"><h3>上段 · 琥珀砲</h3><p>装甲を貫く長射程。大型の星獣に。</p><button id="beam" type="button">射程と威力を強化</button></div>
-      <div class="slot"><h3>下段 · 潮輪砲</h3><p>周囲をまとめて撃つ。速い群れに。</p><button id="burst" type="button">爆風と発射間隔を強化</button></div>
-      <div class="slot"><h3>灯台 · 放潮</h3><p>近づいた敵を押し戻す。充電ごとに使用可能。</p><button id="pulse" class="primary" type="button">放潮する</button></div>
+      <div class="slot"><h3>上段 · 琥珀砲</h3><p id="beam-detail">装甲を貫く長射程。大型の星獣に。</p><button id="beam" type="button">射程と威力を強化</button><button id="beam-mode" type="button" hidden>射法を変更</button></div>
+      <div class="slot"><h3>下段 · 潮輪砲</h3><p id="burst-detail">周囲をまとめて撃つ。速い群れに。</p><button id="burst" type="button">爆風と発射間隔を強化</button><button id="burst-mode" type="button" hidden>射法を変更</button></div>
+      <div class="slot"><h3>灯台 · 放潮</h3><p>近づいた敵を押し戻す。充電ごとに使用可能。</p><button id="pulse" class="primary" type="button">放潮する</button><button id="pulse-auto" type="button" hidden>近接時に自動放潮</button></div>
     </div></section>
+    <section class="station slot" aria-labelledby="record-title" id="record-panel" hidden><h2 id="record-title">灯守の試練</h2><p id="record-note">固定装備で90秒防衛。撃破と灯台耐久で自己記録を更新。</p><button id="trial" type="button">試練に挑戦</button></section>
     <footer class="footer"><span id="save-status">この試作専用に自動保存</span><span>画面を開いている間に進行。波の開始地点から再開。</span></footer>
   </main>
   <script>
@@ -154,24 +156,30 @@
 (() => {
   const F=Field, {g,integer,dist,path,clamp}=F;
   const routes=[[[965,85],[792,104],[635,52],[515,99],[367,130],[249,144],[102,211]],[[965,357],[814,355],[665,393],[535,324],[392,328],[267,299],[104,245]]];
-  const TYPES={runner:{hp:24,speed:.102,damage:9,color:'#ff998e',size:10,loot:3}, shell:{hp:64,speed:.052,damage:17,color:'#e5b6f8',size:15,loot:5}, swarm:{hp:15,speed:.128,damage:6,color:'#ffa86c',size:7,loot:2}, heart:{hp:260,speed:.044,damage:46,color:'#fff0a3',size:24,loot:15}};
+  const TYPES={runner:{hp:24,speed:.102,damage:9,color:'#ff998e',size:10,loot:3}, shell:{hp:64,speed:.052,damage:17,color:'#e5b6f8',size:15,loot:5}, swarm:{hp:15,speed:.128,damage:6,color:'#ffa86c',size:7,loot:2}, heart:{hp:260,speed:.044,damage:46,color:'#fff0a3',size:24,loot:15},
+    veil:{hp:47,speed:.086,damage:14,color:'#8cedfc',size:13,loot:5}, lancer:{hp:87,speed:.059,damage:13,color:'#ff8b74',size:14,loot:6}};
   const guns=[{x:320,y:93,color:'#ffd584'},{x:411,y:373,color:'#9fefed'}];
   const landmark={x:105,y:228};
 
   F.run('a',v=>({stage:integer(v?.stage,1,100,1),credits:integer(v?.credits,0,200000,22),
-    levels:[integer(v?.levels?.[0],0,8),integer(v?.levels?.[1],0,8)],record:integer(v?.record,0,100)}), save=>{
+    levels:[integer(v?.levels?.[0],0,8),integer(v?.levels?.[1],0,8)],record:integer(v?.record,0,100),
+    modes:[0,1].map(i=>v?.modes?.[i]===true),auto:v?.auto===true,trialBest:integer(v?.trialBest,0,50000)}), save=>{
     const boom=F.effectList(); let enemies=[], shots=[], waveTime=0, cooldown=[0,0], stageGap=0;
     let durability=100, charge=78, event='敵が進行中。最初の星片で、どちらかの砲台を強化できます。';
-    let stageBank=save.credits;
+    let stageBank=save.credits, trial=null, lastTrial='';
+    const waveNumber=()=>trial?.wave ?? save.stage;
+    const level=i=>trial?3:save.levels[i];
     const cost = index => 18+save.levels[index]*11;
-    const stats = index => index===0 ? {range:310+save.levels[0]*20, damage:29+save.levels[0]*11, rate:.91} :
-      {range:275+save.levels[1]*14, damage:17+save.levels[1]*5, rate:Math.max(.32,.79-save.levels[1]*.071), radius:37+save.levels[1]*9};
+    const stats = index => index===0 ? {range:(save.modes[0]?282:310)+level(0)*20, damage:(save.modes[0]?18:29)+level(0)*11, rate:save.modes[0]?.46:.91} :
+      {range:275+level(1)*14, damage:(save.modes[1]?10:17)+level(1)*5, rate:Math.max(.32,.79-level(1)*.071), radius:(save.modes[1]?58:37)+level(1)*9};
     function plan() {
-      const wave=save.stage, list=[];
+      const wave=waveNumber(), list=[];
       const group=wave%3;
       const amount=Math.min(23,6+wave*2);
       for(let i=0;i<amount;i++) {
-        const type=wave<=1 ? (i%4===2?'shell':'runner') : group===2 ? (i%4===0?'shell':'swarm') : group===0 ? (i%3===0?'runner':'shell') : (i%3===1?'swarm':'runner');
+        let type=wave<=1 ? (i%4===2?'shell':'runner') : group===2 ? (i%4===0?'shell':'swarm') : group===0 ? (i%3===0?'runner':'shell') : (i%3===1?'swarm':'runner');
+        if(wave>=4 && i%5===1)type='veil';
+        if(wave>=7 && i%7===4)type='lancer';
         const interval=group===2 ? .44 : .67;
         list.push({time:.25+i*interval, lane: group===0 ? Number(i%4===0) : group===2 ? Number(i%4!==0) : i%2, type});
       }
@@ -181,26 +189,28 @@
     let queue=plan();
     function spawn(card) {
       const kind=TYPES[card.type];
-      const hp=Math.round(kind.hp*(1+Math.min(save.stage-1,20)*.16));
-      enemies.push({...path(routes[card.lane],0),kind, lane:card.lane,type:card.type,t:0,hp,max:hp,slow:0});
+      const hp=Math.round(kind.hp*(1+Math.min(waveNumber()-1,20)*(trial?.105:.16)));
+      const ward=card.type==='veil'||card.type==='heart'?Math.round(hp*.45):0;
+      enemies.push({...path(routes[card.lane],0),kind, lane:card.lane,type:card.type,t:0,hp,max:hp,slow:0,ward,strike:1.1});
     }
     function targetGun(index) {
       const gun=guns[index], s=stats(index);
       const targets=enemies.filter(e=>dist(gun,e)<s.range);
       if(!targets.length) return false;
       const target=targets.reduce((a,b)=>{
-        const score=e=>e.t+(index===0&&['shell','heart'].includes(e.type) ? .38 : 0);
+        const score=e=>e.t+(index===0&&!save.modes[0]&&['shell','heart','lancer'].includes(e.type) ? .38 : 0);
         return score(a)>=score(b)?a:b;
       });
       if(index===0) {
-        boom.add(target.x,target.y,gun.color,20,[gun.x,gun.y]); target.hp-=s.damage;
+        const damage=target.type==='shell'&&save.modes[0]?s.damage*.54:s.damage;
+        boom.add(target.x,target.y,gun.color,20,[gun.x,gun.y]); target.hp-=target.ward>0?damage*.23:damage;
       } else {
-        shots.push({from:gun,target,progress:0,damage:s.damage,radius:s.radius});
+        shots.push({from:gun,target,progress:0,damage:s.damage,radius:s.radius,wide:save.modes[1]});
       }
       return true;
     }
     function spend(index) {
-      if(save.credits<cost(index)||save.levels[index]>=8)return;
+      if(trial||save.credits<cost(index)||save.levels[index]>=8)return;
       save.credits-=cost(index); save.levels[index]++;
       stageBank=Math.min(stageBank,save.credits);
       const gun=guns[index]; boom.add(gun.x,gun.y,gun.color,65);
@@ -210,23 +220,46 @@
       if(charge<100||stageGap>0)return;
       charge=0; boom.add(landmark.x,landmark.y,'#e5fbff',410);
       let hits=0;
-      for(const e of enemies)if(dist(e,landmark)<=355) {e.t=Math.max(0,e.t-.135); e.slow=1.4; e.hp-=12; hits++;}
+      for(const e of enemies)if(dist(e,landmark)<=355) {e.t=Math.max(0,e.t-.135); e.slow=1.4; e.hp-=12; e.ward=0; hits++;}
       event=hits?`放潮で${hits}体を押し戻した。`:'放潮は灯台の近くに届きます。次は敵を引きつけよう。';
     }
-    function restart() {
-      enemies=[]; shots=[]; queue=plan(); waveTime=0; cooldown=[0,0]; durability=100; stageBank=save.credits;
-      event=save.stage%3===0?'重い反応を探知。大型には琥珀砲が有効です。':'迎撃開始。敵の進路を見て、次の強化先を選ぼう。';
+    function restart(resetHealth=true) {
+      enemies=[]; shots=[]; queue=plan(); waveTime=0; cooldown=[0,0]; stageGap=0; stageBank=save.credits;
+      if(resetHealth)durability=100;
+      event=waveNumber()>=4?'青い障壁は潮輪砲や放潮で剥がせる。琥珀砲を合わせよう。':'迎撃開始。敵の進路を見て、次の強化先を選ぼう。';
+    }
+    function switchTrial() {
+      if(trial){trial=null;restart();event='通常防衛に戻りました。';return;}
+      if(save.record<4)return;
+      trial={wave:4,time:90,kills:0,cleared:0};charge=78;restart();
+      event='試練開始。固定装備で90秒。撃破数、突破した波、残耐久で得点。';
+    }
+    function finishTrial() {
+      const points=trial.kills*10+trial.cleared*60+Math.max(0,durability)*2+(trial.time<=0?100:0);
+      const best=points>save.trialBest;
+      save.trialBest=Math.max(save.trialBest,points);
+      lastTrial=`前回 ${points}点 · ${trial.kills}体撃破${best?' · 自己ベスト更新':''}`;
+      trial=null;restart();event=lastTrial;
     }
     return {
-      mount(on){on('beam',()=>spend(0));on('burst',()=>spend(1));on('pulse',pulse);},
+      mount(on){on('beam',()=>spend(0));on('burst',()=>spend(1));on('pulse',pulse);on('trial',switchTrial);
+        for(const [i,id] of ['beam-mode','burst-mode'].entries())on(id,()=>{save.modes[i]=!save.modes[i];});
+        on('pulse-auto',()=>{save.auto=!save.auto;});},
       save:()=>save,
       step(dt) {
         charge=Math.min(100,charge+dt*8.5);
-        if(stageGap>0){stageGap-=dt; if(stageGap<=0)restart(); return;}
+        if(trial){trial.time-=dt;if(trial.time<=0){finishTrial();return;}}
+        if(stageGap>0){stageGap-=dt; if(stageGap<=0)restart(!trial); return;}
+        if(save.auto&&charge===100&&enemies.filter(e=>dist(e,landmark)<=280).length>=2)pulse();
         waveTime+=dt;
         while(queue.length&&queue[0].time<=waveTime)spawn(queue.shift());
         for(const e of enemies) {
           e.slow=Math.max(0,e.slow-dt);
+          if(e.type==='lancer'&&e.t>.7){
+            e.strike-=dt;
+            if(e.strike<=0){durability-=e.kind.damage;e.strike=2.1;boom.add(landmark.x,landmark.y,e.kind.color,32,[e.x,e.y]);event='遠撃種の砲撃。追撃に切り替えると手数で狙えます。';}
+            continue;
+          }
           e.t+=dt*e.kind.speed*(e.slow>0?.5:1);
           Object.assign(e,path(routes[e.lane],e.t));
           if(e.t>=1){durability-=e.kind.damage;e.hp=0;e.breach=true;boom.add(landmark.x,landmark.y,'#ff948c',63);}
@@ -239,19 +272,25 @@
           s.progress+=dt*4.5;
           if(s.progress>=1) {
             boom.add(s.target.x,s.target.y,s.from.color,s.radius);
-            for(const e of enemies)if(dist(e,s.target)<=s.radius){e.hp-=s.damage*(e.type==='shell'?.68:1);e.slow=Math.max(e.slow,.48);}
+            for(const e of enemies)if(dist(e,s.target)<=s.radius){
+              if(e.ward>0)e.ward=Math.max(0,e.ward-s.damage*(s.wide?3:1.3));
+              else e.hp-=s.damage*(e.type==='shell'?.68:1);
+              e.slow=Math.max(e.slow,s.wide?1.5:.48);
+            }
           }
         }
         shots=shots.filter(s=>s.progress<1);
         enemies=enemies.filter(e=>{
           if(e.hp>0)return true;
-          if(!e.breach){save.credits=Math.min(200000,save.credits+e.kind.loot);boom.add(e.x,e.y,e.kind.color,e.kind.size*1.7);}
+          if(!e.breach){if(trial)trial.kills++;else save.credits=Math.min(200000,save.credits+e.kind.loot);boom.add(e.x,e.y,e.kind.color,e.kind.size*1.7);}
           return false;
         });
         if(durability<=0){
+          if(trial){finishTrial();return;}
           save.credits=Math.max(save.credits,stageBank); event='灯台に届かれた。速い群れは潮輪砲、大型は琥珀砲。4秒後に再挑戦。';
           stageGap=4; enemies=[]; shots=[];
         } else if(!enemies.length&&!queue.length){
+          if(trial){trial.cleared++;trial.wave++;stageGap=2;event='防衛成功。試練は残耐久のまま次の波へ。';return;}
           save.record=Math.max(save.record,save.stage); save.stage=Math.min(100,save.stage+1); save.credits=Math.min(200000,save.credits+9);
           event=save.record===3?'第3波を防衛。次は群れの向きに合わせて育てよう。':'防衛成功 · 星片＋9。次の波まで3秒。';
           stageGap=3;
@@ -271,23 +310,34 @@
           F.circle(node.x,node.y,s.range,null,i?'#69cbd519':'#ffc98728',1);
           F.circle(node.x,node.y,21,'#132138',node.color,2);
           F.poly([[node.x-9,node.y+5],[node.x-6,node.y-7],[node.x+18,node.y-6],[node.x+18,node.y+6]],node.color);
-          F.label(`${i?'潮輪砲':'琥珀砲'} Lv.${save.levels[i]+1}`,node.x,node.y+(i?-30:42),node.color,19);
+          F.label(`${i?'潮輪砲':'琥珀砲'} Lv.${level(i)+1}`,node.x,node.y+(i?-30:42),node.color,19);
         });
         for(const e of enemies){
           const {x,y,kind}=e; let size=kind.size;
           F.poly([[x-size*1.5,y],[x,y-size],[x+size*1.1,y],[x,y+size]], '#522840',kind.color,2.2);
           if(e.type==='heart'||e.type==='shell')F.circle(x,y,size*.53,kind.color);
+          if(e.ward>0)F.circle(x,y,size*1.43,null,'#9cecfb',2);
+          if(e.type==='lancer')F.line([[x-size,y],[x-size*2,y]],kind.color,3);
           F.bar(x,y-size-10,Math.max(22,size*2.5),e.hp/e.max,kind.color);
         }
         shots.forEach(s=>F.circle(F.clamp(s.progress,0,1)*(s.target.x-s.from.x)+s.from.x,s.from.y+s.progress*(s.target.y-s.from.y),6,s.from.color));
         boom.draw(dt);
         if(stageGap>0)F.label(durability<=0?'灯台の灯を点け直している':'次の波に備える',557,219,'#ffe1af',29);
-        else F.label(save.stage%3===2?'小型の群れ':save.stage%3===0?'強敵 · 装甲核':'星獣接近',815,35,'#ffd9a3',22);
+        else F.label(waveNumber()%3===2?'小型の群れ':waveNumber()%3===0?'強敵 · 装甲核':'星獣接近',815,35,'#ffd9a3',22);
       },
       ui(){
-        F.text('money',save.credits);F.text('wave',`第${save.stage}波`);F.text('integrity',`${Math.max(0,durability)} / 100`);F.text('event',event);
-        F.text('goal',save.record<3?'まずは第3波を防ぐ':save.record<6?'次は第6波を防ぐ':`防衛記録 · 第${save.record}波`);
-        ['beam','burst'].forEach((id,i)=>F.button(id,save.levels[i]>=8?'最大強化':`Lv.${save.levels[i]+1} → ${save.levels[i]+2} · ${cost(i)}星片`,save.levels[i]>=8||save.credits<cost(i)));
+        F.text('money',save.credits);F.text('wave',`${trial?'試練 ':''}第${waveNumber()}波`);F.text('integrity',`${Math.max(0,durability)} / 100`);F.text('event',event);
+        F.text('goal',trial?`残り${Math.ceil(trial.time)}秒 · ${trial.kills}体撃破`:save.record<3?'まずは第3波を防ぐ':save.record<4?'第4波で試練を解放':`防衛記録 · 第${save.record}波`);
+        ['beam','burst'].forEach((id,i)=>F.button(id,trial?'試練装備で固定':save.levels[i]>=8?'最大強化':`Lv.${save.levels[i]+1} → ${save.levels[i]+2} · ${cost(i)}星片`,!!trial||save.levels[i]>=8||save.credits<cost(i)));
+        const modesOpen=save.record>=2;
+        for(const id of ['beam-mode','burst-mode','pulse-auto'])F.$(id).hidden=!modesOpen;
+        F.text('beam-detail',save.modes[0]?'追撃。射程を詰めて先頭へ連射。装甲には弱い。':'貫通。長射程で大型と遠撃種を狙う。');
+        F.text('burst-detail',save.modes[1]?'散潮。広範囲を鈍足にして障壁を剥がす。':'爆潮。狭い範囲に大きな爆風。');
+        F.button('beam-mode',save.modes[0]?'追撃 → 貫通':'貫通 → 追撃');F.button('burst-mode',save.modes[1]?'散潮 → 爆潮':'爆潮 → 散潮');
+        F.button('pulse-auto',save.auto?'自動放潮：入':'自動放潮：切');
+        F.$('record-panel').hidden=save.record<4;
+        F.text('record-note',`${lastTrial?`${lastTrial} ／ `:''}自己ベスト ${save.trialBest}点。固定装備で90秒。撃破・完了した波・残耐久で得点。`);
+        F.button('trial',trial?'試練を中断して通常防衛へ':'灯守の試練に挑戦');
         F.button('pulse',charge>=100?'放潮する':`充電 ${Math.floor(charge)}%`,charge<100||stageGap>0);
       },
     };
