@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5BZ4NLc7E1QU5fJ47oiC1749Ex07yHbsBcGszU/HnVg='; style-src 'sha256-rJzYnZfperdYJHuqTuqPayh2mz3w23DtD17AY4AI3Lg='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8DYzi79W5zvEzz/5Nojfrd943GxzIqnXjN5T+amf8FU='; style-src 'sha256-rJzYnZfperdYJHuqTuqPayh2mz3w23DtD17AY4AI3Lg='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1822">
@@ -114,7 +114,7 @@
         <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
       </section>
     </details>
-    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.4.0</span></footer>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.4.1</span></footer>
   </main>
   <script>
 (function (root) {
@@ -2979,6 +2979,7 @@ window.NurseryWords={
     if(raw.away&&[1,2].includes(raw.away.species)&&between(raw.away.ends,0,1e9))s.away={species:raw.away.species,ends:Math.max(s.tick,raw.away.ends)};
     if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown','form','deep-open','deep-find'].includes(e.code)&&between(e.species,0,3)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
     s.passage=raw.passage??null;
+    s.passageChecked=raw.passageChecked===true;
     return s;
   }
   const api={KEY,BACKUP_KEY,AWAY_LIMIT,kinds,plants,colors,marks,notes,forms,fresh,advance,step,restore,capacity,active,siteOf,mature,pattern,temperament,stature,appearance,suited,bestBed,courtship,move,chooseParent,expand,dispatch,find,study,chooseFocus,eligible,openDeep,buildDeep,setDeepFlow,deepBreed,shallowExchange};
@@ -3618,11 +3619,28 @@ window.NurseryWords={
     }
   } catch { if(snapshot!==null)damaged=true;else exists=false; }
   function freshVoyage(){const p=S.fresh();p.charted=7;return p;}
+  function checkedVoyage(raw){
+    if(!raw||!Number.isInteger(raw.charted)||raw.charted<0||raw.charted>1e9)return null;
+    try {
+      // The trial opens the survey sectors without requiring seven returns.
+      const route=S.decode(JSON.stringify({...raw,charted:Math.min(raw.charted,raw.returns)}));
+      route.charted=Math.max(7,raw.charted);return route;
+    } catch {return null;}
+  }
   function transit(){
-    try { if(snapshot&&state.passage)return S.decode(JSON.stringify(state.passage)); } catch { /* discard only invalid trial voyage */ }
-    return freshVoyage();
+    const route=checkedVoyage(state.passage);
+    if(!state.passageChecked&&!legacy&&route?.sorties===0){
+      try {
+        const stored=localStorage.getItem(N.BACKUP_KEY);
+        const original=stored&&stored.length<=750000?JSON.parse(stored):null;
+        const saved=original?.version===1?checkedVoyage(original.passage):null;
+        if(saved?.run)return saved;
+      }catch { /* an unreadable backup leaves the current voyage intact */ }
+    }
+    return route??freshVoyage();
   }
   state.passage=transit();
+  state.passageChecked=true;
   const definition=(row,key)=>W[row][key];
   const button=(id,label,disabled=false)=>{set(id,label);$(id).disabled=disabled;};
   function persist(){
