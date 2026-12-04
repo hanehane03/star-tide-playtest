@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3cFlLgHgpo+gjaPkL3yY8nQ0/X4mW3ZIXkCvDsnyaAg='; style-src 'sha256-tPt3cJ4LdJ8g3Gc5826w/80glU2Xp7dS9CitKsWgeFA='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gSlHmsj0rBHuWryrBqzd/kkuuYdj7NhhaLNnvOaCQHU='; style-src 'sha256-Z5TWIHisbTOE4RGVTCdYMigBWp9lC7OUMNw7QPAcIkI='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1822">
@@ -66,6 +66,12 @@
 #reef-routes li small{display:block;font-size:.75rem}
 #reef-routes li p{margin:4px 0;color:var(--mint)}
 #reef-to-shoal{font-size:.83rem;margin:3px 0 9px}
+#name-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:end;margin-top:9px}
+#name-line label{grid-column:1/-1;color:var(--ink);font-size:.8rem}
+#name-line input{width:100%;min-width:0;min-height:42px;padding:6px;color:#eef7f7;background:#183742;border:1px solid var(--line);border-radius:6px;font:inherit}
+#ancient-lines li{overflow-wrap:anywhere}
+#ancient-lines small,#ancient-lines a{display:block}
+#ancient-lines a{padding-block:8px}
 @media(max-width:680px){
   .waters button{display:grid;gap:0;align-content:start;min-height:69px}
   .waters button canvas{width:100%;height:21px}
@@ -119,6 +125,10 @@
         <section class="console">
           <h2 id="reef-routes-title"></h2><ul class="research" id="reef-routes"></ul>
           <p class="hint" id="reef-phenomenon"></p>
+          <section id="ancient-field" class="form-study" aria-labelledby="ancient-title" hidden>
+            <h3 id="ancient-title"></h3><p id="ancient-clues" class="hint"></p><p id="ancient-next" class="hint"></p>
+            <ul id="ancient-founders" class="research"></ul>
+          </section>
         </section>
       </aside>
     </div>
@@ -128,6 +138,14 @@
         <div class="identity"><canvas id="specimen-art" class="pixel" width="80" height="80" aria-hidden="true"></canvas><div><h3 id="name">ミナモ</h3><p id="individual"></p></div></div>
         <p id="traits" class="hint"></p><p id="gene" class="hint"></p><p id="light-gene" class="hint"></p><p id="pair" class="hint"></p>
         <div class="actions"><button id="favorite" type="button">お気に入り</button><button id="parent" type="button">親に指定</button><button id="archive" type="button">保護槽へ</button><button id="transfer" type="button" hidden></button><button id="forget-pair" type="button" hidden>自動で組む</button><a href="#breeding-title" id="breeding-link"></a></div>
+        <section id="ancient-individual" class="form-study" aria-labelledby="ancient-individual-title" hidden>
+          <h3 id="ancient-individual-title"></h3><p id="ancient-individual-hint" class="hint"></p>
+          <button id="ancient-awake" type="button" hidden></button>
+          <form id="name-line" hidden>
+            <label id="line-label" for="line-title"></label><input id="line-title" type="text" maxlength="40" required>
+            <button id="line-save" type="submit"></button>
+          </form>
+        </section>
         <section id="form-study" class="form-study" aria-labelledby="form-title" hidden>
           <h3 id="form-title"></h3><p id="form-effect" class="hint"></p>
           <ul id="form-conditions" class="form-conditions"></ul>
@@ -139,6 +157,7 @@
       <section class="console" aria-labelledby="diary">
         <h2 id="diary">観測図鑑</h2><ul class="catalog" id="catalog" aria-label="発見した生き物と外見の記録"></ul><h3 id="forms-title" class="forms-title"></h3><ul id="forms-catalog" class="forms-catalog" aria-labelledby="forms-title"></ul><p id="next-note" class="hint"></p><ul class="research" id="notes"></ul>
         <p id="lineage" class="hint"></p><p id="reef-record" class="hint" hidden></p>
+        <details id="ancient-album" hidden><summary id="ancient-album-title"></summary><p class="hint" id="ancient-album-hint"></p><ul id="ancient-lines" class="research"></ul></details>
         <button id="expand" type="button">観測槽を広げる</button>
         <details><summary>最近の観測メモ</summary><ol class="events" id="journal"></ol></details>
       </section>
@@ -148,6 +167,7 @@
       <div class="breeding-grid">
         <div><label for="breeding-goal" id="breeding-goal-label"></label><select id="breeding-goal"></select>
           <p id="breeding-parents" class="hint"></p><p id="breeding-chances" class="hint"></p><p id="breeding-resonance" class="hint"></p><p id="light-chance" class="hint"></p>
+          <p id="ancient-chance" class="hint" hidden></p>
           <div class="actions"><button type="button" id="breed-once"></button><button type="button" id="breed-pause"></button></div><p id="breeding-mode" class="hint"></p></div>
         <div><h3 id="symbiosis-title"></h3><ul class="research" id="symbioses"></ul><p class="hint" id="family-collection"></p><ul class="research" id="breeding-collection"></ul></div>
       </div>
@@ -168,7 +188,7 @@
         <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
       </section>
     </details>
-    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.9.0</span></footer>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.10.0</span></footer>
   </main>
   <script>
 (function (root) {
@@ -2717,6 +2737,22 @@ window.NurseryWords={
     glowMio:'ふたつの潮の跡が重なってる。あの光、入江の底まで届いているよ。',
     report:(n,glow)=>`入江の再生 ${n} / 2${glow?' · 双潮の灯を観測':''}`,
   },
+  ancient:{
+    title:'入江の休眠生命', clues:['双潮の灯を観測','共生の浅瀬観測または遺物を持ち帰る航海'],
+    needs:'発光が映した影と、卵殻の記録を照合する。', found:'影の正体を特定。成立中の共生を担う帆ひれ星か灯守り貝を選び、復元に使う因子を決めよう。',
+    names:['暁帆の古系','年輪殻の古系'], unresolved:'未復元', restored:'復元済み',
+    use:(kind,mood,mark,light)=>`復元する卵には${kind}の${mood}・${mark}・${light}を引き継がせる。体色に古系の色が現れる。`,
+    awake:'この個体の因子で復元', wait:'対応する入江の共生が成立すると復元できます。', full:'浅瀬の保存上限に達しています。',
+    laid:kind=>`${kind}の卵を復元。黎明の礁で孵化を待ちます。`, laidSafe:kind=>`${kind}の卵を復元。黎明の礁の保護槽で預かっています。`,
+    stamp:'古層紋', stampOdds:n=>`古層紋は必ず継承 · 通常継承で星紋 ${n}%（月光変異を除く）`,
+    woven:'潮織り', steady:'星留め', roles:['回遊の還元を強める', 'ろ過の還元を強める'],
+    weaveActive:'潮織りで還元が強化中', anchor:'星紋の星留めは、共生が途切れたときの濁りを半分の速さに抑える。',
+    plain:'潮織りは帆ひれ星なら活発、灯守り貝ならおだやか。星留めは星紋から現れる。',
+    album:n=>`古系の標本帖 · ${n}系統`, albumHint:'古層紋と気質、模様、灯因子の組み合わせを記録する。標本から代表個体と家系を開ける。',
+    name:'標本に付ける系統名', save:'系統を記録', rename:'系統名を更新', recorded:name=>`標本帖に「${name}」を記録しました。`,
+    inspect:'この個体を観察', inAlbum:'同じ特徴の組み合わせは標本帖に記録済みです。', needBay:'入江の対応する共生に連れて行くと、この系統を記録できます。',
+    badName:'系統名は空白を除いて1〜20文字で入力してください。',
+  },
   roles:['群れで泳ぐ','植え床を受粉','水をろ過','潮の裂け目を滑空'],
   behavior:{egg:'卵',courtship:'求愛',rest:'休息',crawl:'水底を歩く',filter:'水をろ過',pollen:'植え床で受粉',drift:'浮遊',curious:'植え床の見回り',school:'群泳',swim:'回遊',waiting:'観測中',veil:'月光をまとう',carapace:'結晶でろ過',soar:'海溝を滑空',ring:'環に潮を集める'},
   deep:{
@@ -2803,6 +2839,8 @@ window.NurseryWords={
     { flow:0, plants:[2,2], species:[1,2] },
   ];
   const freshReef = () => ({opened:false,flow:0,beds:[-1,-1],growth:[0,0],water:24,progress:[0,0],glow:0});
+  const ancientSpecies = [0,2];
+  const freshAncient = () => ({founders:[null,null], lines:[]});
   const between = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   const attr = (n, max, initial = 0) => between(n, 0, max) ? n : initial;
@@ -2817,7 +2855,7 @@ window.NurseryWords={
   }
   function fresh(clock, seed = 14991) {
     const s = { version: 2, clock, tick: 0, seed, sequence: 1, light: 2, tide: 1, bed: [0, 1, 2], bloom: [28, 38, 26], water: 72,
-      units: [], pair: [], nextEgg: 14, expansion: 0, notes: [], log: [], habitats: [], passage: null, away: null, eggsLaid: 0, ledgers: [], focus: null, view:0, plan:freshPlan(), deep:freshDeep(), research:freshResearch(), reef:freshReef() };
+      units: [], pair: [], nextEgg: 14, expansion: 0, notes: [], log: [], habitats: [], passage: null, away: null, eggsLaid: 0, ledgers: [], focus: null, view:0, plan:freshPlan(), deep:freshDeep(), research:freshResearch(), reef:freshReef(), ancient:freshAncient() };
     const a = add(s, 0, [0, 2, 0, 1], { age: 65, habits:[0,2] });
     const b = add(s, 0, [1, 0, 1, 0], { age: 65, habits:[2,1] });
     add(s, 0, [0, 1, 0, 1], { generation: 1, parents: [a.id, b.id], egg: 19, habits:[0,1] });
@@ -2840,9 +2878,61 @@ window.NurseryWords={
   }
   const expressed = (a,b) => a===b||(a+2)%3===b?a:b;
   const temperament = u => expressed(...habits(u));
+  const ancientRoute = u => ancientSpecies.indexOf(u.species);
+  const ancientClues = s => ({light:s.reef.glow===REEF_GLOW_TIME,trace:s.research.sources.length>0||s.ledgers.length>0});
+  const ancientFound = s => Object.values(ancientClues(s)).every(Boolean);
+  const ancientLine = u => [u.species,temperament(u),pattern(u),lightCount(u)].join('/');
+  function ancientRoles(u){
+    return {
+      woven:u.ancient===true&&((u.species===0&&temperament(u)===2)||(u.species===2&&temperament(u)===0)),
+      steady:u.ancient===true&&pattern(u)===2,
+    };
+  }
+  function ancientForecast(s,u){
+    const route=ancientRoute(u);
+    if(route<0||!ancientFound(s)||u.archived||siteOf(u)!==REEF||!mature(u))return null;
+    const habitat=reefStatus(s)[route];
+    return {route,ready:habitat.ready,room:countAt(s,0)<80,done:s.ancient.founders[route]!==null};
+  }
+  function awaken(s,id){
+    const unit=s.units.find(u=>u.id===id);
+    const forecast=unit&&ancientForecast(s,unit);
+    if(!forecast?.ready||!forecast.room||forecast.done)return null;
+    const {route}=forecast;
+    const founder=add(s,unit.species,[route===0?3:2,unit.gene[1],...unit.gene.slice(2)],{
+      ancient:true, habits:habits(unit).slice(),lightGenes:lightGenes(unit).slice(),
+      egg:kinds[unit.species].hatch,archived:active(s).length>=capacity(s),
+    });
+    s.ancient.founders[route]=founder.id;
+    event(s,'ancient-awake',unit.species,founder.id);
+    return founder;
+  }
+  const checkLineName = value => typeof value==='string'&&value.length<=40
+    && !/[\p{Cc}\p{Cf}]/u.test(value) && [...value.trim()].length<=20 ? value.trim():'';
+  function lineStatus(s,u){
+    if(!u.ancient||!mature(u))return null;
+    const signature=ancientLine(u);
+    const record=s.ancient.lines.find(row=>row.signature===signature)??null;
+    const ready=siteOf(u)===REEF&&!u.archived&&reefStatus(s)[ancientRoute(u)]?.ready===true;
+    return {signature,record,ready};
+  }
+  function registerLine(s,id,value){
+    const u=s.units.find(other=>other.id===id);
+    const title=checkLineName(value), status=u&&lineStatus(s,u);
+    if(!title||!status)return false;
+    const {signature,record,ready}=status;
+    if(record){
+      if(record.id!==id)return false;
+      record.title=title;
+      return true;
+    }
+    if(!ready)return false;
+    s.ancient.lines.push({signature,id,title});
+    return true;
+  }
   const resonance = u => !!u.habits&&u.generation>=2&&u.habits[0]===u.habits[1];
   const stature = u => .92 + ((u.gene[0] * 2 + u.gene[1]) % 3) * .08;
-  const appearance = u => [u.gene[0],u.gene[1],pattern(u),+!!u.gleam,+!!u.crown,u.form??''].join('/');
+  const appearance = u => [u.gene[0],u.gene[1],pattern(u),+!!u.gleam,+!!u.crown,u.form??'',+!!u.ancient].join('/');
   const suited = (s, i) => s.bed.includes(i) && s.light === kinds[i].light && s.tide === kinds[i].tide;
   const bestBed = (s, i) => s.bed.reduce((best, kind, index) => kind === i && (best < 0 || s.bloom[index] > s.bloom[best]) ? index : best, -1);
   const eligible = s => s.notes.length>=2;
@@ -2872,6 +2962,7 @@ window.NurseryWords={
       const rooted=r.growth.every(n=>n>=50), clear=r.water>=58;
       const ready=tide&&beds&&withSpecies&&rooted&&clear;
       return {tide,beds,withSpecies,rooted,clear,ready,
+        woven:ready&&live.some(u=>ancientRoute(u)===i&&ancientRoles(u).woven),
         lit:ready&&live.some(u=>route.species.includes(u.species)&&lightCount(u)===2),done:r.progress[i]===REEF_TIME};
     });
   }
@@ -2880,8 +2971,9 @@ window.NurseryWords={
     if(!r.opened)return;
     const sea=reefStatus(s);
     const fertile=sea.find(route=>route.tide&&route.beds&&route.withSpecies);
+    const anchored=active(s,REEF).some(u=>ancientRoles(u).steady);
     r.growth=r.growth.map((n,i)=>r.beds[i]<0?0:clamp(n+(fertile ? .95 : .26),0,100));
-    r.water=clamp(r.water+(fertile ? .63 : -.16),24,86);
+    r.water=clamp(r.water+(fertile ? .63 : anchored ? -.08 : -.16),24,86);
     const now=reefStatus(s);
     now.forEach((route,i)=>{
       if(!route.ready||route.done)return;
@@ -3005,6 +3097,9 @@ window.NurseryWords={
     }
     return {temperaments,lines};
   }
+  function markingOdds([a,b]){
+    return pattern(a)*pattern(b)/4;
+  }
   function plannedParents(s,site){
     const local=locality(s,site), candidates=active(s,site).filter(mature);
     if(local.pair.length)return local.pair.map(id=>candidates.find(u=>u.id===id)).filter(Boolean);
@@ -3014,7 +3109,8 @@ window.NurseryWords={
     const {plan}=locality(s,site), support=symbioses(s,site), pair=plannedParents(s,site);
     const boost=plan.goal!==-1&&support[plan.goal]?plan.goal:-1;
     const valid=pair.length===2&&pair[0].species===pair[1].species;
-    return {plan,support,pair,boost,chances:valid?odds(pair,boost):null,lightChance:valid?lightOdds(pair):null};
+    return {plan,support,pair,boost,chances:valid?odds(pair,boost):null,lightChance:valid?lightOdds(pair):null,
+      ancient:valid&&pair.some(u=>u.ancient),starChance:valid?markingOdds(pair):null};
   }
   function openDeep(s){
     if(!eligible(s)||s.deep.opened)return false;
@@ -3128,6 +3224,7 @@ window.NurseryWords={
       return lightGenes(parent)[state>>>31];
     });
     const u=add(s,a.species,gene,{generation:Math.min(999,Math.max(a.generation,b.generation)+1),parents:[a.id,b.id],egg:kinds[a.species].hatch,gleam,habits:inherited,lightGenes:lights});
+    if(a.ancient||b.ancient)u.ancient=true;
     const plan=locality(s,siteOf(a)).plan;
     if(plan.mode==='once')plan.mode='paused';
     event(s,'egg',u.species,u.id);
@@ -3186,16 +3283,17 @@ window.NurseryWords={
     const veils=swimmers.filter(u=>u.form==='veil').length, armor=swimmers.filter(u=>u.form==='carapace').length;
     const betterFilters=swimmers.filter(u=>u.species===2&&resonance(u)&&temperament(u)===0).length;
     const betterPollen=swimmers.filter(u=>u.species===1&&resonance(u)&&temperament(u)===1).length;
-    const reefBenefits=s.reef.opened?reefStatus(s).map(route=>route.ready&&route.done):[];
-    const clear=72+Math.min(24,shells*10)+Math.min(6,armor*4)+Math.min(6,betterFilters*3)+s.bed.filter(x=>x===2).length*4+(reefBenefits[1]?5:0);
+    const [corridor,filter]=s.reef.opened?reefStatus(s):[];
+    const filterBonus=filter?.ready&&filter.done?(filter.woven?8:5):0;
+    const clear=72+Math.min(24,shells*10)+Math.min(6,armor*4)+Math.min(6,betterFilters*3)+s.bed.filter(x=>x===2).length*4+filterBonus;
     s.water=clamp(s.water+clamp(clear-s.water,-.1,.1),0,100);
     for(const [i,plant] of s.bed.entries()) {
       const rightLight=s.light===kinds[plant].light;
       s.bloom[i]=clamp(s.bloom[i]+(rightLight?.66:.12)+(bells?.24:0)+Math.min(.24,veils*.12)+Math.min(.18,betterPollen*.09),0,100);
     }
-    if(reefBenefits[0]){
+    if(corridor?.ready&&corridor.done){
       const least=s.bloom.indexOf(Math.min(...s.bloom));
-      s.bloom[least]=Math.min(100,s.bloom[least]+.30);
+      s.bloom[least]=Math.min(100,s.bloom[least]+(corridor.woven ? .50 : .30));
     }
     if(bells&&s.bloom.some(v=>v>=78)&&s.tick%8===0)observe(s,2);
     if(shells&&s.water>=90)observe(s,3);
@@ -3281,6 +3379,7 @@ window.NurseryWords={
       const unit={id:u.id,species:u.species,gene:u.gene.slice(),generation:attr(u.generation,999),parents:Array.isArray(u.parents)?u.parents.filter(v=>between(v,1,10000)).slice(0,2):[],egg,
         age:attr(u.age,100000),favorite:u.favorite===true,crown:u.crown===true,archived:u.archived===true,gleam:u.gleam===true};
       if(raw.version===2&&u.reef===true&&u.species!==3&&mature(unit))unit.reef=true;
+      if(raw.version===2&&u.ancient===true&&ancientRoute(unit)>=0)unit.ancient=true;
       if(Array.isArray(u.habits)&&u.habits.length===2&&u.habits.every(v=>between(v,0,2)))unit.habits=u.habits.slice();
       if(Array.isArray(u.lightGenes)&&u.lightGenes.length===2&&u.lightGenes.every(v=>between(v,0,1)))unit.lightGenes=u.lightGenes.slice();
       const form=forms[u.species];
@@ -3329,16 +3428,34 @@ window.NurseryWords={
     }
     if(s.units.some(u=>siteOf(u)===REEF))s.reef.opened=true;
     for(const u of active(s,REEF).slice(capacity(s,REEF)))u.archived=true;
+    if(raw.version===2){
+      const a=raw.ancient, units=new Map(s.units.map(unit=>[unit.id,unit]));
+      s.ancient.founders=ancientSpecies.map((species,i)=>{
+        const founder=units.get(a?.founders?.[i]);
+        return founder?.ancient&&founder.species===species&&!founder.parents.length?founder.id:null;
+      });
+      if(Array.isArray(a?.lines)){
+        const seen=new Set();
+        for(const row of a.lines.slice(0,104)){
+          const unit=units.get(row?.id), title=checkLineName(row?.title);
+          if(!unit?.ancient||!mature(unit)||!title)continue;
+          const signature=ancientLine(unit);
+          if(seen.has(signature))continue;
+          seen.add(signature);s.ancient.lines.push({signature,id:unit.id,title});
+        }
+      }
+    }
     if(s.deep.opened&&raw.version===2&&raw.view===1)s.view=1;
     if(s.reef.opened&&raw.version===2&&raw.view===REEF)s.view=REEF;
     if(raw.away&&[1,2].includes(raw.away.species)&&between(raw.away.ends,0,1e9))s.away={species:raw.away.species,ends:Math.max(s.tick,raw.away.ends)};
-    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown','form','deep-open','deep-find','line','sample','light','unknown-hatch','symbiosis-observed','reef-restored','reef-glow'].includes(e.code)&&between(e.species,0,3)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
+    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown','form','deep-open','deep-find','line','sample','light','unknown-hatch','symbiosis-observed','reef-restored','reef-glow','ancient-awake'].includes(e.code)&&between(e.species,0,3)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
     s.passage=raw.passage??null;
     s.passageChecked=raw.passageChecked===true;
     return s;
   }
   const api={KEY,BACKUP_KEY,AWAY_LIMIT,OBSERVE_TIME,INCUBATE_TIME,kinds,plants,colors,marks,notes,forms,fresh,advance,step,restore,capacity,active,siteOf,mature,pattern,habits,temperament,resonance,stature,appearance,suited,bestBed,courtship,move,chooseParent,expand,dispatch,find,study,chooseFocus,eligible,openDeep,buildDeep,setDeepFlow,deepBreed,shallowExchange,guidance,setPlan,lightGenes,lightCount,lightActive,shallowBedCost,sampleCount,recoverSample,eggRoutes,incubate,cancelIncubation};
   Object.assign(api,{REEF,REEF_TIME,REEF_GLOW_TIME,reefRoutes,reefEligible,openReef,tendReef,reefStatus,transfer});
+  Object.assign(api,{ancientSpecies,ancientRoute,ancientClues,ancientFound,ancientRoles,ancientForecast,awaken,lineStatus,registerLine});
   if(typeof module==='object'&&module.exports)module.exports=api;else root.Nursery=api;
 })(globalThis);
 
@@ -3431,6 +3548,14 @@ window.NurseryWords={
     else if(mark===1){for(const [x,y] of spots)pixel(x,y,light);}
     else if(spots.length)path([spots[0],[spots[0][0]-2,spots[0][1]+2]],fin);
 
+    if(u.ancient){
+      for(const [dx,dy] of [[-7,6],[-14,9]]){
+        for(const [x,y] of [[0,0],[1,1],[2,2],[3,1],[4,0]]){
+          const sx=anchor[0]+dx+x,sy=anchor[1]+dy+y;
+          if(pixels[(sy*size+sx)*4+3])pixel(sx,sy,y===2?'#ffe7b1':'#c9986c');
+        }
+      }
+    }
     if(u.crown){
       path([[55,34],[56,25],[60,29],[63,21],[66,28],[70,26],[67,35]],ink);
       path([[56,33],[57,27],[60,30],[63,23],[66,30],[68,28],[66,34]],'#dba46d');
@@ -3841,7 +3966,7 @@ window.NurseryWords={
     const egg=u.egg<0?0:u.egg<=5?2:1;
     const illustrated=egg===0&&portraits.available();
     const adult=N.mature(u),eyes=blink&&(u.species===0||!adult);
-    return sprite(`a/${+illustrated}/${u.species}/${u.gene.join('')}/${+!!u.gleam}/${+!!u.crown}/${egg}/${+adult}/${u.form??''}/${frame}/${+eyes}`,canvas=>{
+    return sprite(`a/${+illustrated}/${u.species}/${u.gene.join('')}/${+!!u.gleam}/${+!!u.crown}/${egg}/${+adult}/${u.form??''}/${+!!u.ancient}/${frame}/${+eyes}`,canvas=>{
       if(illustrated)portraits.draw(canvas,u,frame,eyes);else creature(canvas,u,frame,eyes);
     },illustrated?portraits.size:size);
   }
@@ -4340,7 +4465,7 @@ window.NurseryWords={
   const bind=(id,fn)=>{$(id).onclick=()=>apply(fn);};
   const breeding=W.breeding;
   const field=W.field;
-  const reef=W.reef, siteNames=[...W.deep.names,reef.name];
+  const reef=W.reef, ancient=W.ancient, siteNames=[...W.deep.names,reef.name];
   for(const id of ['breeding-title','breeding-link','breeding-nav'])set(id,breeding.title);
   set('breeding-intro',breeding.intro);
   set('breeding-goal-label',breeding.goal);set('symbiosis-title',breeding.symbiosis);
@@ -4414,6 +4539,9 @@ window.NurseryWords={
     row.append(name,el('small',route.habitat),progress,need,el('small',route.reward));
     $('reef-routes').append(row);return {row,progress,need};
   });
+  set('ancient-title',ancient.title);
+  set('ancient-album-hint',ancient.albumHint);
+  set('line-label',ancient.name);
   const beds=state.bed.map((_,i)=>{
     const bed=el('button','');bed.type='button';bed.id=`bed-${i}`;
     const art=A.thumbnail(A.field(state.bed[i])),title=el('span',''),bloom=el('small','');bed.append(art,title,bloom);
@@ -4479,6 +4607,7 @@ window.NurseryWords={
     if(item.code==='unknown-hatch')return field.hatchLog(name(unit));
     if(item.code==='reef-restored')return reef.routes[item.unit]?`${reef.routes[item.unit].name}を再生`:reef.living;
     if(item.code==='reef-glow')return reef.glowName;
+    if(item.code==='ancient-awake')return ancient.laid(ancient.names[N.ancientRoute(item)]);
     if(item.code==='egg')return `${kind}の卵が産まれた`;
     if(item.code==='crown')return `${name(unit)}に潮冠が現れた`;
     if(item.code==='form'&&N.forms[item.species])return W.study.journal(name(unit),formWords(N.forms[item.species].id).name);
@@ -4488,9 +4617,9 @@ window.NurseryWords={
   function companion(live){
     const words=W.reactions;
     const recent=item=>state.tick-item.tick<=14;
-    const here=item=>(item.code.startsWith('reef-')?N.REEF:N.siteOf(item))===state.view;
+    const here=item=>(item.code.startsWith('reef-')||item.code==='ancient-awake'?N.REEF:N.siteOf(item))===state.view;
     const event=state.log.find(item=>recent(item)&&here(item)&&item.code==='form'&&N.forms[item.species])
-      ??state.log.find(item=>recent(item)&&here(item)&&['line','hatch','visitor','discovery','crown','egg','deep-open','deep-find','sample','light','unknown-hatch','reef-restored','reef-glow'].includes(item.code));
+      ??state.log.find(item=>recent(item)&&here(item)&&['line','hatch','visitor','discovery','crown','egg','deep-open','deep-find','sample','light','unknown-hatch','reef-restored','reef-glow','ancient-awake'].includes(item.code));
     const note=state.log.find(item=>state.tick-item.tick<=14&&item.code==='note'&&[2,3].includes(item.unit));
     const grown=live.find(u=>u.favorite&&u.egg<0&&u.age>=N.kinds[u.species].grow&&u.age<N.kinds[u.species].grow+10);
     const pair=N.courtship(state,state.view);
@@ -4504,6 +4633,7 @@ window.NurseryWords={
       else if(event.code==='unknown-hatch'){face='joy';line=field.hatchLog(name(u));}
       else if(event.code==='reef-restored'){face='joy';line=reef.restored(reef.routes[event.unit]?.name??reef.name);}
       else if(event.code==='reef-glow'){face='surprise';line=reef.glowMio;}
+      else if(event.code==='ancient-awake'){face='surprise';line=u?.archived?ancient.laidSafe(ancient.names[N.ancientRoute(event)]):describeEvent(event);}
       else if(event.code==='form'){face='surprise';line=formWords(N.forms[event.species].id).reaction(name(u));}
       else if(event.code==='hatch'){
         face=u?.gleam?'surprise':'joy';line=(u?.gleam?words.gleam:words.hatch)(name(u));
@@ -4611,19 +4741,31 @@ window.NurseryWords={
       const text=reef.roots(i+1,r.growth[i]);
       if(growth.textContent!==text)growth.textContent=text;
     });
-    N.reefStatus(state).forEach(({tide,beds,withSpecies,rooted,clear,done,ready},i)=>{
+    N.reefStatus(state).forEach(({tide,beds,withSpecies,rooted,clear,done,ready,woven},i)=>{
       const {row,progress,need}=reefRows[i];
       const status=reef.status(done,ready,r.progress[i],N.REEF_TIME);
       const missing=[tide,beds,withSpecies,rooted,clear].flatMap((ok,j)=>ok?[]:[reef.requirements[j]]);
-      const hint=missing.length?`不足 · ${missing.join('・')}`:'';
+      const hint=missing.length?`不足 · ${missing.join('・')}`:woven?ancient.weaveActive:'';
       if(progress.textContent!==status)progress.textContent=status;
       if(need.textContent!==hint)need.textContent=hint;
       row.classList.toggle('done',done);
     });
     set('reef-phenomenon',glow?reef.glowName+'を観測済み':reef.glowHint);
+    const clues=Object.values(N.ancientClues(state));
+    $('ancient-field').hidden=!r.progress.some(n=>n===N.REEF_TIME);
+    set('ancient-clues',ancient.clues.map((label,i)=>`${clues[i]?'✓':'○'} ${label}`).join(' · '));
+    set('ancient-next',clues.every(Boolean)?ancient.found:ancient.needs);
+    const key=state.ancient.founders.join('/');
+    if(listMemo.get('ancient-founders')!==key){
+      $('ancient-founders').replaceChildren(...state.ancient.founders.map((id,i)=>{
+        const row=el('li',`${ancient.names[i]} · ${id?ancient.restored:ancient.unresolved}`);
+        if(id)row.className='done';return row;
+      }));
+      listMemo.set('ancient-founders',key);
+    }
   }
   function paintBreeding(site){
-    const {pair,chances,plan,support,boost,lightChance}=N.guidance(state,site);
+    const {pair,chances,plan,support,boost,lightChance,ancient:passesStamp,starChance}=N.guidance(state,site);
     const local=site?state.deep:state;
     $('breeding-goal').value=String(plan.goal);
     const parents=pair.map(name);
@@ -4633,6 +4775,8 @@ window.NurseryWords={
     const line=chances?.lines.reduce((total,n)=>total+n,0);
     set('breeding-resonance',line?breeding.lineOdds(line*100):breeding.lineRule);
     set('light-chance',lightChance===null?'':field.odds(lightChance*100));
+    $('ancient-chance').hidden=!passesStamp;
+    set('ancient-chance',passesStamp?ancient.stampOdds(starChance*100):'');
     const waiting=local.pair.length!==2?breeding.requiresPair:'';
     set('breeding-mode',[breeding.modes[plan.mode],plan.goal>=0?(boost<0?breeding.waiting:breeding.assisting):'',waiting].filter(Boolean).join(' · '));
     button('breed-once',breeding.once,local.pair.length!==2||plan.mode==='once');
@@ -4658,6 +4802,64 @@ window.NurseryWords={
       }));
       listMemo.set('breeding-collection',recordedKey);
     }
+  }
+  function lineTraits(unit){
+    return [W.temperaments[N.temperament(unit)],N.marks[N.pattern(unit)],field.genetic[N.lightCount(unit)]].join('・');
+  }
+  function paintAncientIndividual(unit){
+    const forecast=N.ancientForecast(state,unit), status=N.lineStatus(state,unit);
+    $('ancient-individual').hidden=!unit.ancient&&(!forecast||forecast.done);
+    $('ancient-awake').hidden=!forecast||forecast.done;
+    $('name-line').hidden=!status||(status.record?status.record.id!==unit.id:!status.ready);
+    set('ancient-individual-title',unit.ancient?`${ancient.names[N.ancientRoute(unit)]} · ${ancient.stamp}`:ancient.names[forecast?.route]??'');
+    const messages=[];
+    if(forecast&&!forecast.done){
+      messages.push(ancient.use(name(unit),W.temperaments[N.temperament(unit)],N.marks[N.pattern(unit)],field.genetic[N.lightCount(unit)]));
+      if(!forecast.ready)messages.push(ancient.wait);
+      if(!forecast.room)messages.push(ancient.full);
+      button('ancient-awake',ancient.awake,!forecast.ready||!forecast.room);
+    }
+    if(unit.ancient){
+      const {woven,steady}=N.ancientRoles(unit);
+      if(woven)messages.push(`${ancient.woven} · ${ancient.roles[N.ancientRoute(unit)]}。`);
+      if(steady)messages.push(ancient.anchor);
+      if(!woven&&!steady)messages.push(ancient.plain);
+      if(status?.record&&status.record.id!==unit.id)messages.push(ancient.inAlbum);
+      if(status&&!status.ready&&!status.record)messages.push(ancient.needBay);
+    }
+    set('ancient-individual-hint',messages.join(' '));
+    const key=`${unit.id}/${status?.record?.title??''}`;
+    if(listMemo.get('line-title')!==key){
+      $('line-title').value=status?.record?.title??'';
+      listMemo.set('line-title',key);
+    }
+    set('line-save',status?.record?ancient.rename:ancient.save);
+  }
+  bind('ancient-awake',()=>{
+    const founder=N.awaken(state,picked);
+    if(!founder)return;
+    banner((founder.archived?ancient.laidSafe:ancient.laid)(ancient.names[N.ancientRoute(founder)]));
+  });
+  $('name-line').onsubmit=event=>{
+    event.preventDefault();
+    apply(()=>{
+      const title=$('line-title').value.trim();
+      banner(N.registerLine(state,picked,title)?ancient.recorded(title):ancient.badName);
+    });
+  };
+  function paintAncientAlbum(){
+    const list=state.ancient.lines;
+    $('ancient-album').hidden=!N.ancientFound(state)&&!list.length;
+    set('ancient-album-title',ancient.album(list.length));
+    const key=JSON.stringify(list);
+    if(listMemo.get('ancient-lines')===key)return;
+    $('ancient-lines').replaceChildren(...list.map(({id,title})=>{
+      const unit=byId(id), row=el('li',''), link=el('a',ancient.inspect);
+      link.href='#specimen-title';link.onclick=()=>select(id);
+      row.append(el('b',title),el('small',`${ancient.names[N.ancientRoute(unit)]} · ${lineTraits(unit)}`),link);
+      return row;
+    }));
+    listMemo.set('ancient-lines',key);
   }
   function paintField(){
     const r=state.research, routes=N.eggRoutes(state), samples=N.sampleCount(state), project=r.incubation;
@@ -4731,6 +4933,7 @@ window.NurseryWords={
       if(count===2)light.push(inReef?`${N.lightActive(state,unit)?field.glow:field.dormant} · ${reef.glowEffect}`:
         `${N.lightActive(state,unit)?field.glow:field.dormant} · ${field.requirements[unit.species]}`,site===1?field.deepCare:inReef?'':field.care);
       set('light-gene',light.filter(Boolean).join(' ／ '));
+      paintAncientIndividual(unit);
       paintKin(unit);
       button('favorite',unit.favorite?'★ お気に入り解除':'☆ お気に入り');
       button('parent',local.pair.includes(unit.id)?'親の指定を外す':'繁殖する親に指定',unit.archived||!N.mature(unit));
@@ -4746,7 +4949,7 @@ window.NurseryWords={
     const paired=local.pair.length?`指定親 ${local.pair.map(id=>name(byId(id))).join('・')}${local.pair.length===1?' ／ 同種の成体をもう1匹':''}`:'適した環境で同種の成体が自動で繁殖します。';
     set('pair',inReef?reef.nursery:live.length>=max?`${paired} 水域が満員のため産卵待ち。保護槽に移すと空きができます。`:paired);
     const progress=state.notes.length;
-    paintCatalog();paintForms();
+    paintCatalog();paintForms();paintAncientAlbum();
     $('breeding-panel').hidden=inReef;$('breeding-nav').hidden=inReef;
     if(!inReef){paintBreeding(site);paintField();}
     set('next-note',progress===N.notes.length?W.study.after:'暮らしの変化を見つけると記録が埋まります。');
