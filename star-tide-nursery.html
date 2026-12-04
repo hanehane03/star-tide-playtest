@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0MtLHNz7E++SWIyTMdxK0ue6YnCkU8My67KSMQvr038='; style-src 'sha256-N/Zkqvim6SGlkF+J54TRNFPdLlaqJHmrspoObpgjVRI='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eRTRs8MSjS5nyWONDNdxBtvvitiZsbsIgTTtpjyTLZ0='; style-src 'sha256-DXBh0aIZQmaACLhlzjPqx1r6ASl/tw6K//cb4n9dyfY='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1822">
@@ -27,6 +27,17 @@
 .beds #beds button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px}
 @media(max-width:680px){.waterframe canvas{aspect-ratio:960/590}.mio-row{grid-template-columns:52px minmax(0,1fr);gap:6px;padding:4px 7px;min-height:67px}.mio-portrait{width:52px;height:52px}.mio-reaction{font-size:.75rem}.specimens{padding:5px}.specimens button{font-size:.73rem}.beds #beds button{flex-direction:row;justify-content:flex-start;gap:1px;text-align:left;min-height:40px}.beds .pixel{width:25px;height:25px}.beds #beds small{margin:0 1px 0 auto;white-space:nowrap}}
 @media(max-width:355px){.control{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}.beds #beds button{font-size:.66rem}.beds .pixel{width:21px;height:21px}.catalog li{font-size:.67rem}}
+
+.form-study{margin-top:10px;padding:9px 10px;border:1px solid #51667b;border-radius:8px;background:#172d3d}
+.form-study h3,.forms-title{font-size:.88rem;color:#f4ddba}
+.form-study .hint{margin:3px 0}.form-conditions{padding:0;margin:7px 0;list-style:none;display:grid;gap:2px;font-size:.8rem;color:#d4c4b9}
+.form-conditions li[data-ready=true]{color:var(--mint)}.form-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.form-controls progress{width:100%;height:8px;accent-color:#b9e2d5}.form-controls button{min-height:44px;font-size:.78rem}
+.forms-title{margin:9px 0 5px}.forms-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;margin:0 0 9px;list-style:none}
+.forms-catalog li{display:flex;align-items:center;gap:4px;min-width:0;padding:5px;border:1px solid #475e70;border-radius:6px;background:#172d3d;font-size:.82rem}
+.forms-catalog .pixel{width:52px;height:52px}.forms-catalog .unknown .pixel{opacity:.52;filter:brightness(0) invert(.62) sepia(.16) hue-rotate(139deg)}
+.forms-catalog small,.forms-catalog a{display:block;font-size:.72rem;color:var(--ink)}.forms-catalog a{color:var(--mint);padding:6px 0}
+@media(max-width:385px){.forms-catalog .pixel{width:43px;height:43px}.form-controls{grid-template-columns:1fr}.form-controls button{justify-self:start}}
 
 </style>
 </head>
@@ -62,11 +73,16 @@
         <div class="identity"><canvas id="specimen-art" class="pixel" width="40" height="40" aria-hidden="true"></canvas><div><h3 id="name">ミナモ</h3><p id="individual"></p></div></div>
         <p id="traits" class="hint"></p><p id="gene" class="hint"></p><p id="pair" class="hint"></p>
         <div class="actions"><button id="favorite" type="button">お気に入り</button><button id="parent" type="button">親に指定</button><button id="archive" type="button">保護槽へ</button><button id="forget-pair" type="button" hidden>自動で組む</button></div>
+        <section id="form-study" class="form-study" aria-labelledby="form-title" hidden>
+          <h3 id="form-title"></h3><p id="form-effect" class="hint"></p>
+          <ul id="form-conditions" class="form-conditions"></ul>
+          <div class="form-controls"><div><progress id="form-progress" aria-labelledby="form-title"></progress><p id="form-status" class="hint"></p></div><button type="button" id="form-focus"></button></div>
+        </section>
         <details id="family" hidden><summary>親の姿と見比べる</summary><div class="specimens" id="ancestors"></div></details>
         <details id="reserve"><summary>保護槽 <span id="reserve-count">0</span> 匹</summary><p class="hint">ここでは個体を保護し、成長は休止します。</p><div class="specimens" id="stored"></div></details>
       </section>
       <section class="console" aria-labelledby="diary">
-        <h2 id="diary">観測図鑑</h2><ul class="catalog" id="catalog" aria-label="発見した生き物と外見の記録"></ul><p id="next-note" class="hint"></p><ul class="research" id="notes"></ul>
+        <h2 id="diary">観測図鑑</h2><ul class="catalog" id="catalog" aria-label="発見した生き物と外見の記録"></ul><h3 id="forms-title" class="forms-title"></h3><ul id="forms-catalog" class="forms-catalog" aria-labelledby="forms-title"></ul><p id="next-note" class="hint"></p><ul class="research" id="notes"></ul>
         <p id="lineage" class="hint"></p>
         <button id="expand" type="button">観測槽を広げる</button>
         <details><summary>最近の観測メモ</summary><ol class="events" id="journal"></ol></details>
@@ -82,7 +98,7 @@
         <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
       </section>
     </details>
-    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.2.0</span></footer>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.3.0</span></footer>
   </main>
   <script>
 (function (root) {
@@ -2571,7 +2587,21 @@ window.NurseryWords={
   habitats:['薄明の礁','玻璃の海','夜明けの縁'],
   temperaments:['おだやか','好奇心旺盛','活発'],
   roles:['群れで泳ぐ','植え床を受粉','水をろ過'],
-  behavior:{egg:'卵',courtship:'求愛',rest:'休息',crawl:'水底を歩く',filter:'水をろ過',pollen:'植え床で受粉',drift:'浮遊',curious:'植え床の見回り',school:'群泳',swim:'回遊',waiting:'観測中'},
+  behavior:{egg:'卵',courtship:'求愛',rest:'休息',crawl:'水底を歩く',filter:'水をろ過',pollen:'植え床で受粉',drift:'浮遊',curious:'植え床の見回り',school:'群泳',swim:'回遊',waiting:'観測中',veil:'月光をまとう',carapace:'結晶でろ過'},
+  forms:{
+    veil:{name:'月帷',effect:'薄い膜と長い光糸を持つ。水槽の植え床の育ちを助ける。',reaction:name=>`${name}が月帷に。透ける膜が潮を受けて、光の糸がほどけていくね。`},
+    carapace:{name:'星鎧',effect:'多面体の装甲と結晶棘を持つ。水がいっそう澄む。',reaction:name=>`${name}の殻が星鎧になったよ。古い星図に載っていた姿だ。`},
+  },
+  study:{
+    title:'環境で変わる姿',observe:'この個体を観測する',stop:'観測を止める',reveal:'個体を見る',requirements:'条件を見る',
+    recorded:'図鑑に記録済み',notSeen:'未観測',adult:'水槽にいる成体',clarity:n=>`水の澄み ${n} 以上`,
+    bed:(name,n)=>`${name} ${n}% 以上`,with:name=>`孵化した${name}が同じ水槽にいる`,
+    choose:'光と潮を合わせ、この個体の観測を始められます。進み具合は個体ごとに残ります。',
+    waiting:'環境が整うと観測が進みます。',blocked:'観測を選ぶには水槽にいる成体が必要です。',
+    pace:'条件がそろうと観測中。',speed:'星紋の個体は観測が2倍速く進みます。',
+    progress:(done,goal)=>`${done} / ${goal}`,journal:(name,form)=>`${name}が${form}へ変化`,
+    after:'別の家系を育てたり、星鈴クラゲと灯守り貝の特別な姿を探したりできます。',
+  },
   reactions:{
     hatch:name=>`${name}が孵ったよ。親の姿と、どこが似ているかな？`,
     gleam:name=>`見て、${name}の淡い色。月光変異の子だよ。`,
@@ -2605,6 +2635,10 @@ window.NurseryWords={
   const colors = ['青緑', '珊瑚', '葡萄', '蜜色'];
   const marks = ['尾帯', '粒紋', '星紋'];
   const notes = ['初めての孵化', '孫世代の誕生', 'クラゲの受粉', '貝の澄んだ水', '星紋の発見', '潮冠への変化'];
+  const forms = [null,
+    {id:'veil',growth:36,bloom:78,clarity:84},
+    {id:'carapace',growth:44,bloom:84,clarity:88,companion:1},
+  ];
   const between = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   const attr = (n, max, initial = 0) => between(n, 0, max) ? n : initial;
@@ -2619,7 +2653,7 @@ window.NurseryWords={
   }
   function fresh(clock, seed = 14991) {
     const s = { version: 1, clock, tick: 0, seed, sequence: 1, light: 2, tide: 1, bed: [0, 1, 2], bloom: [28, 38, 26], water: 72,
-      units: [], pair: [], nextEgg: 14, expansion: 0, notes: [], log: [], habitats: [], passage: null, away: null, eggsLaid: 0, ledgers: [] };
+      units: [], pair: [], nextEgg: 14, expansion: 0, notes: [], log: [], habitats: [], passage: null, away: null, eggsLaid: 0, ledgers: [], focus: null };
     const a = add(s, 0, [0, 2, 0, 1], { age: 65 });
     const b = add(s, 0, [1, 0, 1, 0], { age: 65 });
     add(s, 0, [0, 1, 0, 1], { generation: 1, parents: [a.id, b.id], egg: 19 });
@@ -2631,7 +2665,7 @@ window.NurseryWords={
   const pattern = u => u.gene[2] + u.gene[3];
   const temperament = u => (u.gene[0] + u.gene[1] * 2 + pattern(u)) % 3;
   const stature = u => .92 + ((u.gene[0] * 2 + u.gene[1]) % 3) * .08;
-  const appearance = u => [u.gene[0],u.gene[1],pattern(u),+!!u.gleam,+!!u.crown].join('/');
+  const appearance = u => [u.gene[0],u.gene[1],pattern(u),+!!u.gleam,+!!u.crown,u.form??''].join('/');
   const suited = (s, i) => s.bed.includes(i) && s.light === kinds[i].light && s.tide === kinds[i].tide;
   const bestBed = (s, i) => s.bed.reduce((best, kind, index) => kind === i && (best < 0 || s.bloom[index] > s.bloom[best]) ? index : best, -1);
   function event(s, code, species = 0, unit = 0) {
@@ -2642,6 +2676,38 @@ window.NurseryWords={
     if(s.notes.includes(id))return;
     s.notes.push(id);
     event(s, 'note', 0, id);
+  }
+  function study(s,u){
+    const form=forms[u.species];
+    if(!form)return null;
+    const bed=bestBed(s,u.species);
+    return {
+      form,
+      rate:pattern(u)===2?2:1,
+      conditions:{
+        ready:mature(u)&&!u.archived,
+        environment:s.light===kinds[u.species].light&&s.tide===kinds[u.species].tide,
+        bed:bed>=0&&s.bloom[bed]>=form.bloom,
+        clarity:s.water+1e-8>=form.clarity,
+        companion:form.companion===undefined||s.units.some(other=>other.species===form.companion&&!other.archived&&other.egg===-1),
+      },
+    };
+  }
+  function chooseFocus(s,id){
+    if(s.focus===id){s.focus=null;return true;}
+    const unit=s.units.find(u=>u.id===id);
+    if(!unit||unit.form||!study(s,unit)?.conditions.ready)return false;
+    s.focus=id;return true;
+  }
+  function advanceStudy(s){
+    if(!s.focus)return;
+    const unit=s.units.find(u=>u.id===s.focus), progress=study(s,unit);
+    if(!Object.values(progress.conditions).every(Boolean))return;
+    unit.resonance=Math.min(progress.form.growth,(unit.resonance??0)+progress.rate);
+    if(unit.resonance===progress.form.growth){
+      unit.form=progress.form.id;s.focus=null;
+      event(s,'form',unit.species,unit.id);
+    }
   }
   function find(s, species, source = 'visitor') {
     if(!between(species,0,2) || s.habitats.includes(species) || s.units.length > 78)return false;
@@ -2686,11 +2752,12 @@ window.NurseryWords={
     s.tick++;
     const live=active(s), swimmers=live.filter(u=>u.egg===-1);
     const bells=swimmers.filter(u=>u.species===1).length, shells=swimmers.filter(u=>u.species===2).length;
-    const clear=72+Math.min(24,shells*10)+s.bed.filter(x=>x===2).length*4;
-    s.water=clamp(s.water+Math.sign(clear-s.water)*.1,0,100);
+    const veils=swimmers.filter(u=>u.form==='veil').length, armor=swimmers.filter(u=>u.form==='carapace').length;
+    const clear=72+Math.min(24,shells*10)+Math.min(6,armor*4)+s.bed.filter(x=>x===2).length*4;
+    s.water=clamp(s.water+clamp(clear-s.water,-.1,.1),0,100);
     for(const [i,plant] of s.bed.entries()) {
       const rightLight=s.light===kinds[plant].light;
-      s.bloom[i]=clamp(s.bloom[i]+(rightLight?.66:.12)+(bells?.24:0),0,100);
+      s.bloom[i]=clamp(s.bloom[i]+(rightLight?.66:.12)+(bells?.24:0)+Math.min(.24,veils*.12),0,100);
     }
     if(bells&&s.bloom.some(v=>v>=78)&&s.tick%8===0)observe(s,2);
     if(shells&&s.water>=90)observe(s,3);
@@ -2726,6 +2793,7 @@ window.NurseryWords={
       const {species}=s.away;s.away=null;
       if(!find(s,species,'discovery'))event(s,'known',species);
     }
+    advanceStudy(s);
   }
   function advance(s, now) {
     if(!Number.isFinite(now)||now<s.clock)return 0;
@@ -2770,8 +2838,14 @@ window.NurseryWords={
       if(!u||!between(u.id,1,10000)||ids.has(u.id)||!between(u.species,0,2)||!Array.isArray(u.gene)||u.gene.length!==4||!u.gene.every((v,i)=>between(v,0,i<2?3:1)))return null;
       ids.add(u.id);
       const egg=Number.isFinite(u.egg)?clamp(u.egg,-1,60):-1;
-      s.units.push({id:u.id,species:u.species,gene:u.gene.slice(),generation:attr(u.generation,999),parents:Array.isArray(u.parents)?u.parents.filter(v=>between(v,1,10000)).slice(0,2):[],egg,
-        age:attr(u.age,100000),favorite:u.favorite===true,crown:u.crown===true,archived:u.archived===true,gleam:u.gleam===true});
+      const unit={id:u.id,species:u.species,gene:u.gene.slice(),generation:attr(u.generation,999),parents:Array.isArray(u.parents)?u.parents.filter(v=>between(v,1,10000)).slice(0,2):[],egg,
+        age:attr(u.age,100000),favorite:u.favorite===true,crown:u.crown===true,archived:u.archived===true,gleam:u.gleam===true};
+      const form=forms[u.species];
+      if(form&&mature(unit)){
+        if(u.form===form.id){unit.form=form.id;unit.resonance=form.growth;}
+        else if(between(u.resonance,1,form.growth-1))unit.resonance=u.resonance;
+      }
+      s.units.push(unit);
     }
     s.sequence=Math.max(0,...ids)+1;
     for(const id of ['light','tide','expansion'])s[id]=attr(raw[id],2,s[id]);
@@ -2783,18 +2857,20 @@ window.NurseryWords={
     const unique=(list,max)=>Array.isArray(list)?[...new Set(list.filter(v=>between(v,0,max)))].slice(0,max+1):[];
     s.notes=unique(raw.notes,notes.length-1);s.habitats=unique(raw.habitats,2);s.ledgers=unique(raw.ledgers,2);
     if(Array.isArray(raw.pair))s.pair=[...new Set(raw.pair.filter(id=>s.units.some(u=>u.id===id&&!u.archived&&mature(u))))].slice(0,2);
+    if(s.units.some(u=>u.id===raw.focus&&forms[u.species]&&mature(u)&&!u.form))s.focus=raw.focus;
     if(raw.away&&[1,2].includes(raw.away.species)&&between(raw.away.ends,0,1e9))s.away={species:raw.away.species,ends:Math.max(s.tick,raw.away.ends)};
-    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown'].includes(e.code)&&between(e.species,0,2)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
+    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown','form'].includes(e.code)&&between(e.species,0,2)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
     s.passage=raw.passage??null;
     return s;
   }
-  const api={KEY,AWAY_LIMIT,kinds,plants,colors,marks,notes,fresh,advance,step,restore,capacity,active,mature,pattern,temperament,stature,appearance,suited,bestBed,courtship,move,chooseParent,expand,dispatch,find};
+  const api={KEY,AWAY_LIMIT,kinds,plants,colors,marks,notes,forms,fresh,advance,step,restore,capacity,active,mature,pattern,temperament,stature,appearance,suited,bestBed,courtship,move,chooseParent,expand,dispatch,find,study,chooseFocus};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.Nursery=api;
 })(globalThis);
 
 ;
 (() => {
   'use strict';
+  const N = window.Nursery;
   const size = 40;
   const ink = '#201d33', cream = '#ffe9ba', eye = '#18182a';
   // Dark to light ramps. Each crossing reuses the same value steps.
@@ -2810,7 +2886,7 @@ window.NurseryWords={
   ];
   const cache = new Map();
   const forms = [[0,2,0,1],[3,2,1,1],[2,3,1,0]];
-  const example = species => ({species, gene:forms[species], egg:-1});
+  const example = species => ({species, gene:forms[species], egg:-1, age:N.kinds[species].grow});
   const make = () => Object.assign(document.createElement('canvas'), {width:size,height:size});
 
   function painter(canvas) {
@@ -2836,11 +2912,97 @@ window.NurseryWords={
     }
     const dot=(x,y,color)=>box(x,y,1,1,color);
     const cross=(x,y,color)=>{box(x-1,y,3,1,color);box(x,y-1,1,3,color);};
-    return {box,shape,dot,cross};
+    function seam(color,...points){
+      for(let i=2;i<points.length;i+=2){
+        const [x,y,x1,y1]=points.slice(i-2,i+2), dx=x1-x,dy=y1-y;
+        const length=Math.max(Math.abs(dx),Math.abs(dy))||1;
+        for(let j=0;j<=length;j++)dot(Math.round(x+dx*j/length),Math.round(y+dy*j/length),color);
+      }
+    }
+    return {box,shape,dot,cross,seam};
+  }
+
+  function adultBell(p,u,body,fin,fan,long){
+    const {shape,seam,box,dot,cross}=p;
+    const veil=u.form==='veil', silver='#c5ddd9', glint='#f8ebc5';
+    const [shade,mid,main,light]=body;
+    const top=veil?7+fan:5+fan, hem=veil?19:21;
+    const x1=veil?8:4,x2=veil?32:36;
+    // Thin, tapered streamers hang below the mantle and move out of phase.
+    for(let i=0;i<5;i++){
+      const x=10+i*5, drift=i<2?-fan:fan, length=(long?2:0)+((i===0||i===4)?0:3);
+      const end=33+length;
+      seam(ink,x,hem-1,x-2+drift,hem+8,x+1+drift,end-4,x-2+drift,end);
+      seam(veil?silver:fin[1],x,hem,x-1+drift,hem+8,x+2+drift,end-4,x-1+drift,end);
+      seam(veil?fin[3]:fin[2],x+1,hem,x+drift,hem+8,x+2+drift,end-4);
+      dot(x-1+drift,end,veil?glint:fin[3]);
+    }
+    if(veil){
+      shape(ink,1,14,4,10,10,9,14,11,11,15,7,15,5,18,2,17);
+      shape(fin[1],2,14,5,11,10,10,12,11,9,14,5,14,4,17);
+      seam(silver,2,14,5,11,10,10);dot(3,15,glint);
+      shape(ink,26,11,31,9,36,10,39,14,37,18,34,18,33,15,29,15);
+      shape(fin[1],28,11,31,10,35,11,38,14,36,17,34,15,32,14);
+      seam(silver,30,11,33,10,36,12,38,14);dot(37,15,glint);
+    }
+    shape(veil?'#263548a6':ink,x1,hem-3,x1+4,13,x1+9,top+3,18,top,23,top,29,top+3,x2-4,13,x2,hem-3,x2,hem+1,x2-5,hem+3,25,hem+2,20,hem+4,14,hem+2,x1+5,hem+3,x1,hem+1);
+    shape(veil?`${shade}83`:shade,x1+1,hem-3,x1+6,12,14,top+2,19,top+1,23,top+1,29,top+4,x2-4,14,x2-1,hem,x2-5,hem+2,24,hem+1,20,hem+3,14,hem+1,x1+5,hem+2,x1+1,hem);
+    shape(veil?'#7cb2b9a8':mid,x1+3,hem-2,x1+7,13,16,top+3,21,top+1,27,top+4,x2-5,15,x2-3,hem-1,25,hem+1,16,hem,x1+6,hem+1);
+    shape(main,11,13,16,top+3,21,top+2,25,top+4,28,13,23,14,21,17,16,15,12,16);
+    seam(light,x1+3,hem-4,x1+7,13,16,top+3,21,top+2,25,top+4);
+    seam(veil?silver:fin[2],x1+3,hem,x1+8,hem,15,hem-1,20,hem+1,26,hem-1,x2-6,hem,x2-2,hem-1);
+    seam(fin[1],13,14,16,16,17,hem-1);seam(fin[1],27,14,24,16,24,hem-1);
+    if(veil){
+      seam(silver,19,hem,19,14,21,11,23,14,23,hem-1);
+      dot(21,12,glint);dot(20,15,light);dot(24,14,glint);dot(17,hem+2,silver);
+    }
+    if(N.pattern(u)===2)cross(20,15,cream);
+    else if(N.pattern(u)===1){dot(16,13,light);dot(19,14,cream);dot(24,14,light);}
+    else box(18,15,4,1,fin[3]);
+    if(u.gleam){dot(14,11,'#fff4df');dot(28,14,'#fff4df');}
+  }
+
+  function adultShell(p,u,body,fin,frame,long){
+    const {shape,box,seam,dot,cross}=p;
+    const armor=u.form==='carapace', [shade,mid,main,light]=body;
+    const basalt=armor?'#344155':shade, steel=armor?'#575773':mid, edge=armor?'#9dacb7':light;
+    for(let i=0;i<4;i++){
+      const x=9+i*6,y=33+(frame%2===i%2?2:0);
+      shape(ink,x-1,27,x+4,27,x+3,31,x+1,y,x-2,y,x-2,y-2);
+      seam(fin[1],x+2,29,x,y-2,x-1,y-1);dot(x,y-2,fin[2]);
+    }
+    if(armor){
+      shape(ink,1,24,6,19,8,11,13,8,19,10,23,6,28,9,33,14,36,15,39,23,38,27,31,31,7,31,3,29);
+      shape(basalt,3,24,8,19,9,12,13,9,19,11,23,7,28,10,32,15,35,16,38,23,36,27,31,29,6,29);
+      shape(steel,5,23,9,15,13,10,19,12,23,8,29,12,32,16,35,20,32,23,26,21,19,23,14,19,8,26);
+    }else{
+      shape(ink,3,25,6,20,9,14,13,11,21,10,29,13,34,17,37,22,38,27,33,31,9,31,5,29);
+      shape(basalt,4,25,8,20,11,15,15,12,21,11,28,14,33,18,36,23,37,26,33,29,8,29);
+      shape(steel,7,23,11,16,15,13,21,12,28,15,33,19,34,22,29,24,25,21,18,23,13,20);
+    }
+    shape(mid,8,23,12,16,16,14,19,17,16,21,12,22,8,26);
+    seam(edge,8,23,12,16,16,14,20,16,25,13,30,16);seam(fin[2],6,27,12,24,17,25,21,22,25,25,33,24);
+    seam(ink,9,28,18,27,22,25,27,28,33,27);
+    const height=long?(armor?2:5):(armor?5:8);
+    shape(ink,17,16,18,height+4,22,height,25,height+2,27,height+7,25,15,21,19);
+    shape(fin[1],18,16,19,height+4,22,height+1,24,height+3,26,height+7,24,15,21,18);
+    shape(fin[2],19,height+5,22,height+1,23,height+3,22,height+8,20,16,19,15);
+    seam(fin[3],19,height+5,22,height+2,22,height+5,20,height+9);
+    if(armor){
+      shape(ink,8,19,7,13,9,8,13,11,14,15,12,20);shape(fin[1],9,18,8,13,9,9,12,12,13,15,11,18);
+      seam(edge,8,13,9,10,11,13);shape(ink,29,18,29,12,32,8,35,11,36,18,33,21);
+      shape(fin[1],30,18,30,12,32,9,34,12,35,17,33,20);seam(edge,30,14,32,10,33,12);
+      dot(12,25,cream);dot(25,23,'#a6dee0');dot(28,23,'#a6dee0');
+    }
+    box(32,25,3,1,ink);dot(33,25,cream);
+    if(N.pattern(u)===2)cross(15,19,cream);
+    else if(N.pattern(u)===1){dot(13,20,edge);dot(15,18,edge);dot(17,19,cream);}
+    else seam(main,13,19,16,19,17,18);
+    if(u.gleam){dot(11,22,'#fff4df');dot(16,21,'#fff4df');}
   }
 
   function creature(canvas,u,frame,blink) {
-    const {box,shape,dot,cross}=painter(canvas);
+    const p=painter(canvas), {box,shape,dot,cross}=p;
     const body=(u.gleam?pale:ramps)[u.gene[0]], fin=(u.gleam?pale:ramps)[u.gene[1]];
     const [shadow,mid,main,shine]=body;
     const long=(u.gene[1]&1)===1, fan=[0,1,0,-1][frame];
@@ -2859,6 +3021,8 @@ window.NurseryWords={
       if(u.egg<=5){box(18,16,1,5,ink);box(19,20,3,1,ink);box(21,21,1,4,ink);box(22,24,2,1,ink);}
       return;
     }
+    if(N.mature(u)&&u.species===1){adultBell(p,u,body,fin,fan,long);return;}
+    if(N.mature(u)&&u.species===2){adultShell(p,u,body,fin,frame,long);return;}
     let markX, markY;
     if(u.species===0){
       const tail=long?0:2;
@@ -2972,7 +3136,8 @@ window.NurseryWords={
   }
   function animal(u,frame=0,blink=false){
     const egg=u.egg<0?0:u.egg<=5?2:1;
-    return sprite(`a/${u.species}/${u.gene.join('')}/${+!!u.gleam}/${+!!u.crown}/${egg}/${frame}/${+blink}`,canvas=>creature(canvas,u,frame,blink));
+    const adult=u.species!==0&&N.mature(u),eyes=blink&&!adult;
+    return sprite(`a/${u.species}/${u.gene.join('')}/${+!!u.gleam}/${+!!u.crown}/${egg}/${+adult}/${u.form??''}/${frame}/${+eyes}`,canvas=>creature(canvas,u,frame,eyes));
   }
   function field(type,stage=0,frame=0){return sprite(`p/${type}/${stage}/${frame}`,canvas=>scenery(canvas,type,stage,frame));}
   function copy(to,from){const g=to.getContext('2d');g.clearRect(0,0,size,size);g.drawImage(from,0,0);}
@@ -3059,6 +3224,13 @@ window.NurseryWords={
         const direction=paired===0?1:-1, height=[260,285,351][u.species];
         return [home-direction*(49+wave(.9)*9),height+wave(1.5)*8,'courtship',direction];
       }
+      if(u.form==='veil'){
+        const lane=(index%4-1.5)*29;
+        return [home+wave(.36)*144+lane,185+wave(.48,1)*53+lane*.4,'veil'];
+      }
+      if(u.form==='carapace'){
+        return [home+74+index%2*43+wave(.24)*18,391+Math.floor(index%4/2)*36-wave(.9)*3,'carapace'];
+      }
       const resting=mood!==1&&!N.suited(s,u.species)&&wave(.26)> .15;
       if(resting)return [home-91+index%4*59+wave(.5)*5,328+(index%2)*39,'rest'];
       if(u.species===2){
@@ -3067,7 +3239,8 @@ window.NurseryWords={
       if(u.species===1){
         const dx=wave(.49+mood*.12), near=zone>=0&&dx>.55&&s.bloom[zone]>=40;
         const lane=(index%4-1.5)*40;
-        return [home+dx*82+lane,near?318+wave(1.1)*14+lane*.16:240+wave(.52,1)*54+lane*.42,near?'pollen':'drift'];
+        const adult=N.mature(u), height=adult?232:253;
+        return [home+dx*82+lane,near?318+wave(1.1)*14+lane*.16:height+wave(adult?.45:.67,1)*54+lane*.42,near?'pollen':'drift'];
       }
       const pace=.49+s.tide*.11;
       if(mood===1&&zone>=0&&wave(.21)>.7)return [home+wave(.9)*40,311+wave(1.5)*16,'curious'];
@@ -3087,10 +3260,10 @@ window.NurseryWords={
         position.behavior=behavior;spots.set(u.id,position);
         const [cx,cy]=[position.x,position.y];
         const growth=u.egg>=0?.73:Math.min(1.08,.66+u.age/N.kinds[u.species].grow*.42)*N.stature(u);
-        const size=Math.round(121*growth);
+        const size=Math.round((u.form==='veil'?113:121)*growth);
         if(u.id===selected)oval(cx,cy+size*.38,size*.31,6,'#18233288','#f6d7a9',2.25);
         if(u.species===2||u.egg>=0)oval(cx,cy+size*.36,size*.28,7,'#0d192c80');
-        const pace=behavior==='rest'?1.4:[6,3.6,3][u.species];
+        const pace=u.form==='veil'?2.45:u.form==='carapace'?1.9:behavior==='rest'?1.4:[6,3.6,3][u.species];
         const phase=frame(pace,u.id%4);
         const blink=!motion.matches&&u.egg<0&&(t+u.id*1.43)%7<.15;
         blit(A.animal(u,phase,blink),cx,cy,size,position.flip);
@@ -3102,12 +3275,16 @@ window.NurseryWords={
             star(cx+Math.cos(angle)*radius,cy+Math.sin(angle)*radius,4,'#ffe8b0');
           }
         }
-        if(behavior==='courtship'||behavior==='pollen'||behavior==='filter'){
+        if(['courtship','pollen','filter','carapace'].includes(behavior)){
           const color=behavior==='courtship'?'#ffc8a2':behavior==='pollen'?'#eedb95':'#9ad8ca';
           for(let i=0;i<3;i++){
             const phase=motion.matches?i/3:(t*.8+i/3)%1;
             point(cx-14+i*12,cy-size*.30-phase*22,2+(i%2),color);
           }
+        }
+        if(behavior==='veil'){
+          const offset=motion.matches?10:6+Math.sin(t*1.25+u.id)*9;
+          point(cx-size*.38,cy+offset,2,'#c5ddd9');point(cx+size*.36,cy+offset+6,2,'#e8dcba');
         }
         if(u.id===selected){
           g.fillStyle='#142735e8';g.fillRect(cx-54,cy+size*.42+5,108,27);
@@ -3205,6 +3382,7 @@ window.NurseryWords={
   }
   const name=u=>u?W.names[(u.id-1)%W.names.length]+(u.id>W.names.length?` ${u.id}`:''):'未確認の個体';
   const byId=id=>state.units.find(u=>u.id===id);
+  const formWords=id=>W.forms[id];
   function select(id){if(!byId(id))return; picked=id;paint();}
   const tank=window.makeNurseryTank($('tank'),()=>({state,selected:picked}),select);
   const labels={light:W.lights,tide:W.tides};
@@ -3225,12 +3403,12 @@ window.NurseryWords={
   });
   const listMemo=new Map();
   function choices(id,units){
-    const signature=units.map(u=>`${u.id}/${u.egg<0?0:u.egg<=5?2:1}/${u.favorite}/${N.appearance(u)}`).join();
+    const signature=units.map(u=>`${u.id}/${u.egg<0?0:u.egg<=5?2:1}/${N.mature(u)}/${u.favorite}/${N.appearance(u)}`).join();
     if(listMemo.get(id)!==signature){
       $(id).replaceChildren(...units.map(u=>{
         const node=el('button','');node.type='button';node.dataset.animal=String(u.id);node.dataset.favorite=String(u.favorite);
         const caption=el('span',name(u));caption.className='pet-name';node.append(A.thumbnail(A.animal(u)),caption);
-        node.setAttribute('aria-label',`${name(u)} ${N.kinds[u.species].name}${u.egg>=0?'の卵':''}`);node.onclick=()=>select(u.id);return node;
+        node.setAttribute('aria-label',`${name(u)} ${formWords(u.form)?.name??N.kinds[u.species].name}${u.egg>=0?'の卵':''}`);node.onclick=()=>select(u.id);return node;
       }));
       listMemo.set(id,signature);
     }
@@ -3259,6 +3437,7 @@ window.NurseryWords={
     if(byId(picked)?.archived)$('reserve').open=true;
   });
   bind('expand',()=>N.expand(state));
+  bind('form-focus',()=>N.chooseFocus(state,picked));
   for(const id of [1,2])bind(`send-${id}`,()=>{if(N.dispatch(state,id))voyageMessage=`${W.habitats[id]}へ調査船を送りました。`;});
 
   function describeEvent(item){
@@ -3267,19 +3446,23 @@ window.NurseryWords={
     if(item.code==='hatch')return `${name(unit)}が孵化 · ${kind}`;
     if(item.code==='egg')return `${kind}の卵が産まれた`;
     if(item.code==='crown')return `${name(unit)}に潮冠が現れた`;
+    if(item.code==='form'&&N.forms[item.species])return W.study.journal(name(unit),formWords(N.forms[item.species].id).name);
     if(item.code==='known')return `調査船が帰還 · ${kind}の生息を再確認`;
     return `${item.code==='discovery'?'航海から':'植え床に'}${kind}の卵が届いた`;
   }
   function companion(live){
     const words=W.reactions;
-    const event=state.log.find(item=>state.tick-item.tick<=14&&['hatch','visitor','discovery','crown','egg'].includes(item.code));
+    const recent=item=>state.tick-item.tick<=14;
+    const event=state.log.find(item=>recent(item)&&item.code==='form'&&N.forms[item.species])
+      ??state.log.find(item=>recent(item)&&['hatch','visitor','discovery','crown','egg'].includes(item.code));
     const note=state.log.find(item=>state.tick-item.tick<=14&&item.code==='note'&&[2,3].includes(item.unit));
     const grown=live.find(u=>u.favorite&&u.egg<0&&u.age>=N.kinds[u.species].grow&&u.age<N.kinds[u.species].grow+10);
     const pair=N.courtship(state);
     let face='calm',line='';
     if(event){
       const u=byId(event.unit),kind=N.kinds[event.species].name;
-      if(event.code==='hatch'){
+      if(event.code==='form'){face='surprise';line=formWords(N.forms[event.species].id).reaction(name(u));}
+      else if(event.code==='hatch'){
         face=u?.gleam?'surprise':'joy';line=(u?.gleam?words.gleam:words.hatch)(name(u));
       } else if(event.code==='crown'){face='surprise';line=words.crown(name(u));}
       else if(event.code==='egg'){face='joy';line=words.egg(kind);}
@@ -3294,16 +3477,62 @@ window.NurseryWords={
   function paintCatalog(){
     const specimens=N.kinds.map((_,i)=>state.units.filter(u=>u.species===i&&u.egg<0));
     const signatures=specimens.map(list=>new Set(list.map(N.appearance)));
-    const key=specimens.map((list,i)=>`${list.length}/${signatures[i].size}/${list.find(u=>u.crown||u.gleam)?.id??''}`).join();
+    const key=specimens.map((list,i)=>`${list.length}/${signatures[i].size}/${list.some(N.mature)}/${list.find(u=>u.crown||u.gleam)?.id??''}`).join();
     if(listMemo.get('catalog')===key)return;
     $('catalog').replaceChildren(...N.kinds.map((kind,i)=>{
       const list=specimens[i],known=list.length>0;
       const row=el('li','');row.classList.toggle('unknown',!known);
-      row.append(A.thumbnail(A.animal(list.find(u=>u.crown||u.gleam)??list[0]??A.example(i))),
+      row.append(A.thumbnail(A.animal(list.find(u=>!u.form&&N.mature(u)&&(u.crown||u.gleam))??list.find(u=>!u.form&&N.mature(u))??list[0]??A.example(i))),
         el('b',known?kind.name:'未観測'),el('small',known?`${W.roles[i]} · ${signatures[i].size}通りの姿`:'孵化で記録'));
       return row;
     }));
     listMemo.set('catalog',key);
+  }
+  function paintForms(){
+    const records=N.forms.flatMap((form,species)=>form?[{species,form,unit:state.units.find(u=>u.form===form.id),known:state.units.some(u=>u.species===species&&u.egg<0)}]:[]);
+    const key=records.map(({unit,known})=>`${unit?.id??0}/${known}`).join();
+    if(listMemo.get('forms')===key)return;
+    set('forms-title',W.study.title);
+    $('forms-catalog').replaceChildren(...records.map(({unit,form,species,known})=>{
+      const row=el('li','');row.classList.toggle('unknown',!unit);
+      const art=A.thumbnail(A.animal(unit??{...A.example(species),form:form.id}));
+      const caption=el('div','');caption.append(el('b',formWords(form.id).name),el('small',unit?W.study.recorded:N.kinds[species].name));
+      if(known){
+        const link=el('a',unit?W.study.reveal:W.study.requirements);link.href='#specimen-title';
+        link.onclick=()=>{
+          const candidates=state.units.filter(u=>u.species===species&&u.egg<0);
+          select((unit??candidates.find(u=>!u.archived&&N.mature(u))??candidates[0]).id);
+        };
+        caption.append(link);
+      }
+      row.append(art,caption);return row;
+    }));
+    listMemo.set('forms',key);
+  }
+  function paintStudy(unit){
+    const study=N.study(state,unit), words=W.study;
+    $('form-study').hidden=!study;
+    if(!study)return;
+    const {form,conditions,rate}=study, label=formWords(form.id), k=N.kinds[unit.species];
+    set('form-title',label.name);set('form-effect',label.effect);
+    const done=unit.form===form.id, started=state.focus===unit.id;
+    $('form-progress').hidden=done;$('form-focus').hidden=done;$('form-conditions').hidden=done;
+    if(done){set('form-status',words.recorded);return;}
+    const labels={ready:words.adult,environment:`${W.lights[k.light]}・${W.tides[k.tide]}`,bed:words.bed(N.plants[unit.species],form.bloom),clarity:words.clarity(form.clarity)};
+    if(form.companion!==undefined)labels.companion=words.with(N.kinds[form.companion].name);
+    const key=JSON.stringify([form.id,conditions]);
+    if(listMemo.get('form-conditions')!==key){
+      $('form-conditions').replaceChildren(...Object.entries(labels).map(([id,label])=>{
+        const row=el('li',`${conditions[id]?'✓':'○'} ${label}`);
+        row.dataset.ready=String(conditions[id]);return row;
+      }));
+      listMemo.set('form-conditions',key);
+    }
+    $('form-progress').max=form.growth;$('form-progress').value=unit.resonance??0;
+    const status=started?(Object.values(conditions).every(Boolean)?words.pace:words.waiting):conditions.ready?words.choose:words.blocked;
+    set('form-status',`${words.progress(unit.resonance??0,form.growth)}　${status}${rate===2?` ${words.speed}`:''}`);
+    button('form-focus',started?words.stop:words.observe,!started&&!conditions.ready);
+    $('form-focus').setAttribute('aria-pressed',String(started));
   }
   function paint(){
     const live=N.active(state), reserved=state.units.filter(u=>u.archived);
@@ -3327,7 +3556,7 @@ window.NurseryWords={
       const sheet=A.animal(unit);
       if(listMemo.get('portrait')!==sheet){A.copy($('specimen-art'),sheet);listMemo.set('portrait',sheet);}
       const age=unit.archived?'保護槽で休止':unit.egg>=0?`孵化まで ${Math.ceil(unit.egg)}目盛り`:N.mature(unit)?tank.behavior(unit.id):'幼体・成長中';
-      set('individual',`${N.kinds[unit.species].name}${unit.crown?'・潮冠':''} ／ 第${unit.generation+1}世代 ／ ${age}`);
+      set('individual',`${N.kinds[unit.species].name}${unit.crown?'・潮冠':''}${unit.form?`・${formWords(unit.form).name}`:''} ／ 第${unit.generation+1}世代 ／ ${age}`);
       const trait=['ひれ','触腕','結晶'][unit.species];
       const mood=unit.egg<0?` ／ ${W.temperaments[N.temperament(unit)]}`:'';
       set('traits',`${N.colors[unit.gene[0]]}の体・${N.colors[unit.gene[1]]}の${unit.gene[1]%2?'長い':'短い'}${trait} ／ ${N.marks[N.pattern(unit)]}${unit.gleam?' ／ 月光変異':''}${mood}`);
@@ -3337,13 +3566,14 @@ window.NurseryWords={
       button('favorite',unit.favorite?'★ お気に入り解除':'☆ お気に入り');
       button('parent',state.pair.includes(unit.id)?'親の指定を外す':'繁殖する親に指定',unit.archived||!N.mature(unit));
       button('archive',unit.archived?'水槽へ戻す':'保護槽へ移す',unit.archived&&live.length>=N.capacity(state));
+      paintStudy(unit);
     }
     $('forget-pair').hidden=!state.pair.length;
     const paired=state.pair.length?`指定親 ${state.pair.map(id=>name(byId(id))).join('・')}${state.pair.length===1?' ／ 同種の成体をもう1匹':''}`:'適した環境で同種の成体が自動で繁殖します。';
     set('pair',live.length>=N.capacity(state)?`${paired} 水槽が満員のため産卵待ち。保護槽に移すと空きができます。`:paired);
     const progress=state.notes.length;
-    paintCatalog();
-    set('next-note',progress===N.notes.length?'全観測を記録済み。別の家系や月光変異を育ててみよう。':'暮らしの変化を見つけると記録が埋まります。');
+    paintCatalog();paintForms();
+    set('next-note',progress===N.notes.length?W.study.after:'暮らしの変化を見つけると記録が埋まります。');
     const listKey=state.notes.join(',');
     if(listMemo.get('notes')!==listKey){
       $('notes').replaceChildren(...N.notes.map((n,i)=>{const done=state.notes.includes(i), row=el('li',`${done?'✓':'○'} ${n}`);if(done)row.className='done';return row;}));listMemo.set('notes',listKey);
