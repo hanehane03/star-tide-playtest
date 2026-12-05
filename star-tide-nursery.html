@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rEMFmgh0XO/wL4up00+aZ20FWbB1XQkn4QZ8Q9awrGU='; style-src 'sha256-TmtgYe8t2cVykShD/S3S39JgbyRYhQSTuwlQGSWenyo='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w1uVqHZT4bAbotfdozkhfUxugeiY7RYbOmeVRjrMC9s='; style-src 'sha256-0hWOL98AcVV8To/XYRwQmVKutfe0Ibeu/wVK3nXyO0g='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1822">
@@ -101,6 +101,16 @@
 #pet-name-form label{grid-column:1/-1;font-size:.8rem;color:var(--ink)}
 #pet-name-form input{width:100%;min-width:0;min-height:42px;padding:6px;color:#eef7f7;background:#183742;border:1px solid var(--line);border-radius:6px;font:inherit}
 #name,.pet-name{overflow-wrap:anywhere}.identity>div{min-width:0}
+#wish-breeding h4{margin:0;color:var(--peach)}
+#wish-pairs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:7px;align-items:start}
+#wish-pairs b,.cradle-list b{overflow-wrap:anywhere}
+#wish-pairs small{color:var(--ink);grid-column:1/-1}
+#wish-pairs span{grid-column:2;grid-row:1;color:var(--mint);font-size:.73rem}
+#wish-pairs button{grid-column:1/-1}
+#wish-pairs button,.cradle-list button{width:fit-content;max-width:100%;font-size:.78rem}
+.cradle-list>div{margin-top:8px;padding:7px;border:1px solid var(--line);border-radius:6px}
+.cradle-list p{margin:5px 0}
+.cradle-list a{display:block;padding:6px 0}
 @media(max-width:680px){
   .waters button{display:grid;gap:0;align-content:start;min-height:69px}
   .waters button canvas{width:100%;height:21px}
@@ -210,6 +220,11 @@
             <div class="actions"><button id="wish-set" type="submit"></button><button id="wish-clear" type="button" hidden></button></div>
           </form>
           <p id="wish-result" class="hint" role="status"></p><div id="wish-matches" class="specimens"></div>
+          <div id="cradles" class="cradle-list"></div>
+          <section id="wish-breeding" class="form-study" aria-labelledby="wish-pairs-title" hidden>
+            <h4 id="wish-pairs-title"></h4><p id="wish-pairs-intro" class="hint"></p>
+            <ul id="wish-pairs" class="research"></ul><p id="wish-pairs-status" class="hint"></p>
+          </section>
         </section>
       </div>
       <h3 id="favorites-title"></h3><div id="favorites-list" class="specimens"></div>
@@ -259,7 +274,7 @@
           <p id="breeding-parents" class="hint"></p><p id="breeding-chances" class="hint"></p><p id="breeding-resonance" class="hint"></p><p id="light-chance" class="hint"></p>
           <p id="ancient-chance" class="hint" hidden></p>
           <p id="wish-chance" class="hint" hidden></p>
-          <div class="actions"><button type="button" id="breed-once"></button><button type="button" id="breed-pause"></button></div><p id="breeding-mode" class="hint"></p></div>
+          <div class="actions"><button type="button" id="breed-once"></button><button type="button" id="breed-shelter"></button><button type="button" id="breed-pause"></button></div><p id="breeding-mode" class="hint"></p></div>
         <div><h3 id="symbiosis-title"></h3><ul class="research" id="symbioses"></ul><p class="hint" id="family-collection"></p><ul class="research" id="breeding-collection"></ul></div>
       </div>
       <section class="form-study" aria-labelledby="field-title">
@@ -279,7 +294,7 @@
         <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
       </section>
     </details>
-    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.12.0</span></footer>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.13.0</span></footer>
   </main>
   <script>
 (function (root) {
@@ -2891,6 +2906,25 @@ window.NurseryWords={
     pet:'名前と思い出', alias:'個体の名前（空欄で元に戻す）', saveName:'名前を保存', nameSaved:'現在の名前を保存しました。', badName:'名前は20文字以内で入力してください。',
     remember:'この姿を残す', remembered:'思い出の姿を保存', duplicate:'この水域での、この姿は記録済みです。', full:'思い出の記録枠がいっぱいです。',
   },
+  cradle:{
+    title:'目標に合う親を比べる', intro:'体色を渡す親を先に表示。保護槽にいる成体も候補です。',
+    pair:(a,b)=>`体色 ${a} ＋ ${b}`, traits:(body,fin,mark,stored)=>`${body}の体・${fin}のひれ・${mark}${stored?' · 保護槽':''}`,
+    possible:n=>`目標への通常継承 ${n}%`, rare:'月光変異を除いた見込みです。',
+    notReady:'同じ種の成体が2匹必要です。入江の個体は浅瀬に戻すと比較できます。',
+    noChance:'この親候補からは通常継承で目標の姿が生まれません。別の因子を持つ個体を育ててみましょう。',
+    book:'保護育成を1回予約', cancel:'保護育成の予約を取り消す', latest:'この個体を観察',
+    habitat:name=>`${name}の保護育成`, explanation:'親は今いる場所に残り、卵から成体までは保護槽で育ちます。水域ごとに一度に1匹。',
+    booked:(a,b)=>`予約した親 ${a} ＋ ${b}`, waiting:'環境と産卵の間隔がそろうまで待機中。',
+    climate:'浅瀬の光と潮を親の種に合わせ、植え床を用意してください。', deepClimate:'深海を両岸に分流し、左岸60%・右岸54%以上に育てます。',
+    bed:'植え床の育ち44%以上で産卵できます。', full:'この水域の総保存数が上限に達しています。',
+    remaining:n=>`保護槽を含む保存枠は残り${n}匹。`,
+    normalPaused:'通常の産卵は休止中。', lockedParent:'保護育成で予約中の親',
+    inProgress:'保護槽で育成中', eggTime:n=>`保護槽で孵化まで ${Math.ceil(n)}目盛り`,
+    child:(name,stage)=>`${name} · ${stage}`, finished:'成体になりました。保護槽から水域に戻せます。',
+    released:'保護育成で成体になりました。',
+    egg:kind=>`保護槽で${kind}の卵が産まれた`, grown:name=>`${name}が保護槽で成体になった`,
+    return:n=>`保護育成で${n}匹が成体に`,
+  },
   roles:['群れで泳ぐ','植え床を受粉','水をろ過','潮の裂け目を滑空'],
   behavior:{egg:'卵',courtship:'求愛',rest:'休息',crawl:'水底を歩く',filter:'水をろ過',pollen:'植え床で受粉',drift:'浮遊',curious:'植え床の見回り',school:'群泳',swim:'回遊',waiting:'観測中',veil:'月光をまとう',carapace:'結晶でろ過',soar:'海溝を滑空',ring:'環に潮を集める'},
   deep:{
@@ -3089,6 +3123,20 @@ window.NurseryWords={
     let matching=0;
     for(const first of a.gene.slice(2))for(const second of b.gene.slice(2))matching+=Number(first+second===wish.mark);
     return color*matching/8;
+  }
+  function wishCandidates(s){
+    const wish=s.journal.wish;
+    return wish?s.units.filter(u=>u.species===wish.species&&siteOf(u)!==REEF&&mature(u)):[];
+  }
+  function wishPairs(s){
+    const wish=s.journal.wish, candidates=wishCandidates(s), options=[];
+    for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++){
+      const a=candidates[i], b=candidates[j];
+      const forward=wishOdds([a,b],wish), reverse=wishOdds([b,a],wish);
+      options.push({pair:reverse>forward?[b,a]:[a,b],chance:Math.max(forward,reverse),
+        stored:Number(a.archived)+Number(b.archived)});
+    }
+    return options.sort((a,b)=>b.chance-a.chance||a.stored-b.stored).slice(0,4);
   }
   function lineStatus(s,u){
     if(!u.ancient||!mature(u))return null;
@@ -3293,6 +3341,7 @@ window.NurseryWords={
       u.archived=u.archived||full;
       return true;
     }
+    if(s.plan.cradle?.includes(id))return false;
     if(active(s,REEF).length>=capacity(s,REEF))return false;
     u.reef=true;u.archived=false;
     s.pair=s.pair.filter(parent=>parent!==id);
@@ -3373,11 +3422,40 @@ window.NurseryWords={
   function setPlan(s,site,mode,goal){
     if(!between(site,0,1)||!['auto','once','paused'].includes(mode)||!between(goal,-1,2))return false;
     const local=locality(s,site);
+    if(local.plan.cradle&&mode!=='paused')return false;
     if(mode==='once'&&local.plan.mode!=='once'&&local.pair.length!==2)return false;
     local.plan.mode=mode;local.plan.goal=goal;return true;
   }
   function mayBreed(local){
     return local.plan.mode==='auto'||(local.plan.mode==='once'&&local.pair.length===2);
+  }
+  function cradleParents(s,site,ids){
+    if(!Array.isArray(ids)||ids.length!==2||ids[0]===ids[1])return null;
+    const pair=ids.map(id=>s.units.find(u=>u.id===id&&siteOf(u)===site&&mature(u)));
+    return pair.every(Boolean)&&pair[0].species===pair[1].species?pair:null;
+  }
+  const cradleYoung = (s,site) => s.units.find(u=>u.cradled&&siteOf(u)===site);
+  function cradleStatus(s,site){
+    const local=locality(s,site), pair=cradleParents(s,site,local.plan.cradle);
+    const young=cradleYoung(s,site), remaining=(site===1?24:80)-countAt(s,site), room=remaining>0;
+    const bed=pair&&site===0?bestBed(s,pair[0].species):-1;
+    const environment=!!pair&&(site===1?deepBreed(s.deep):suited(s,pair[0].species));
+    const growth=site===1||bed>=0&&s.bloom[bed]>=44;
+    return {pair,young,room,remaining,bed,environment,growth,ready:!!pair&&!young&&room&&environment&&growth&&s.tick>=local.nextEgg};
+  }
+  function bookCradle(s,site,ids){
+    if(!between(site,0,1)||site===1&&!s.deep.opened||!cradleParents(s,site,ids))return false;
+    const {plan}=locality(s,site), {young,room}=cradleStatus(s,site);
+    if(plan.cradle||young||!room)return false;
+    plan.mode='paused';plan.cradle=ids.slice();
+    return true;
+  }
+  function cancelCradle(s,site){
+    if(!between(site,0,1))return false;
+    const {plan}=locality(s,site);
+    if(!plan.cradle)return false;
+    delete plan.cradle;
+    return true;
   }
   function weighting(unit,boost){
     const [first,second]=habits(unit);
@@ -3399,6 +3477,7 @@ window.NurseryWords={
   }
   function plannedParents(s,site){
     const local=locality(s,site), candidates=active(s,site).filter(mature);
+    if(local.plan.cradle)return cradleParents(s,site,local.plan.cradle)??[];
     if(local.pair.length)return local.pair.map(id=>candidates.find(u=>u.id===id)).filter(Boolean);
     return site?candidates.slice(0,2):parents(s,candidates)??[];
   }
@@ -3503,7 +3582,7 @@ window.NurseryWords={
     if(pair&&s.bloom[bestBed(s,pair[0].species)]>=40)return pair;
     return null;
   }
-  function layEgg(s, a, b, boost) {
+  function layEgg(s, a, b, boost, protectedYoung=false) {
     const gene=[a.gene[+ (random(s)>.5)],b.gene[+ (random(s)>.5)],a.gene[2+(random(s)>.5)],b.gene[2+(random(s)>.5)]];
     s.eggsLaid++;
     const bed=bestBed(s,a.species);
@@ -3524,7 +3603,11 @@ window.NurseryWords={
     if(a.ancient||b.ancient)u.ancient=true;
     const plan=locality(s,siteOf(a)).plan;
     if(plan.mode==='once')plan.mode='paused';
-    event(s,'egg',u.species,u.id);
+    if(protectedYoung){
+      u.archived=true;u.cradled=true;
+      delete plan.cradle;plan.latest=u.id;
+    }
+    event(s,protectedYoung?'cradle-egg':'egg',u.species,u.id);
   }
   function hatch(s,u,good){
     u.egg-=good?1.25:.45;
@@ -3541,6 +3624,13 @@ window.NurseryWords={
     const choices=pair.length?pair.map(id=>live.find(u=>u.id===id)).filter(Boolean):live;
     const parents=choices.filter(mature).slice(0,2);
     return parents.length===2?parents:null;
+  }
+  function growCradle(s,u,good){
+    if(u.egg>=0){hatch(s,u,good);return;}
+    u.age++;
+    if(!mature(u))return;
+    delete u.cradled;
+    event(s,'cradle-grown',u.species,u.id);
   }
   function stepDeep(s){
     const d=s.deep;
@@ -3561,12 +3651,15 @@ window.NurseryWords={
       if(u.egg<0)u.age=Math.min(100000,u.age+1);
       else hatch(s,u,d.plume[0]>=42&&d.flow!==2);
     }
+    const young=cradleYoung(s,1);
+    if(young)growCradle(s,young,d.plume[0]>=42&&d.flow!==2);
     learn(s,1);
-    if(s.tick>=d.nextEgg&&mayBreed(d)){
-      const parents=deepPair(s);
+    if(d.plan.cradle||s.tick>=d.nextEgg&&mayBreed(d)){
+      const trial=d.plan.cradle?cradleStatus(s,1):null;
+      const parents=trial?(trial.ready?trial.pair:null):deepPair(s);
       if(parents){
         const lit=local.some(u=>lightActive(s,u));
-        layEgg(s,...parents,guidance(s,1).boost);
+        layEgg(s,...parents,guidance(s,1).boost,!!trial);
         d.plume[0]-=lit?15:20;d.plume[1]-=lit?10:14;d.nextEgg=s.tick+66;
       }
     }
@@ -3598,7 +3691,12 @@ window.NurseryWords={
     if(bells&&s.bloom.some(v=>v>=78)&&s.tick%8===0)observe(s,2);
     if(shells&&s.water>=90)observe(s,3);
     for(const u of s.units){
-      if(u.archived||siteOf(u))continue;
+      if(siteOf(u)||u.archived&&!u.cradled)continue;
+      if(u.cradled){
+        const bed=bestBed(s,u.species);
+        growCradle(s,u,bed>=0&&suited(s,u.species)&&s.bloom[bed]>=35);
+        continue;
+      }
       if(u.egg>=0){
         const bed=bestBed(s,u.species);
         const good=bed>=0&&suited(s,u.species)&&s.bloom[bed]>=35;
@@ -3612,12 +3710,13 @@ window.NurseryWords={
     }
     // A full viewing pool delays breeding. No animal is removed or dies.
     learn(s,0);
-    if(s.tick>=s.nextEgg&&live.length<capacity(s)&&countAt(s,0)<80&&mayBreed(s)) {
-      const pair=parents(s,swimmers.filter(mature));
-      const index=pair?bestBed(s,pair[0].species):-1;
+    if(s.plan.cradle||s.tick>=s.nextEgg&&live.length<capacity(s)&&countAt(s,0)<80&&mayBreed(s)) {
+      const trial=s.plan.cradle?cradleStatus(s,0):null;
+      const pair=trial?(trial.ready?trial.pair:null):parents(s,swimmers.filter(mature));
+      const index=trial?trial.bed:pair?bestBed(s,pair[0].species):-1;
       if(pair&&s.bloom[index]>=44) {
         const boost=guidance(s,0).boost;
-        s.bloom[index]-=shallowBedCost(s,pair[0].species);layEgg(s,...pair,boost);s.nextEgg=s.tick+47;
+        s.bloom[index]-=shallowBedCost(s,pair[0].species);layEgg(s,...pair,boost,!!trial);s.nextEgg=s.tick+47;
       }
     }
     if(s.notes.includes(0)&&s.light===1&&s.tide===2&&bestBed(s,1)>=0&&s.bloom[bestBed(s,1)]>=60)find(s,1);
@@ -3641,7 +3740,7 @@ window.NurseryWords={
   }
   function move(s, id) {
     const u=s.units.find(u=>u.id===id);
-    if(!u||u.archived&&active(s,siteOf(u)).length>=capacity(s,siteOf(u)))return false;
+    if(!u||u.cradled||u.archived&&active(s,siteOf(u)).length>=capacity(s,siteOf(u)))return false;
     u.archived=!u.archived;
     const site=siteOf(u);
     if(u.archived&&site!==REEF){const local=locality(s,site);local.pair=local.pair.filter(id=>id!==u.id);}
@@ -3710,7 +3809,7 @@ window.NurseryWords={
     if(!raw||![1,2].includes(raw.version)||!Array.isArray(raw.units)||raw.units.length>(raw.version===1?80:104)||!Array.isArray(raw.bed)||raw.bed.length!==3)return null;
     const s=fresh(between(raw.clock,0,Number.MAX_SAFE_INTEGER)?raw.clock:now);
     s.units=[];
-    const ids=new Set();
+    const ids=new Set(), cradles=new Set();
     for(const u of raw.units){
       if(!u||!between(u.id,1,10000)||ids.has(u.id)||!between(u.species,0,raw.version===1?2:3)||!Array.isArray(u.gene)||u.gene.length!==4||!u.gene.every((v,i)=>between(v,0,i<2?3:1)))return null;
       ids.add(u.id);
@@ -3718,6 +3817,10 @@ window.NurseryWords={
       const unit={id:u.id,species:u.species,gene:u.gene.slice(),generation:attr(u.generation,999),parents:Array.isArray(u.parents)?u.parents.filter(v=>between(v,1,10000)).slice(0,2):[],egg,
         age:attr(u.age,100000),favorite:u.favorite===true,crown:u.crown===true,archived:u.archived===true,gleam:u.gleam===true};
       if(raw.version===2&&u.reef===true&&u.species!==3&&mature(unit))unit.reef=true;
+      const site=siteOf(unit);
+      if(raw.version===2&&u.cradled===true&&unit.archived&&unit.parents.length===2&&!mature(unit)&&!cradles.has(site)){
+        unit.cradled=true;cradles.add(site);
+      }
       if(raw.version===2&&u.ancient===true&&ancientRoute(unit)>=0)unit.ancient=true;
       const alias=raw.version===2?checkLineName(u.alias):'';
       if(alias)unit.alias=alias;
@@ -3758,6 +3861,14 @@ window.NurseryWords={
         discovered:d.discovered===true,nextEgg:attr(d.nextEgg,1e9),pair:restorePair(d.pair,1),focus:restoreFocus(d.focus,1),plan:restorePlan(d.plan)};
     }
     if(s.units.some(u=>siteOf(u)===1)){s.deep.opened=true;s.deep.discovered=true;}
+    if(raw.version===2){
+      for(const [site,saved] of [[0,raw.plan],[1,raw.deep?.plan]]){
+        const {plan}=locality(s,site);
+        const latest=ids.has(saved?.latest)?s.units.find(u=>u.id===saved.latest):null;
+        if(latest&&Number(latest.species===3)===site&&latest.parents.length===2)plan.latest=latest.id;
+        if(plan.mode==='paused'&&!cradles.has(site)&&cradleParents(s,site,saved?.cradle))plan.cradle=saved.cradle.slice();
+      }
+    }
     if(raw.version===2&&raw.reef&&typeof raw.reef==='object'){
       const value=raw.reef, r=s.reef;
       const meter=(n,min=0)=>Number.isFinite(n)?clamp(n,min,100):min;
@@ -3810,7 +3921,7 @@ window.NurseryWords={
     if(s.deep.opened&&raw.version===2&&raw.view===1)s.view=1;
     if(s.reef.opened&&raw.version===2&&raw.view===REEF)s.view=REEF;
     if(raw.away&&[1,2].includes(raw.away.species)&&between(raw.away.ends,0,1e9))s.away={species:raw.away.species,ends:Math.max(s.tick,raw.away.ends)};
-    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','visitor','discovery','known','crown','form','deep-open','deep-find','line','sample','light','unknown-hatch','symbiosis-observed','reef-restored','reef-glow','ancient-awake','garden-path','study-proof'].includes(e.code)&&between(e.species,0,3)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
+    if(Array.isArray(raw.log))s.log=raw.log.filter(e=>e&&['note','hatch','egg','cradle-egg','cradle-grown','visitor','discovery','known','crown','form','deep-open','deep-find','line','sample','light','unknown-hatch','symbiosis-observed','reef-restored','reef-glow','ancient-awake','garden-path','study-proof'].includes(e.code)&&between(e.species,0,3)&&between(e.tick,0,s.tick)&&between(e.unit,0,1e4)).slice(0,10).map(({code,species,unit,tick})=>({code,species,unit,tick}));
     s.passage=raw.passage??null;
     s.passageChecked=raw.passageChecked===true;
     return s;
@@ -3820,6 +3931,7 @@ window.NurseryWords={
   Object.assign(api,{ancientSpecies,ancientRoute,ancientClues,ancientFound,ancientRoles,ancientForecast,awaken,lineStatus,registerLine});
   Object.assign(api,{CUT_GROWTH,cultivar,plot,takeCutting,previewCross,crossPlants,tendShallow,forecastPlant,plantCultivar});
   Object.assign(api,{MEMORY_LIMIT,BRIDGE_GROWTH,renameUnit,lifeStage,remember,canRemember,setWish,fitsWish,wishOdds,chooseStudy});
+  Object.assign(api,{wishCandidates,wishPairs,cradleStatus,bookCradle,cancelCradle});
   if(typeof module==='object'&&module.exports)module.exports=api;else root.Nursery=api;
 })(globalThis);
 
@@ -4813,6 +4925,7 @@ window.NurseryWords={
     const restored=state.reef.progress.filter(n=>n===N.REEF_TIME).length, phenomenon=state.reef.glow===N.REEF_GLOW_TIME;
     const variants=state.garden.observed.length;
     const studies=state.journal.evidence.length;
+    const tended=returned?state.units.filter(u=>u.cradled):[];
     const time=N.advance(state,Date.now());
     if(returned&&time>=60){
       const emerged=state.units.filter(u=>u.egg===-1&&!ids.has(u.id)), lines=emerged.filter(N.resonance).length, words=W.breeding;
@@ -4821,7 +4934,8 @@ window.NurseryWords={
         state.reef.progress.filter(n=>n===N.REEF_TIME).length>restored?W.reef.living:'',
         !phenomenon&&state.reef.glow===N.REEF_GLOW_TIME?W.reef.glowName:'',
         state.garden.observed.length>variants?W.garden.found(state.garden.observed.length):'',
-        state.journal.evidence.length>studies?W.journal.recordedCount(state.journal.evidence.length-studies):''].filter(Boolean);
+        state.journal.evidence.length>studies?W.journal.recordedCount(state.journal.evidence.length-studies):'',
+        tended.some(N.mature)?W.cradle.return(tended.filter(N.mature).length):''].filter(Boolean);
       banner(words.returnSummary(Math.floor(time/60),events.join(' · ')||'生き物と植え床を観測しました'));
     }
     if(time>0||prior===0||legacy!==null)persist();
@@ -4849,7 +4963,7 @@ window.NurseryWords={
   const bind=(id,fn)=>{$(id).onclick=()=>apply(fn);};
   const breeding=W.breeding;
   const field=W.field;
-  const reef=W.reef, ancient=W.ancient, garden=W.garden, journal=W.journal, siteNames=[...W.deep.names,reef.name];
+  const reef=W.reef, ancient=W.ancient, garden=W.garden, journal=W.journal, cradle=W.cradle, siteNames=[...W.deep.names,reef.name];
   for(const id of ['breeding-title','breeding-link','breeding-nav'])set(id,breeding.title);
   set('breeding-intro',breeding.intro);
   set('breeding-goal-label',breeding.goal);set('symbiosis-title',breeding.symbiosis);
@@ -4857,8 +4971,13 @@ window.NurseryWords={
     const opt=el('option',label);opt.value=String(index-1);$('breeding-goal').append(opt);
   });
   const selectedPlan=()=> (state.view===1?state.deep:state).plan;
+  const breedingWater=site=>site===1?state.deep:state;
   $('breeding-goal').onchange=()=>apply(()=>N.setPlan(state,state.view,selectedPlan().mode,Number($('breeding-goal').value)));
   bind('breed-once',()=>N.setPlan(state,state.view,'once',selectedPlan().goal));
+  bind('breed-shelter',()=>{
+    const site=state.view;
+    if(N.bookCradle(state,site,breedingWater(site).pair)){notebook.open=true;}
+  });
   bind('breed-pause',()=>N.setPlan(state,state.view,selectedPlan().mode==='paused'?'auto':'paused',selectedPlan().goal));
   set('field-title',field.title);
   set('field-link',field.title);
@@ -5043,7 +5162,20 @@ window.NurseryWords={
     'wish-mark-label':journal.mark,'wish-set':journal.set,'wish-clear':journal.clear,'favorites-title':journal.favorite,
     'memories-title':journal.memory,'memories-intro':journal.memoryIntro(N.MEMORY_LIMIT),
     'pet-keepsake-title':journal.pet,'pet-name-label':journal.alias,'pet-name-set':journal.saveName,
+    'wish-pairs-title':cradle.title,'wish-pairs-intro':cradle.intro,
   }))set(id,label);
+  const cradleCards=[0,1].map(site=>{
+    const row=el('div',''), status=el('p',''), cancel=el('button',cradle.cancel), child=el('a','');
+    status.className='hint';cancel.type='button';cancel.id=`cancel-cradle-${site}`;
+    child.href='#specimen-title';child.id=`last-cradle-${site}`;
+    cancel.onclick=()=>apply(()=>N.cancelCradle(state,site));
+    child.onclick=()=>{
+      const id=breedingWater(site).plan.latest;
+      if(id)select(id);
+    };
+    row.append(el('b',cradle.habitat(siteNames[site])),status,cancel,child);
+    $('cradles').append(row);return {row,status,cancel,child};
+  });
   $('log-nav').onclick=()=>{notebook.open=true;paintNotebook();};
   for(const [id,labels] of [['wish-species',N.kinds.map(k=>k.name)],['wish-color',N.colors],['wish-mark',N.marks]]){
     $(id).append(...labels.map((label,i)=>option(i,label)));
@@ -5088,6 +5220,46 @@ window.NurseryWords={
     drawing.drawImage(A.animal(unit),(80-size)/2,(80-size)/2,size,size);
     return canvas;
   }
+  function displayCradle(site,trial){
+    const {row,status,cancel,child}=cradleCards[site], plan=breedingWater(site).plan;
+    const unit=byId(plan.latest), young=trial.young;
+    row.hidden=!plan.cradle&&!young&&!unit;
+    if(row.hidden)return;
+    cancel.hidden=!plan.cradle;
+    child.hidden=!unit;
+    if(unit)set(child.id,`${name(unit)} · ${cradle.latest}`);
+    let words;
+    if(trial.pair){
+      const why=!trial.room?cradle.full:!trial.environment?(site?cradle.deepClimate:cradle.climate):
+        !trial.growth?cradle.bed:cradle.waiting;
+      words=`${cradle.booked(...trial.pair.map(name))}。 ${why} ${cradle.normalPaused}`;
+    }else if(young){
+      const stage=young.egg>=0?cradle.eggTime(young.egg):cradle.inProgress;
+      words=cradle.child(name(young),stage);
+    }else words=unit.archived?cradle.finished:cradle.released;
+    if(status.textContent!==words)status.textContent=words;
+  }
+  function paintWishPairs(wish,site,trial){
+    $('wish-breeding').hidden=!wish;
+    if(!wish)return;
+    const candidates=N.wishCandidates(state);
+    const key=JSON.stringify([wish,candidates.map(u=>[u.id,u.archived,name(u)]),trial.remaining,!!trial.young,!!trial.pair]);
+    if(listMemo.get('wish-pairs')===key)return;
+    const options=N.wishPairs(state), note=options.length?(options[0].chance?cradle.rare:cradle.noChance):cradle.notReady;
+    const blocked=trial.pair||trial.young||!trial.room;
+    $('wish-pairs').replaceChildren(...options.map(({pair,chance})=>{
+      const row=el('li',''), title=el('b',cradle.pair(...pair.map(name)));
+      const genes=pair.map(u=>cradle.traits(N.colors[u.gene[0]],N.colors[u.gene[1]],N.marks[N.pattern(u)],u.archived));
+      row.append(title,el('small',genes.join(' ／ ')),el('span',cradle.possible(chance*100)));
+      const action=el('button',cradle.book);action.type='button';action.disabled=!!blocked;
+      action.setAttribute('aria-label',`${title.textContent} · ${cradle.book}`);
+      action.onclick=()=>apply(()=>N.bookCradle(state,site,pair.map(u=>u.id)));
+      row.append(action);
+      return row;
+    }));
+    set('wish-pairs-status',[note,cradle.explanation,trial.room?cradle.remaining(trial.remaining):cradle.full].join(' '));
+    listMemo.set('wish-pairs',key);
+  }
   function paintNotebook(){
     if(!notebook.open)return;
     const j=state.journal, {wish}=j;
@@ -5119,6 +5291,9 @@ window.NurseryWords={
     const probability=wish?N.wishOdds(N.guidance(state,site).pair,wish):null;
     set('wish-result',wish?`${journal.target(N.kinds[wish.species].name,N.colors[wish.color],N.marks[wish.mark],matches.length)}。 ${probability===null?journal.needPair:journal.odds(probability*100)}`:journal.unset);
     choices('wish-matches',matches);
+    const trials=[N.cradleStatus(state,0),N.cradleStatus(state,1)];
+    paintWishPairs(wish,site,trials[site]);
+    trials.forEach((trial,i)=>displayCradle(i,trial));
     choices('favorites-list',state.units.filter(u=>u.favorite));
     const albumKey=JSON.stringify(j.memories.map(entry=>[entry,name(byId(entry.id))]));
     if(listMemo.get('memories-list')!==albumKey){
@@ -5199,6 +5374,8 @@ window.NurseryWords={
     if(item.code==='garden-path'&&[0,1].includes(item.unit))return garden.log(item.unit);
     if(item.code==='study-proof')return `${journal.recorded} · ${journal.studies[item.unit]?.[0]??journal.research}`;
     if(item.code==='egg')return `${kind}の卵が産まれた`;
+    if(item.code==='cradle-egg')return cradle.egg(kind);
+    if(item.code==='cradle-grown')return cradle.grown(name(unit));
     if(item.code==='crown')return `${name(unit)}に潮冠が現れた`;
     if(item.code==='form'&&N.forms[item.species])return W.study.journal(name(unit),formWords(N.forms[item.species].id).name);
     if(item.code==='known')return `調査船が帰還 · ${kind}の生息を再確認`;
@@ -5209,7 +5386,7 @@ window.NurseryWords={
     const recent=item=>state.tick-item.tick<=14;
     const here=item=>(item.code.startsWith('reef-')||['ancient-awake','garden-path'].includes(item.code)?N.REEF:N.siteOf(item))===state.view;
     const event=state.log.find(item=>recent(item)&&here(item)&&item.code==='form'&&N.forms[item.species])
-      ??state.log.find(item=>recent(item)&&here(item)&&['line','hatch','visitor','discovery','crown','egg','deep-open','deep-find','sample','light','unknown-hatch','reef-restored','reef-glow','ancient-awake','garden-path'].includes(item.code));
+      ??state.log.find(item=>recent(item)&&here(item)&&['line','hatch','visitor','discovery','crown','egg','cradle-egg','cradle-grown','deep-open','deep-find','sample','light','unknown-hatch','reef-restored','reef-glow','ancient-awake','garden-path'].includes(item.code));
     const note=state.log.find(item=>state.tick-item.tick<=14&&item.code==='note'&&[2,3].includes(item.unit));
     const grown=live.find(u=>u.favorite&&u.egg<0&&u.age>=N.kinds[u.species].grow&&u.age<N.kinds[u.species].grow+10);
     const pair=N.courtship(state,state.view);
@@ -5230,6 +5407,7 @@ window.NurseryWords={
         face=u?.gleam?'surprise':'joy';line=(u?.gleam?words.gleam:words.hatch)(name(u));
       } else if(event.code==='crown'){face='surprise';line=words.crown(name(u));}
       else if(event.code==='egg'){face='joy';line=words.egg(kind);}
+      else if(event.code==='cradle-egg'||event.code==='cradle-grown'){face='joy';line=describeEvent(event);}
       else {face='surprise';line=words.discovery(kind);}
     }else if(note){face='joy';line=note.unit===2?words.pollen:words.clear;}
     else if(grown){face='joy';line=words.grown(name(grown));}
@@ -5380,9 +5558,12 @@ window.NurseryWords={
     $('wish-chance').hidden=target===null;
     set('wish-chance',target===null?'':journal.odds(target*100));
     const waiting=local.pair.length!==2?breeding.requiresPair:'';
-    set('breeding-mode',[breeding.modes[plan.mode],plan.goal>=0?(boost<0?breeding.waiting:breeding.assisting):'',waiting].filter(Boolean).join(' · '));
-    button('breed-once',breeding.once,local.pair.length!==2||plan.mode==='once');
-    button('breed-pause',plan.mode==='once'?breeding.cancelOnce:plan.mode==='paused'?breeding.resume:breeding.pause);
+    const trial=N.cradleStatus(state,site);
+    const message=plan.cradle?`${cradle.booked(...pair.map(name))}。 ${cradle.normalPaused}`:breeding.modes[plan.mode];
+    set('breeding-mode',[message,plan.goal>=0?(boost<0?breeding.waiting:breeding.assisting):'',plan.cradle?'':waiting].filter(Boolean).join(' · '));
+    button('breed-once',breeding.once,local.pair.length!==2||plan.mode==='once'||!!plan.cradle);
+    button('breed-shelter',cradle.book,local.pair.length!==2||!!plan.cradle||!!trial.young||!trial.room);
+    button('breed-pause',plan.mode==='once'?breeding.cancelOnce:plan.mode==='paused'?breeding.resume:breeding.pause,!!plan.cradle);
     const key=[site,...support,...plan.insights].join(',');
     if(listMemo.get('symbioses')!==key){
       $('symbioses').replaceChildren(...breeding.support[site].map(([title,clue,details],i)=>{
@@ -5525,7 +5706,8 @@ window.NurseryWords={
       set('name',name(unit));
       const sheet=A.animal(unit);
       if(listMemo.get('portrait')!==sheet){A.copy($('specimen-art'),sheet);listMemo.set('portrait',sheet);}
-      const age=unit.archived?'保護槽で休止':unit.egg>=0?`孵化まで ${Math.ceil(unit.egg)}目盛り`:N.mature(unit)?tank.behavior(unit.id):'幼体・成長中';
+      const age=unit.cradled?(unit.egg>=0?cradle.eggTime(unit.egg):cradle.inProgress):
+        unit.archived?'保護槽で休止':unit.egg>=0?`孵化まで ${Math.ceil(unit.egg)}目盛り`:N.mature(unit)?tank.behavior(unit.id):'幼体・成長中';
       set('individual',`${N.kinds[unit.species].name}${unit.crown?'・潮冠':''}${unit.form?`・${formWords(unit.form).name}`:''} ／ 第${unit.generation+1}世代 ／ ${age}`);
       const trait=['ひれ','触腕','結晶','尾'][unit.species];
       const mood=unit.egg<0?` ／ ${W.temperaments[N.temperament(unit)]}`:'';
@@ -5546,9 +5728,10 @@ window.NurseryWords={
       $('parent').hidden=inReef;
       $('transfer').hidden=!state.reef.opened||site===1;
       const reefFull=!inReef&&N.active(state,N.REEF).length>=N.capacity(state,N.REEF);
-      button('transfer',inReef?reef.back:reefFull?reef.full:reef.send,!N.mature(unit)||reefFull);
+      const tied=!site&&state.plan.cradle?.includes(unit.id);
+      button('transfer',inReef?reef.back:tied?cradle.lockedParent:reefFull?reef.full:reef.send,!N.mature(unit)||reefFull||!!tied);
       $('breeding-link').hidden=inReef;
-      button('archive',unit.archived?'水域へ戻す':'保護槽へ移す',unit.archived&&live.length>=max);
+      button('archive',unit.archived?'水域へ戻す':'保護槽へ移す',!!unit.cradled||unit.archived&&live.length>=max);
       paintStudy(unit);
     }
     $('forget-pair').hidden=inReef||!local.pair.length;
