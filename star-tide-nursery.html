@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x4EdXT61Xb8E3QCMvsrFoAyDZTSTjYM5mWRkyq7JPu8='; style-src 'sha256-GJ67agj5BlLEaC4yAt0kEkvYgkzxwa/CuomWXhJBX3Y='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gebbzyDOalNM+lXSRm0cEd2545oE8QwoGqUIjpB6Hrk='; style-src 'sha256-GJ67agj5BlLEaC4yAt0kEkvYgkzxwa/CuomWXhJBX3Y='; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0a1822">
@@ -317,7 +317,7 @@
         <p id="voyage-guide" class="hint"></p><div class="chart" id="chart" aria-label="航路図"></div>
       </section>
     </details>
-    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.14.0</span></footer>
+    <footer><span id="storage">この試作専用に自動保存</span><span>離席は最長8時間分。個体の寿命や餌やりの期限はありません。</span><span>独立試作 v0.14.1</span></footer>
   </main>
   <script>
 (function (root) {
@@ -3858,7 +3858,7 @@ window.NurseryWords={
         if(!row||!between(row.tick,0,s.tick))continue;
         const unit=units.get(row.unit), plant=cultivar(row.plant);
         let proof=null;
-        if(row.kind===0&&unit?.egg<0&&unit.parents.length===2&&unit.species===row.species&&unit.species<3&&between(row.route,0,1)){
+        if(row.kind===0&&unit?.egg<0&&unit.parents.length===2&&unit.species===row.species&&unit.species!==3&&between(row.route,0,1)){
           proof={kind:0,species:unit.species,unit:unit.id,route:row.route,ancient:unit.ancient===true};
         }else if(row.kind===1&&plant?.species===1&&plant.root&&between(row.bed,0,1)&&s.garden.stock.some(p=>p.id===row.plant)){
           proof={kind:1,bed:row.bed,plant:row.plant};
@@ -3927,7 +3927,7 @@ window.NurseryWords={
     s.notes=unique(raw.notes,notes.length-1);s.habitats=unique(raw.habitats,2);s.ledgers=unique(raw.ledgers,2);
     const r=raw.research, sources=unique(r?.sources,2), born=unique(r?.born,1).slice(0,sources.length);
     const incubation=r?.incubation;
-    s.research={sources,born,lit:unique(r?.lit,3),
+    s.research={sources,born,lit:unique(r?.lit,kinds.length-1),
       holds:[0,1].map(i=>sources.includes(i)?OBSERVE_TIME:attr(r?.holds?.[i],OBSERVE_TIME-1)),
       incubation:sources.length>born.length&&between(incubation?.route,0,1)&&!born.includes(incubation.route)
         ?{route:incubation.route,progress:attr(incubation.progress,INCUBATE_TIME-1)}:null};
@@ -5062,13 +5062,16 @@ window.NurseryWords={
     const laid=state.eggsLaid;
     const sources=state.research.sources.length, lit=state.research.lit.length;
     const restored=state.reef.progress.filter(n=>n===N.REEF_TIME).length, phenomenon=state.reef.glow===N.REEF_GLOW_TIME;
+    const canopy=state.dusk===N.DUSK_OBSERVE_TIME, hasHare=state.units.some(u=>u.species===N.HARE);
     const variants=state.garden.observed.length;
     const studies=state.journal.evidence.length;
     const tended=returned?state.units.filter(u=>u.cradled):[];
     const time=N.advance(state,Date.now());
     if(returned&&time>=60){
       const emerged=state.units.filter(u=>u.egg===-1&&!ids.has(u.id)), lines=emerged.filter(N.resonance).length, words=W.breeding;
-      const events=[state.eggsLaid>laid?words.returnEgg(state.eggsLaid-laid):'',emerged.length?words.returnBorn(emerged.length):'',lines?words.returnLine(lines):'',
+      const events=[!canopy&&state.dusk===N.DUSK_OBSERVE_TIME?W.dusk.glow:'',
+        !hasHare&&state.units.some(u=>u.species===N.HARE)?W.dusk.found:'',
+        state.eggsLaid>laid?words.returnEgg(state.eggsLaid-laid):'',emerged.length?words.returnBorn(emerged.length):'',lines?words.returnLine(lines):'',
         state.research.sources.length>sources?sources<2?'未知の卵を発見':'新しい共生を観測':'',state.research.lit.length>lit?'双灯を観測':'',
         state.reef.progress.filter(n=>n===N.REEF_TIME).length>restored?W.reef.living:'',
         !phenomenon&&state.reef.glow===N.REEF_GLOW_TIME?W.reef.glowName:'',
